@@ -10,6 +10,7 @@ import urllib.request
 from datetime import datetime, timezone
 
 PORTAL_URL = "https://prod-api.micro1.ai/api/v1/job/portal"
+SITE_BASE_URL = "https://remoterolehub.openboard.workers.dev"
 OUT_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "jobs.json")
 
 
@@ -140,7 +141,71 @@ def fetch_all_jobs(max_pages: int = 25, per_page: int = 40) -> list[dict]:
     return jobs
 
 
+def _load_existing_ids() -> set[str]:
+    if not os.path.exists(OUT_PATH):
+        return set()
+    try:
+        with open(OUT_PATH, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        return {str(j.get("id") or "") for j in (data.get("jobs") or []) if j.get("id")}
+    except Exception:
+        return set()
+
+
+def _format_rate(job: dict) -> str:
+    mn, mx = int(job.get("min") or 0), int(job.get("max") or 0)
+    if mn > 0 and mx > 0 and mn != mx:
+        return f"${mn}-${mx}/hr"
+    if mx > 0:
+        return f"${mx}/hr"
+    if mn > 0:
+        return f"${mn}+/hr"
+    return "Competitive"
+
+
+def notify_telegram_new_roles(new_jobs: list[dict]) -> None:
+    """
+    Optional zero-cost auto-poster to a public Telegram Channel via GitHub Actions Secrets
+    (TG_BOT_TOKEN and TG_CHANNEL_ID). Silently skips if secrets are not configured.
+    """
+    token = os.environ.get("TG_BOT_TOKEN", "").strip()
+    channel_id = os.environ.get("TG_CHANNEL_ID", "").strip()
+    if not token or not channel_id or not new_jobs:
+        return
+
+    # Prioritize highest-rate new openings (cap at 5 per sync to keep the channel crisp & non-spammy)
+    ranked = sorted(
+        new_jobs,
+        key=lambda j: (-(j.get("max") or j.get("min") or 0), j.get("title", "")),
+    )[:5]
+
+    lines = [f"New remote specialist roles ({len(new_jobs)} added):", ""]
+    for j in ranked:
+        lines.append(f"- {j['title']} ({_format_rate(j)}) — {j['category']}")
+        lines.append(f"  {SITE_BASE_URL}/?j={urllib.parse.quote(j['id'])}")
+    lines.append("")
+    lines.append(f"Browse all open roles: {SITE_BASE_URL}")
+
+    payload = json.dumps({
+        "chat_id": channel_id,
+        "text": "\n".join(lines),
+        "disable_web_page_preview": True,
+    }).encode("utf-8")
+    req = urllib.request.Request(
+        f"https://api.telegram.org/bot{token}/sendMessage",
+        data=payload,
+        method="POST",
+        headers={"Content-Type": "application/json"},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            print(f"Telegram channel alert sent: HTTP {resp.status} ({len(ranked)} roles)")
+    except Exception as e:
+        print(f"Telegram channel alert skipped/failed (non-fatal): {e}")
+
+
 def main() -> None:
+    old_ids = _load_existing_ids()
     jobs = fetch_all_jobs()
     # Safety guard: never wipe live jobs.json if upstream API has a temporary outage
     if len(jobs) < 20:
@@ -154,6 +219,12 @@ def main() -> None:
     with open(tmp_path, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
     os.replace(tmp_path, OUT_PATH)
+
+    if old_ids:
+        newly_added = [j for j in jobs if j["id"] not in old_ids]
+        if newly_added:
+            print(f"Detected {len(newly_added)} newly opened roles.")
+            notify_telegram_new_roles(newly_added)
 
     cats: dict[str, int] = {}
     for j in jobs:

@@ -720,6 +720,73 @@
 
     .empty-state p { margin-bottom: 14px; font-size: 13.5px; }
 
+    .empty-actions {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    /* Inline Digest Row (Desktop + Mobile — zero drop-off) */
+    .inline-digest {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 14px;
+      margin: 6px 0;
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .inline-digest-copy {
+      min-width: 0;
+    }
+
+    .inline-digest-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .inline-digest-sub {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+
+    .inline-digest-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Subtle Copy/Share Toast */
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 120;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.18s, transform 0.18s;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
     /* Clean Editorial Footer */
     footer {
       margin-top: 64px;
@@ -861,7 +928,22 @@
         font-size: 12.5px;
       }
       .job-actions { grid-area: act; }
-      .icon-copy { display: none; }
+      .icon-copy {
+        border-color: var(--border);
+        background: var(--bg);
+        color: var(--ink-secondary);
+      }
+      .inline-digest {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      .toast {
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+        text-align: center;
+      }
     }
   </style>
 </head>
@@ -874,8 +956,8 @@
       </a>
       <div class="nav-links">
         <button id="openGuideBtn" class="nav-link" type="button">Screen guide</button>
-        <a class="nav-link hide-sm" href="https://wise.com/invite/dic/quockhanht29" target="_blank" rel="noopener noreferrer">International payouts</a>
-        <a id="navDigestLink" class="nav-cta" href="https://remoterolehub.substack.com/embed" target="_blank" rel="noopener noreferrer">Weekly digest</a>
+        <a id="navTelegramLink" class="nav-link hide-sm" href="#" target="_blank" rel="noopener" style="display:none;">Telegram</a>
+        <a id="navDigestLink" class="nav-cta" href="https://remoterolehub.substack.com/embed" target="_blank" rel="noopener">Weekly digest</a>
       </div>
     </div>
   </nav>
@@ -919,9 +1001,12 @@
         </div>
 
         <div class="side-digest">
-          <div class="filter-label">Weekly Digest</div>
+          <div class="filter-label">Alerts</div>
           <p>One short email per week highlighting newly opened high-rate remote contracts. Unsubscribe anytime.</p>
-          <a href="https://remoterolehub.substack.com/embed" target="_blank" rel="noopener noreferrer">Subscribe free &rarr;</a>
+          <div style="display:flex;gap:14px;flex-wrap:wrap;">
+            <a href="https://remoterolehub.substack.com/embed" target="_blank" rel="noopener">Email digest &rarr;</a>
+            <a id="sideTelegramLink" href="#" target="_blank" rel="noopener" style="display:none;">Telegram &rarr;</a>
+          </div>
         </div>
       </aside>
 
@@ -957,13 +1042,16 @@
     <footer>
       <div class="footer-links">
         <span>Remote Role Hub</span>
-        <a href="https://remoterolehub.substack.com/embed" target="_blank" rel="noopener noreferrer">Weekly Digest</a>
-        <a href="https://wise.com/invite/dic/quockhanht29" target="_blank" rel="noopener noreferrer">International Payouts (Wise) ↗</a>
+        <a href="https://remoterolehub.substack.com/embed" target="_blank" rel="noopener">Weekly Digest</a>
+        <a id="footerTelegramLink" href="#" target="_blank" rel="noopener" style="display:none;">Telegram Alerts</a>
+        <a href="https://wise.com/invite/dic/quockhanht29" target="_blank" rel="noopener">Receive USD via Wise ↗</a>
         <button id="footerGuideBtn" class="nav-link" type="button" style="font-size:12px;">Screen Guide</button>
       </div>
       <span>Disclosure: Outbound apply links may carry referral tags at zero cost to applicants.</span>
     </footer>
   </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <!-- Minimal Interview / Screen Guide Modal -->
   <div id="guideModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
@@ -986,6 +1074,9 @@
 
   <script>
     const REF_CODE = "b137d387-4beb-4988-a2c0-2ae35d895c14";
+    const NEWSLETTER_URL = "https://remoterolehub.substack.com/embed";
+    // Paste your public Telegram channel link here (e.g. "https://t.me/remoterolehub") to auto-enable Telegram buttons:
+    const TELEGRAM_URL = "";
     const PAGE_SIZE = 35;
     const INITIAL_SIDEBAR_CATS = 10;
 
@@ -993,9 +1084,19 @@
     const FEATURED_TRACKS = [
       {
         id: "track-global-experts",
-        title: "Global Domain Specialist & Engineering Contracts (Multi-Field)",
+        title: "Multi-Field Remote Expert Pool (Engineering, Finance, Law, Medicine)",
         category: "Multi-Domain",
-        skills: ["Software", "Finance", "Law", "Medicine", "Research"],
+        matchCategories: [
+          "Software Engineering",
+          "AI & Machine Learning",
+          "Applied Engineering",
+          "Finance",
+          "Law & Legal",
+          "Medicine & Healthcare",
+          "Sciences & Research",
+          "Business & Operations"
+        ],
+        skills: ["Multiple openings", "Weekly pay", "Flexible hours"],
         rateLabel: "Flexible hourly",
         min: 0,
         max: 0,
@@ -1007,6 +1108,7 @@
         id: "track-generalist-eval",
         title: "Generalist AI Evaluation & Quality Rater",
         category: "Generalist",
+        matchCategories: ["Generalist", "Languages & Audio"],
         skills: ["Evaluation", "Critical Thinking", "Remote Contract"],
         rateLabel: "Hourly contract",
         min: 0,
@@ -1019,6 +1121,7 @@
         id: "track-cybersecurity-lead",
         title: "Senior Cybersecurity & AI Safety Specialist",
         category: "Cybersecurity",
+        matchCategories: ["Cybersecurity", "Software Engineering", "AI & Machine Learning"],
         skills: ["AppSec", "Threat Hunting", "LLM Red-Teaming"],
         rateLabel: "Full-time remote",
         min: 100,
@@ -1070,7 +1173,46 @@
       return Math.max(Number(job.max || 0), Number(job.min || 0)) >= 100;
     }
 
-    function makeCopySvg() {
+    let toastTimer = null;
+    function showToast(message) {
+      const el = document.getElementById("toast");
+      el.textContent = message;
+      el.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+    }
+
+    function formatShortDate(iso) {
+      if (!iso || iso.startsWith("9999")) return "";
+      const parts = iso.split("-");
+      if (parts.length < 3) return "";
+      const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+      const m = parseInt(parts[1], 10) - 1;
+      const d = parseInt(parts[2], 10);
+      if (m < 0 || m > 11 || isNaN(d)) return "";
+      return months[m] + " " + d;
+    }
+
+    function shareRole(job) {
+      const url = getShareUrl(job.id);
+      const rate = formatRate(job);
+      const text = "Thought of you for this remote contract role: " + job.title + " (" + rate + ") — " + url;
+      if (navigator.share && /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)) {
+        navigator.share({ title: job.title, text: job.title + " (" + rate + ")", url }).catch(() => {});
+        return;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast("Copied share note & link — ready to send to a friend.");
+        }).catch(() => {
+          window.prompt("Copy message to share:", text);
+        });
+      } else {
+        window.prompt("Copy message to share:", text);
+      }
+    }
+
+    function makeShareSvg() {
       const ns = "http://www.w3.org/2000/svg";
       const svg = document.createElementNS(ns, "svg");
       svg.setAttribute("width", "14");
@@ -1078,16 +1220,65 @@
       svg.setAttribute("viewBox", "0 0 24 24");
       svg.setAttribute("fill", "none");
       svg.setAttribute("stroke", "currentColor");
-      svg.setAttribute("stroke-width", "2");
+      svg.setAttribute("stroke-width", "1.9");
       svg.setAttribute("stroke-linecap", "round");
       svg.setAttribute("stroke-linejoin", "round");
       const p1 = document.createElementNS(ns, "path");
-      p1.setAttribute("d", "M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71");
-      const p2 = document.createElementNS(ns, "path");
-      p2.setAttribute("d", "M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71");
+      p1.setAttribute("d", "M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8");
+      const p2 = document.createElementNS(ns, "polyline");
+      p2.setAttribute("points", "16 6 12 2 8 6");
+      const p3 = document.createElementNS(ns, "line");
+      p3.setAttribute("x1", "12");
+      p3.setAttribute("y1", "2");
+      p3.setAttribute("x2", "12");
+      p3.setAttribute("y2", "15");
       svg.appendChild(p1);
       svg.appendChild(p2);
+      svg.appendChild(p3);
       return svg;
+    }
+
+    function buildInlineDigestRow() {
+      const box = document.createElement("aside");
+      box.className = "inline-digest";
+      box.setAttribute("aria-label", "Weekly role alerts");
+
+      const copy = document.createElement("div");
+      copy.className = "inline-digest-copy";
+      const t = document.createElement("div");
+      t.className = "inline-digest-title";
+      t.textContent = "Get newly opened roles once a week";
+      const s = document.createElement("div");
+      s.className = "inline-digest-sub";
+      s.textContent = "One concise email digest · Free · Unsubscribe anytime.";
+      copy.appendChild(t);
+      copy.appendChild(s);
+
+      const acts = document.createElement("div");
+      acts.className = "inline-digest-actions";
+
+      const sub = document.createElement("a");
+      sub.className = "btn-apply";
+      sub.href = NEWSLETTER_URL;
+      sub.target = "_blank";
+      sub.rel = "noopener";
+      sub.textContent = "Subscribe free \u2197";
+      acts.appendChild(sub);
+
+      if (TELEGRAM_URL && TELEGRAM_URL.startsWith("https://")) {
+        const tg = document.createElement("a");
+        tg.className = "nav-cta";
+        tg.style.height = "30px";
+        tg.href = TELEGRAM_URL;
+        tg.target = "_blank";
+        tg.rel = "noopener";
+        tg.textContent = "Telegram \u2197";
+        acts.appendChild(tg);
+      }
+
+      box.appendChild(copy);
+      box.appendChild(acts);
+      return box;
     }
 
     function buildRow(job) {
@@ -1104,7 +1295,7 @@
       titleLink.className = "job-title";
       titleLink.href = getApplyUrl(job);
       titleLink.target = "_blank";
-      titleLink.rel = "noopener noreferrer";
+      titleLink.rel = "noopener";
       titleLink.textContent = job.title;
       titleLine.appendChild(titleLink);
 
@@ -1127,7 +1318,8 @@
       if (skills.length > 0) {
         sub.appendChild(document.createTextNode(" \u00B7 " + skills.join(" \u00B7 ")));
       }
-      sub.appendChild(document.createTextNode(" \u00B7 Remote"));
+      const dateStr = sortMode === "newest" ? formatShortDate(job.posted) : "";
+      sub.appendChild(document.createTextNode(dateStr ? " \u00B7 Remote \u00B7 " + dateStr : " \u00B7 Remote"));
 
       info.appendChild(titleLine);
       info.appendChild(sub);
@@ -1140,36 +1332,20 @@
       const actions = document.createElement("div");
       actions.className = "job-actions";
 
-      if (!job.externalUrl) {
-        const copyBtn = document.createElement("button");
-        copyBtn.type = "button";
-        copyBtn.className = "icon-copy";
-        copyBtn.title = "Copy direct link to role";
-        copyBtn.setAttribute("aria-label", "Copy direct link to role");
-        copyBtn.appendChild(makeCopySvg());
-        copyBtn.addEventListener("click", () => {
-          const url = getShareUrl(job.id);
-          const done = () => {
-            copyBtn.textContent = "OK";
-            setTimeout(() => {
-              copyBtn.textContent = "";
-              copyBtn.appendChild(makeCopySvg());
-            }, 1200);
-          };
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(url).then(done).catch(() => window.prompt("Copy role link:", url));
-          } else {
-            window.prompt("Copy role link:", url);
-          }
-        });
-        actions.appendChild(copyBtn);
-      }
+      const shareBtn = document.createElement("button");
+      shareBtn.type = "button";
+      shareBtn.className = "icon-copy";
+      shareBtn.title = "Share role with a friend";
+      shareBtn.setAttribute("aria-label", "Share role with a friend");
+      shareBtn.appendChild(makeShareSvg());
+      shareBtn.addEventListener("click", () => shareRole(job));
+      actions.appendChild(shareBtn);
 
       const apply = document.createElement("a");
       apply.className = "btn-apply";
       apply.href = getApplyUrl(job);
       apply.target = "_blank";
-      apply.rel = "noopener noreferrer";
+      apply.rel = "noopener";
       apply.textContent = "Apply \u2197";
       actions.appendChild(apply);
 
@@ -1185,7 +1361,7 @@
       box.classList.remove("active");
       if (!spotlightId) return;
 
-      const match = directoryJobs.find(j => j.id === spotlightId) || {
+      const match = getCombinedPool().find(j => j.id === spotlightId) || {
         id: spotlightId,
         title: (params.get("t") || "Selected Remote Specialist Role").trim(),
         category: "Remote Contract",
@@ -1219,7 +1395,7 @@
       btn.style.padding = "0 16px";
       btn.href = getApplyUrl(match);
       btn.target = "_blank";
-      btn.rel = "noopener noreferrer";
+      btn.rel = "noopener";
       btn.textContent = "Apply now \u2197";
 
       row.appendChild(left);
@@ -1263,12 +1439,12 @@
 
       const matchingFeatured = FEATURED_TRACKS.filter(job => {
         if (highPayOnly && !isHighPay(job)) return false;
-        if (activeCategory !== "All" && job.category !== activeCategory) {
-          // Keep Multi-Domain track visible only when browsing All without search
-          if (!(job.category === "Multi-Domain" && activeCategory === "All")) return false;
+        if (activeCategory !== "All") {
+          const cats = Array.isArray(job.matchCategories) ? job.matchCategories : [job.category];
+          if (!cats.includes(activeCategory)) return false;
         }
         if (tokens.length > 0) {
-          const hay = (job.title + " " + job.category + " " + job.skills.join(" ")).toLowerCase();
+          const hay = (job.title + " " + job.category + " " + (job.matchCategories || []).join(" ") + " " + job.skills.join(" ")).toLowerCase();
           return tokens.every(t => hay.includes(t));
         }
         return true;
@@ -1303,10 +1479,17 @@
 
     function renderFilters() {
       const base = highPayOnly ? directoryJobs.filter(isHighPay) : directoryJobs;
-      const counts = { All: base.length + (highPayOnly ? FEATURED_TRACKS.filter(isHighPay).length : FEATURED_TRACKS.length) };
+      const featBase = highPayOnly ? FEATURED_TRACKS.filter(isHighPay) : FEATURED_TRACKS;
+      const counts = { All: base.length + featBase.length };
       for (const j of base) {
         const c = (j.category || "Other Specialists").trim();
         counts[c] = (counts[c] || 0) + 1;
+      }
+      for (const f of featBase) {
+        const cats = Array.isArray(f.matchCategories) ? f.matchCategories : [f.category];
+        for (const c of cats) {
+          if (counts[c] !== undefined) counts[c] += 1;
+        }
       }
 
       document.getElementById("highPayCount").textContent = String(
@@ -1417,14 +1600,26 @@
         const empty = document.createElement("div");
         empty.className = "empty-state";
         const p = document.createElement("p");
-        p.textContent = "No openings match your current filters.";
+        p.textContent = "No openings match your current filters right now.";
+        const acts = document.createElement("div");
+        acts.className = "empty-actions";
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "btn-ghost";
         btn.textContent = "Reset filters";
         btn.addEventListener("click", resetAllFilters);
+        const sub = document.createElement("a");
+        sub.className = "btn-apply";
+        sub.style.height = "36px";
+        sub.style.padding = "0 16px";
+        sub.href = NEWSLETTER_URL;
+        sub.target = "_blank";
+        sub.rel = "noopener";
+        sub.textContent = "Get weekly alerts \u2197";
+        acts.appendChild(btn);
+        acts.appendChild(sub);
         empty.appendChild(p);
-        empty.appendChild(btn);
+        empty.appendChild(acts);
         container.appendChild(empty);
         moreWrap.style.display = "none";
         return;
@@ -1432,9 +1627,13 @@
 
       const slice = filtered.slice(0, visibleLimit);
       const frag = document.createDocumentFragment();
-      for (const job of slice) {
+      const digestPos = Math.min(8, slice.length);
+      slice.forEach((job, idx) => {
         frag.appendChild(buildRow(job));
-      }
+        if (idx === digestPos - 1) {
+          frag.appendChild(buildInlineDigestRow());
+        }
+      });
       container.appendChild(frag);
 
       if (filtered.length > visibleLimit) {
@@ -1461,6 +1660,16 @@
 
     async function init() {
       setupModal();
+
+      if (TELEGRAM_URL && TELEGRAM_URL.startsWith("https://")) {
+        for (const id of ["navTelegramLink", "sideTelegramLink", "footerTelegramLink"]) {
+          const el = document.getElementById(id);
+          if (el) {
+            el.href = TELEGRAM_URL;
+            el.style.display = "";
+          }
+        }
+      }
 
       const searchInput = document.getElementById("searchInput");
       const clearBtn = document.getElementById("clearSearch");
