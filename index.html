@@ -216,26 +216,171 @@
       color: var(--ink-muted);
     }
 
-    /* Deep-link Spotlight (?j=...) */
-    .spotlight {
+    /* Dedicated Single-Role Detail View (?j=...) — Ashby / Linear style */
+    .role-view {
       display: none;
-      border: 1px solid var(--ink);
-      border-radius: var(--radius-md);
-      padding: 20px 22px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .role-view.active { display: block; }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: none;
+      border: none;
+      padding: 0;
       margin-bottom: 28px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: color 0.15s;
+    }
+
+    .back-link:hover { color: var(--ink); }
+
+    .role-header {
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .role-kicker {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+
+    .role-title {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      color: var(--ink);
+      margin-bottom: 20px;
+    }
+
+    .role-cta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-apply-lg {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 40px;
+      padding: 0 20px;
+      border-radius: var(--radius-sm);
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: opacity 0.15s;
+    }
+
+    .btn-apply-lg:hover { opacity: 0.85; }
+
+    .role-facts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+
+    .fact-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .fact-val {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .fact-val.mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .role-section {
+      margin-bottom: 28px;
+    }
+
+    .role-section h2 {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .role-section p, .role-section li {
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+
+    .role-section ul {
+      padding-left: 18px;
+    }
+
+    .role-section li { margin-bottom: 6px; }
+
+    .role-skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .role-skill {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 4px 10px;
       background: var(--bg-subtle);
     }
 
-    .spotlight.active { display: block; }
+    .similar-block {
+      margin-top: 36px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
 
-    .spotlight-kicker {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--ink-muted);
+    .similar-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       margin-bottom: 8px;
+    }
+
+    .similar-head h2 {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .board-view.hidden { display: none; }
+
+    @media (max-width: 640px) {
+      .role-facts { grid-template-columns: 1fr; gap: 12px; }
     }
 
     /* 2-Column Directory Workspace */
@@ -670,21 +815,7 @@
 
     .btn-apply:hover { opacity: 0.84; }
 
-    /* Spotlight Inner Row */
-    .spotlight-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .spotlight-title {
-      font-size: 17px;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      margin-bottom: 4px;
-    }
+    /* Spotlight Inner Row removed — dedicated role-view handles ?j= */
 
     /* Load More & Empty State */
     .load-more-wrap {
@@ -963,20 +1094,23 @@
   </nav>
 
   <div class="shell">
-    <header class="hero">
-      <div class="hero-copy">
-        <h1>Global remote specialist roles.</h1>
-        <p>Flexible hourly and contract openings across engineering, medicine, law, finance, science, and languages — indexed in one searchable board.</p>
-      </div>
-      <div class="hero-stats">
-        <span class="live-indicator"><span class="live-dot"></span><span id="liveCount">Loading index...</span></span>
-        <span class="updated-meta" id="updatedMeta"></span>
-      </div>
-    </header>
+    <!-- Dedicated Single-Role View (?j=...) -->
+    <section id="roleView" class="role-view" aria-live="polite"></section>
 
-    <section id="spotlight" class="spotlight" aria-live="polite"></section>
+    <!-- Main Full Directory View -->
+    <div id="boardView" class="board-view">
+      <header class="hero">
+        <div class="hero-copy">
+          <h1>Global remote specialist roles.</h1>
+          <p>Flexible hourly and contract openings across engineering, medicine, law, finance, science, and languages — indexed in one searchable board.</p>
+        </div>
+        <div class="hero-stats">
+          <span class="live-indicator"><span class="live-dot"></span><span id="liveCount">Loading index...</span></span>
+          <span class="updated-meta" id="updatedMeta"></span>
+        </div>
+      </header>
 
-    <div class="workspace">
+      <div class="workspace">
       <aside class="sidebar" aria-label="Filter roles">
         <div>
           <div class="filter-label">Search</div>
@@ -1038,6 +1172,7 @@
         </div>
       </main>
     </div>
+    </div>
 
     <footer>
       <div class="footer-links">
@@ -1075,8 +1210,7 @@
   <script>
     const REF_CODE = "b137d387-4beb-4988-a2c0-2ae35d895c14";
     const NEWSLETTER_URL = "https://remoterolehub.substack.com/embed";
-    // Paste your public Telegram channel link here (e.g. "https://t.me/remoterolehub") to auto-enable Telegram buttons:
-    const TELEGRAM_URL = "";
+    const TELEGRAM_URL = "https://t.me/remoterolehub";
     const PAGE_SIZE = 35;
     const INITIAL_SIDEBAR_CATS = 10;
 
@@ -1084,7 +1218,7 @@
     const FEATURED_TRACKS = [
       {
         id: "track-global-experts",
-        title: "Multi-Field Remote Expert Pool (Engineering, Finance, Law, Medicine)",
+        title: "Global Remote Expert Pool — All Fields",
         category: "Multi-Domain",
         matchCategories: [
           "Software Engineering",
@@ -1096,7 +1230,7 @@
           "Sciences & Research",
           "Business & Operations"
         ],
-        skills: ["Multiple openings", "Weekly pay", "Flexible hours"],
+        skills: ["Software", "Finance", "Law", "Medicine", "Weekly pay"],
         rateLabel: "Flexible hourly",
         min: 0,
         max: 0,
@@ -1142,7 +1276,7 @@
     let visibleLimit = PAGE_SIZE;
 
     const params = new URLSearchParams(window.location.search);
-    const spotlightId = (params.get("j") || "").replace(/[^a-zA-Z0-9-]/g, "");
+    let activeRoleId = (params.get("j") || "").replace(/[^a-zA-Z0-9-]/g, "");
     const initialCategory = (params.get("c") || "").trim();
     const initialQuery = (params.get("q") || "").trim();
 
@@ -1193,22 +1327,29 @@
       return months[m] + " " + d;
     }
 
+    function formatUpdatedLabel(utcStr) {
+      if (!utcStr) return "";
+      const datePart = utcStr.split(" ")[0];
+      const todayUtc = new Date().toISOString().slice(0, 10);
+      if (datePart === todayUtc) return "Updated today";
+      const nice = formatShortDate(datePart);
+      return nice ? "Updated " + nice : "Updated daily";
+    }
+
     function shareRole(job) {
       const url = getShareUrl(job.id);
-      const rate = formatRate(job);
-      const text = "Thought of you for this remote contract role: " + job.title + " (" + rate + ") — " + url;
       if (navigator.share && /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)) {
-        navigator.share({ title: job.title, text: job.title + " (" + rate + ")", url }).catch(() => {});
+        navigator.share({ title: job.title + " — Remote Role Hub", url }).catch(() => {});
         return;
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => {
-          showToast("Copied share note & link — ready to send to a friend.");
+        navigator.clipboard.writeText(url).then(() => {
+          showToast("Link copied");
         }).catch(() => {
-          window.prompt("Copy message to share:", text);
+          window.prompt("Copy role link:", url);
         });
       } else {
-        window.prompt("Copy message to share:", text);
+        window.prompt("Copy role link:", url);
       }
     }
 
@@ -1293,24 +1434,29 @@
 
       const titleLink = document.createElement("a");
       titleLink.className = "job-title";
-      titleLink.href = getApplyUrl(job);
-      titleLink.target = "_blank";
-      titleLink.rel = "noopener";
+      titleLink.href = getShareUrl(job.id);
       titleLink.textContent = job.title;
+      titleLink.addEventListener("click", (e) => {
+        if (!e.metaKey && !e.ctrlKey && !e.shiftKey) {
+          e.preventDefault();
+          openRoleView(job.id);
+        }
+      });
       titleLine.appendChild(titleLink);
-
-      if (job.featured) {
-        const feat = document.createElement("span");
-        feat.className = "tag-featured";
-        feat.textContent = "Featured";
-        titleLine.appendChild(feat);
-      }
 
       const sub = document.createElement("div");
       sub.className = "job-sub";
 
+      if (job.featured) {
+        const featSpan = document.createElement("span");
+        featSpan.className = "cat-name";
+        featSpan.textContent = "Featured";
+        sub.appendChild(featSpan);
+        sub.appendChild(document.createTextNode(" \u00B7 "));
+      }
+
       const catSpan = document.createElement("span");
-      catSpan.className = "cat-name";
+      catSpan.className = job.featured ? "" : "cat-name";
       catSpan.textContent = job.category || "Specialist";
       sub.appendChild(catSpan);
 
@@ -1355,54 +1501,194 @@
       return row;
     }
 
-    function renderSpotlight() {
-      const box = document.getElementById("spotlight");
-      box.innerHTML = "";
-      box.classList.remove("active");
-      if (!spotlightId) return;
+    function openRoleView(jobId) {
+      activeRoleId = jobId;
+      const u = new URL(window.location.href);
+      u.search = "?j=" + encodeURIComponent(jobId);
+      window.history.pushState({ roleId: jobId }, "", u.toString());
+      renderRoleView();
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
 
-      const match = getCombinedPool().find(j => j.id === spotlightId) || {
-        id: spotlightId,
-        title: (params.get("t") || "Selected Remote Specialist Role").trim(),
+    function closeRoleView() {
+      activeRoleId = "";
+      const u = new URL(window.location.href);
+      u.search = "";
+      window.history.pushState({ roleId: "" }, "", u.toString());
+      document.title = "Remote Role Hub — Global Remote & Specialist Contracts";
+      renderRoleView();
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function renderRoleView() {
+      const view = document.getElementById("roleView");
+      const board = document.getElementById("boardView");
+      view.innerHTML = "";
+
+      if (!activeRoleId) {
+        view.classList.remove("active");
+        board.classList.remove("hidden");
+        return;
+      }
+
+      const pool = getCombinedPool();
+      const job = pool.find(j => j.id === activeRoleId) || {
+        id: activeRoleId,
+        title: (params.get("t") || "Remote Specialist Contract").trim(),
         category: "Remote Contract",
-        skills: ["Flexible Hours"],
+        skills: ["Flexible Hours", "Global Remote"],
         min: 0,
         max: 0
       };
 
-      document.title = match.title + " — Remote Role Hub";
+      document.title = job.title + " — Remote Role Hub";
+      board.classList.add("hidden");
+      view.classList.add("active");
+
+      const back = document.createElement("button");
+      back.type = "button";
+      back.className = "back-link";
+      back.textContent = "\u2190 All " + pool.length + " open roles";
+      back.addEventListener("click", closeRoleView);
+      view.appendChild(back);
+
+      const header = document.createElement("header");
+      header.className = "role-header";
 
       const kicker = document.createElement("div");
-      kicker.className = "spotlight-kicker";
-      kicker.textContent = "Selected Opening";
+      kicker.className = "role-kicker";
+      kicker.textContent = (job.featured ? "FEATURED TRACK \u00B7 " : "") + (job.category || "Specialist").toUpperCase() + " \u00B7 GLOBAL REMOTE";
 
-      const row = document.createElement("div");
-      row.className = "spotlight-row";
+      const h1 = document.createElement("h1");
+      h1.className = "role-title";
+      h1.textContent = job.title;
 
-      const left = document.createElement("div");
-      const t = document.createElement("div");
-      t.className = "spotlight-title";
-      t.textContent = match.title;
-      const meta = document.createElement("div");
-      meta.className = "job-sub";
-      meta.textContent = formatRate(match) + " \u00B7 " + (match.category || "Specialist") + " \u00B7 Global Remote";
-      left.appendChild(t);
-      left.appendChild(meta);
+      const ctaBar = document.createElement("div");
+      ctaBar.className = "role-cta-bar";
 
-      const btn = document.createElement("a");
-      btn.className = "btn-apply";
-      btn.style.height = "36px";
-      btn.style.padding = "0 16px";
-      btn.href = getApplyUrl(match);
-      btn.target = "_blank";
-      btn.rel = "noopener";
-      btn.textContent = "Apply now \u2197";
+      const applyBtn = document.createElement("a");
+      applyBtn.className = "btn-apply-lg";
+      applyBtn.href = getApplyUrl(job);
+      applyBtn.target = "_blank";
+      applyBtn.rel = "noopener";
+      applyBtn.textContent = "Apply for this role \u2197";
 
-      row.appendChild(left);
-      row.appendChild(btn);
-      box.appendChild(kicker);
-      box.appendChild(row);
-      box.classList.add("active");
+      const copyBtn = document.createElement("button");
+      copyBtn.type = "button";
+      copyBtn.className = "btn-ghost";
+      copyBtn.style.height = "40px";
+      copyBtn.textContent = "Copy role link";
+      copyBtn.addEventListener("click", () => shareRole(job));
+
+      ctaBar.appendChild(applyBtn);
+      ctaBar.appendChild(copyBtn);
+      header.appendChild(kicker);
+      header.appendChild(h1);
+      header.appendChild(ctaBar);
+      view.appendChild(header);
+
+      // Structured facts bar
+      const facts = document.createElement("div");
+      facts.className = "role-facts";
+
+      const f1 = document.createElement("div");
+      f1.innerHTML = '<div class="fact-label">Compensation</div>';
+      const v1 = document.createElement("div");
+      v1.className = "fact-val mono";
+      v1.textContent = formatRate(job);
+      f1.appendChild(v1);
+
+      const f2 = document.createElement("div");
+      f2.innerHTML = '<div class="fact-label">Field</div>';
+      const v2 = document.createElement("div");
+      v2.className = "fact-val";
+      v2.textContent = job.category || "Specialist";
+      f2.appendChild(v2);
+
+      const f3 = document.createElement("div");
+      f3.innerHTML = '<div class="fact-label">Format</div>';
+      const v3 = document.createElement("div");
+      v3.className = "fact-val";
+      v3.textContent = "Remote · Flexible contract";
+      f3.appendChild(v3);
+
+      facts.appendChild(f1);
+      facts.appendChild(f2);
+      facts.appendChild(f3);
+      view.appendChild(facts);
+
+      // Key skills
+      const skills = Array.isArray(job.skills) ? job.skills : [];
+      if (skills.length > 0) {
+        const secSkills = document.createElement("div");
+        secSkills.className = "role-section";
+        const h2 = document.createElement("h2");
+        h2.textContent = "Key areas & skills";
+        const wrap = document.createElement("div");
+        wrap.className = "role-skills";
+        for (const s of skills) {
+          const pill = document.createElement("span");
+          pill.className = "role-skill";
+          pill.textContent = s;
+          wrap.appendChild(pill);
+        }
+        secSkills.appendChild(h2);
+        secSkills.appendChild(wrap);
+        view.appendChild(secSkills);
+      }
+
+      // Concise screen tips
+      const secTips = document.createElement("div");
+      secTips.className = "role-section";
+      const h2Tips = document.createElement("h2");
+      h2Tips.textContent = "Before you apply";
+      const ul = document.createElement("ul");
+      const tips = [
+        "Full role scope, exact schedule, and onboarding requirements are shown on the application page.",
+        "If an automated spoken technical screen (~20 min) is included, use a laptop/desktop with a clear mic, quiet room, and single monitor without switching tabs.",
+        "Pause 1 second after each question finishes and walk through concrete real-world projects and trade-offs."
+      ];
+      for (const tip of tips) {
+        const li = document.createElement("li");
+        li.textContent = tip;
+        ul.appendChild(li);
+      }
+      secTips.appendChild(h2Tips);
+      secTips.appendChild(ul);
+      view.appendChild(secTips);
+
+      // Inline digest strip on the single-role page too
+      view.appendChild(buildInlineDigestRow());
+
+      // Related roles in the same category (max 4, never duplicating the current role)
+      const related = pool
+        .filter(j => j.id !== job.id && (j.category === job.category || (Array.isArray(j.matchCategories) && j.matchCategories.includes(job.category))))
+        .slice(0, 4);
+
+      if (related.length > 0) {
+        const sim = document.createElement("div");
+        sim.className = "similar-block";
+        const head = document.createElement("div");
+        head.className = "similar-head";
+        const sh2 = document.createElement("h2");
+        sh2.textContent = "More openings in " + (job.category || "this field");
+        const allBtn = document.createElement("button");
+        allBtn.type = "button";
+        allBtn.className = "nav-link";
+        allBtn.textContent = "Browse all \u2192";
+        allBtn.addEventListener("click", closeRoleView);
+        head.appendChild(sh2);
+        head.appendChild(allBtn);
+        sim.appendChild(head);
+
+        const rows = document.createElement("div");
+        rows.className = "job-rows";
+        for (const r of related) {
+          rows.appendChild(buildRow(r));
+        }
+        sim.appendChild(rows);
+        view.appendChild(sim);
+      }
     }
 
     function getCombinedPool() {
@@ -1730,6 +2016,19 @@
         renderRows();
       });
 
+      window.addEventListener("popstate", () => {
+        const p = new URLSearchParams(window.location.search);
+        activeRoleId = (p.get("j") || "").replace(/[^a-zA-Z0-9-]/g, "");
+        renderRoleView();
+      });
+
+      document.querySelector(".brand").addEventListener("click", (e) => {
+        if (activeRoleId && !e.metaKey && !e.ctrlKey) {
+          e.preventDefault();
+          closeRoleView();
+        }
+      });
+
       try {
         const resp = await fetch("./jobs.json?v=" + Math.floor(Date.now() / 3600000));
         if (!resp.ok) throw new Error("HTTP " + resp.status);
@@ -1738,19 +2037,19 @@
         const total = directoryJobs.length + FEATURED_TRACKS.length;
         document.getElementById("liveCount").textContent = total + " live roles";
         if (data.updated_at) {
-          document.getElementById("updatedMeta").textContent = "Updated " + data.updated_at;
+          document.getElementById("updatedMeta").textContent = formatUpdatedLabel(data.updated_at);
         }
-        renderSpotlight();
         buildCategories();
         renderFilters();
         renderRows();
+        renderRoleView();
       } catch (err) {
         directoryJobs = [];
         document.getElementById("liveCount").textContent = FEATURED_TRACKS.length + " featured tracks";
-        renderSpotlight();
         buildCategories();
         renderFilters();
         renderRows();
+        renderRoleView();
       }
     }
 
