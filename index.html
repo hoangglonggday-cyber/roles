@@ -293,7 +293,7 @@
 
     .role-facts {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 16px;
       padding: 18px 0;
       border-bottom: 1px solid var(--border);
@@ -318,6 +318,19 @@
     .fact-val.mono {
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
+    }
+
+    .inline-link {
+      color: var(--ink);
+      font-weight: 500;
+      text-decoration: none;
+      border-bottom: 1px solid var(--border-strong);
+      padding-bottom: 1px;
+      transition: border-color 0.15s;
+    }
+
+    .inline-link:hover {
+      border-color: var(--ink);
     }
 
     .role-section {
@@ -379,8 +392,8 @@
 
     .board-view.hidden { display: none; }
 
-    @media (max-width: 640px) {
-      .role-facts { grid-template-columns: 1fr; gap: 12px; }
+    @media (max-width: 680px) {
+      .role-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; }
     }
 
     /* 2-Column Directory Workspace */
@@ -395,9 +408,13 @@
     .sidebar {
       position: sticky;
       top: 76px;
+      max-height: calc(100vh - 96px);
+      overflow-y: auto;
+      scrollbar-width: thin;
       display: flex;
       flex-direction: column;
-      gap: 22px;
+      gap: 20px;
+      padding-bottom: 12px;
     }
 
     .filter-label {
@@ -1021,6 +1038,9 @@
       }
       .sidebar {
         position: static;
+        max-height: none;
+        overflow-y: visible;
+        padding-bottom: 0;
         gap: 12px;
       }
       .sidebar-cats-block, .side-digest {
@@ -1142,6 +1162,12 @@
             <a id="sideTelegramLink" href="#" target="_blank" rel="noopener" style="display:none;">Telegram &rarr;</a>
           </div>
         </div>
+
+        <div class="side-digest">
+          <div class="filter-label">USD Payouts</div>
+          <p>Working outside the US? Receive international USD payouts with lower FX spreads.</p>
+          <a href="https://wise.com/invite/dic/quockhanht29" target="_blank" rel="noopener noreferrer">Set up Wise &#8599;</a>
+        </div>
       </aside>
 
       <main>
@@ -1201,7 +1227,7 @@
           <li><strong>Environment:</strong> Use a laptop or desktop with a working webcam, clear microphone, quiet room, and a single monitor. Do not switch browser tabs during the session.</li>
           <li><strong>Audio pacing:</strong> Pause roughly 1 second after the interviewer finishes speaking so speech-to-text does not clip your opening sentence.</li>
           <li><strong>Concrete depth:</strong> Keep answers concise (2–3 min) and focus on real projects, architectural trade-offs, edge cases, and debugging decisions.</li>
-          <li><strong>Payouts:</strong> Most contracts pay internationally in USD via bank wire, Stripe, Deel, Payoneer, or <a href="https://wise.com/invite/dic/quockhanht29" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">Wise</a>.</li>
+          <li><strong>Payouts:</strong> Most contracts pay internationally in USD via bank wire, Stripe, Deel, Payoneer, or <a class="inline-link" href="https://wise.com/invite/dic/quockhanht29" target="_blank" rel="noopener noreferrer">Wise</a>.</li>
         </ul>
       </div>
     </div>
@@ -1211,6 +1237,7 @@
     const REF_CODE = "b137d387-4beb-4988-a2c0-2ae35d895c14";
     const NEWSLETTER_URL = "https://remoterolehub.substack.com/embed";
     const TELEGRAM_URL = "https://t.me/remoterolehub";
+    const WISE_URL = "https://wise.com/invite/dic/quockhanht29";
     const PAGE_SIZE = 35;
     const INITIAL_SIDEBAR_CATS = 10;
 
@@ -1609,12 +1636,27 @@
       f3.innerHTML = '<div class="fact-label">Format</div>';
       const v3 = document.createElement("div");
       v3.className = "fact-val";
-      v3.textContent = "Remote · Flexible contract";
+      v3.textContent = "Remote · Contract";
       f3.appendChild(v3);
+
+      const f4 = document.createElement("div");
+      f4.innerHTML = '<div class="fact-label">Payouts</div>';
+      const v4 = document.createElement("div");
+      v4.className = "fact-val";
+      v4.appendChild(document.createTextNode("USD · "));
+      const wiseFactLink = document.createElement("a");
+      wiseFactLink.className = "inline-link";
+      wiseFactLink.href = WISE_URL;
+      wiseFactLink.target = "_blank";
+      wiseFactLink.rel = "noopener noreferrer";
+      wiseFactLink.textContent = "Wise \u2197";
+      v4.appendChild(wiseFactLink);
+      f4.appendChild(v4);
 
       facts.appendChild(f1);
       facts.appendChild(f2);
       facts.appendChild(f3);
+      facts.appendChild(f4);
       view.appendChild(facts);
 
       // Key skills
@@ -1653,6 +1695,17 @@
         li.textContent = tip;
         ul.appendChild(li);
       }
+      const payoutLi = document.createElement("li");
+      payoutLi.appendChild(document.createTextNode("International payouts are typically sent in USD via bank wire, Deel, or "));
+      const payoutWise = document.createElement("a");
+      payoutWise.className = "inline-link";
+      payoutWise.href = WISE_URL;
+      payoutWise.target = "_blank";
+      payoutWise.rel = "noopener noreferrer";
+      payoutWise.textContent = "Wise";
+      payoutLi.appendChild(payoutWise);
+      payoutLi.appendChild(document.createTextNode(" (useful for avoiding high local bank FX spreads)."));
+      ul.appendChild(payoutLi);
       secTips.appendChild(h2Tips);
       secTips.appendChild(ul);
       view.appendChild(secTips);
