@@ -3,77 +3,1128 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Role Notes</title>
+  <title>Remote Role Hub — Live Global Contract &amp; Specialist Roles</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111827'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-weight='700' font-size='14'%3ERR%3C/text%3E%3C/svg%3E" />
+  <meta name="description" content="Curated directory of live remote contract and domain specialist roles across micro1, Mercor, and Turing — filterable by field, skills, and hourly rate." />
+  <meta property="og:title" content="Remote Role Hub — Live Global Contract &amp; Specialist Roles" />
+  <meta property="og:description" content="Browse live remote hourly and contract specialist roles across Software, Medicine, Law, Finance, Science, Languages, and more." />
+  <meta property="og:type" content="website" />
   <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --border: #e5e7eb;
+      --border-strong: #d1d5db;
+      --text: #111827;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+      --accent: #111827;
+      --accent-hover: #1f2937;
+      --green-bg: #ecfdf5;
+      --green-text: #065f46;
+      --green-border: #a7f3d0;
+      --blue-bg: #eff6ff;
+      --blue-text: #1d4ed8;
+      --purple-bg: #f5f3ff;
+      --purple-text: #5b21b6;
+      --tag-bg: #f3f4f6;
+      --radius: 10px;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Helvetica, Arial, sans-serif;
-      background: #ffffff;
-      color: #1f2328;
-      line-height: 1.65;
-      padding: 56px 20px 80px;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
-    main { max-width: 580px; margin: 0 auto; }
-    .meta { font-size: 0.82rem; color: #656d76; margin-bottom: 8px; }
-    h1 { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.02em; color: #111827; margin-bottom: 14px; line-height: 1.3; }
-    p { font-size: 0.95rem; color: #374151; margin-bottom: 18px; }
-    hr { border: 0; border-top: 1px solid #eaecef; margin: 24px 0; }
-    h2 { font-size: 0.92rem; font-weight: 600; color: #111827; margin-bottom: 10px; }
-    ul { padding-left: 20px; color: #374151; font-size: 0.92rem; }
-    li { margin-bottom: 8px; }
-    .btn {
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 18px 72px;
+    }
+
+    /* Header */
+    header {
+      margin-bottom: 22px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--green-text);
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
       display: inline-block;
-      background: #111827;
+    }
+
+    .updated-text {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    h1 {
+      font-size: clamp(1.55rem, 3.2vw, 2.1rem);
+      font-weight: 750;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 0.96rem;
+      color: var(--text-secondary);
+      max-width: 700px;
+    }
+
+    /* Partner Platforms Section */
+    .section-heading {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin: 24px 0 10px;
+    }
+
+    .platforms-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .platform-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .platform-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .platform-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .platform-name {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .platform-pill {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--purple-text);
+      background: var(--purple-bg);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .platform-desc {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .platform-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 4px;
+    }
+
+    .platform-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Interview Guide Accordion */
+    details.guide {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin: 18px 0 22px;
+    }
+
+    details.guide summary {
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    details.guide summary::-webkit-details-marker { display: none; }
+
+    details.guide summary::after {
+      content: "+";
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    details.guide[open] summary::after { content: "−"; }
+
+    .guide-body {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.89rem;
+      color: var(--text-secondary);
+    }
+
+    .guide-body ul {
+      padding-left: 18px;
+      margin-top: 6px;
+    }
+
+    .guide-body li {
+      margin-bottom: 6px;
+    }
+
+    /* Highlighted Single Role (?j=...) */
+    .featured-wrap {
+      display: none;
+      background: var(--surface);
+      border: 2px solid var(--text);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    .featured-wrap.active { display: block; }
+
+    .featured-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--blue-text);
+      margin-bottom: 6px;
+    }
+
+    /* Search & Controls */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .search-box {
+      flex: 1 1 260px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 36px 10px 14px;
+      font-size: 0.94rem;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--text);
+      box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.08);
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 1rem;
+      display: none;
+      padding: 2px 6px;
+    }
+
+    .clear-btn.visible { display: block; }
+
+    select.sort-select {
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    /* Category Pills */
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 18px;
+    }
+
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .pill.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .pill .cnt {
+      opacity: 0.72;
+      margin-left: 4px;
+      font-size: 0.78rem;
+    }
+
+    .results-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* Job List */
+    .job-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .job-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .job-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .job-main {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .job-title {
+      font-size: 1rem;
+      font-weight: 650;
+      color: var(--text);
+      margin-bottom: 6px;
+      line-height: 1.35;
+    }
+
+    .job-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .rate-tag {
+      font-size: 0.8rem;
+      font-weight: 650;
+      color: var(--green-text);
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .cat-tag {
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--blue-text);
+      background: var(--blue-bg);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .skill-tag {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      background: var(--tag-bg);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .job-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-apply {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--accent);
       color: #ffffff;
       text-decoration: none;
-      padding: 11px 20px;
-      border-radius: 6px;
-      font-size: 0.92rem;
-      font-weight: 500;
+      padding: 9px 15px;
+      border-radius: 7px;
+      font-size: 0.86rem;
+      font-weight: 550;
+      white-space: nowrap;
       transition: background 0.15s;
     }
-    .btn:hover { background: #374151; }
+
+    .btn-apply:hover { background: var(--accent-hover); }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 7px;
+      font-size: 0.85rem;
+      font-weight: 550;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--text);
+      background: var(--tag-bg);
+    }
+
+    .rate-filter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 13px;
+      font-size: 0.88rem;
+      font-weight: 550;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+
+    .rate-filter-btn:hover {
+      border-color: var(--text);
+      color: var(--text);
+    }
+
+    .rate-filter-btn.active {
+      background: var(--green-bg);
+      color: var(--green-text);
+      border-color: var(--green-border);
+    }
+
+    .alert-box {
+      display: none;
+      margin: 22px 0 6px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .alert-box.active { display: flex; }
+
+    .btn-share {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-secondary);
+      padding: 8px 10px;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-share:hover {
+      border-color: var(--text);
+      color: var(--text);
+    }
+
+    .load-more-wrap {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .btn-more {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 550;
+      cursor: pointer;
+    }
+
+    .btn-more:hover { background: var(--tag-bg); }
+
+    .empty-state {
+      text-align: center;
+      padding: 42px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+    }
+
+    /* Payout Tip Banner (Wise) */
+    .payout-box {
+      margin-top: 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .payout-title {
+      font-size: 0.94rem;
+      font-weight: 650;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .payout-desc {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    footer {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    @media (max-width: 720px) {
+      .platforms-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 24px 14px 56px; }
+      .job-card, .payout-box, .alert-box {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+      }
+      .job-actions {
+        justify-content: flex-start;
+      }
+      .btn-apply, .btn-outline { flex: 1; justify-content: center; }
+    }
   </style>
 </head>
 <body>
-  <main>
-    <div class="meta">Remote contract · Flexible hours</div>
-    <h1 id="roleTitle">AI &amp; Engineering Role</h1>
-    <p>
-      Hosted on <strong>micro1.ai</strong> — full pay range, scope, and schedule are on the application page below.
-    </p>
+  <div class="container">
+    <header>
+      <div class="badge-row">
+        <span class="live-badge"><span class="live-dot"></span> <span id="totalBadge">Loading open roles...</span></span>
+        <span class="updated-text" id="updatedText"></span>
+      </div>
+      <h1>Remote Role Hub</h1>
+      <p class="subtitle">
+        Curated directory of live remote, flexible-hour contract openings across <strong>micro1</strong>, <strong>Mercor</strong>, and <strong>Turing</strong> — spanning Engineering, Medicine, Law, Finance, Science, Languages, and more.
+      </p>
+    </header>
 
-    <p>
-      <a id="applyBtn" class="btn" href="https://www.micro1.ai/experts/opportunities" target="_blank" rel="noopener noreferrer">
-        View role &amp; apply on micro1.ai &rarr;
+    <div class="section-heading">Featured Global Remote Platforms</div>
+    <section class="platforms-grid" aria-label="Featured remote platforms">
+      <article class="platform-card">
+        <div>
+          <div class="platform-top">
+            <span class="platform-name">Mercor</span>
+            <span class="platform-pill">Global Remote · Weekly Pay</span>
+          </div>
+          <p class="platform-desc">
+            Remote expert contracts across Software Engineering, Machine Learning, Finance, Law, Medicine, Research, and Domain Specialists.
+          </p>
+        </div>
+        <div class="platform-footer">
+          <span class="platform-meta">Hourly contracts · Flexible</span>
+          <a class="btn-apply" href="https://work.mercor.com?referralCode=6b872d97-3a10-b4c5-b298-bda494a4fa59&utm_campaign=platform&utm_medium=direct&utm_source=referral" target="_blank" rel="noopener noreferrer">
+            Explore Mercor &rarr;
+          </a>
+        </div>
+      </article>
+
+      <article class="platform-card">
+        <div>
+          <div class="platform-top">
+            <span class="platform-name">Turing</span>
+            <span class="platform-pill">Global Remote · Technical &amp; Domain</span>
+          </div>
+          <p class="platform-desc">
+            Remote contract &amp; long-term roles across software engineering, AI evaluation, cybersecurity, data, linguistics, media, and generalist tracks.
+          </p>
+        </div>
+        <!-- Swap the links below for Turing's General Referral Link once ID verification finishes -->
+        <div class="platform-footer" style="flex-wrap:wrap;">
+          <a class="btn-apply" href="https://work.turing.com/r/7wDeB4ZlfK" target="_blank" rel="noopener noreferrer">
+            Generalist Roles &rarr;
+          </a>
+          <a class="btn-outline" href="https://work.turing.com/r/ykabqAhaPm" target="_blank" rel="noopener noreferrer">
+            Cybersecurity &rarr;
+          </a>
+        </div>
+      </article>
+    </section>
+
+    <details class="guide">
+      <summary>How to pass AI technical screens (micro1 Zara / Mercor / Turing) — quick tips</summary>
+      <div class="guide-body">
+        <p>Most AI expert platforms include a 15–30 minute spoken AI technical interview before matching you to paid projects:</p>
+        <ul>
+          <li><strong>Setup matters:</strong> Use a laptop/desktop with a working webcam, clear microphone, quiet room, and a single monitor (do not switch browser tabs during the session).</li>
+          <li><strong>Pacing:</strong> Wait 1 second after the AI interviewer finishes speaking before answering so speech-to-text does not clip your opening words.</li>
+          <li><strong>Depth over buzzwords:</strong> Keep answers focused (2–3 minutes) and walk through real projects, concrete trade-offs, edge cases, and debugging decisions.</li>
+          <li><strong>Global remote &amp; async:</strong> Most contracts are flexible hourly work paid internationally via Stripe, Deel, Wise, or bank transfer.</li>
+        </ul>
+      </div>
+    </details>
+
+    <section id="featuredWrap" class="featured-wrap" aria-live="polite"></section>
+
+    <div class="section-heading">micro1.ai — Searchable Live Role Directory</div>
+
+    <div class="controls">
+      <div class="search-box">
+        <input id="searchInput" type="search" placeholder="Search micro1 roles or skills (e.g. Python, Vietnamese, Doctor, Finance, Math)..." autocomplete="off" />
+        <button id="clearSearch" class="clear-btn" type="button" aria-label="Clear search">&times;</button>
+      </div>
+      <button id="highPayBtn" class="rate-filter-btn" type="button" aria-pressed="false">$100+/hr only</button>
+      <select id="sortSelect" class="sort-select" aria-label="Sort roles">
+        <option value="pay_desc">Sort: Highest hourly rate</option>
+        <option value="newest">Sort: Newest posted</option>
+        <option value="title_asc">Sort: Title A–Z</option>
+      </select>
+    </div>
+
+    <div id="categoryPills" class="pills" role="tablist" aria-label="Filter by category"></div>
+
+    <div class="results-bar">
+      <span id="resultsCount">Loading...</span>
+      <span id="activeFilterNote"></span>
+    </div>
+
+    <main id="jobList" class="job-list"></main>
+
+    <div id="loadMoreWrap" class="load-more-wrap" style="display:none;">
+      <button id="loadMoreBtn" class="btn-more" type="button">Show more roles</button>
+    </div>
+
+    <aside id="alertBox" class="alert-box" aria-label="Weekly job alerts">
+      <div>
+        <div class="payout-title">Weekly Remote Role Digest (Free)</div>
+        <p class="payout-desc">
+          Get 1 concise email per week highlighting newly opened high-rate remote specialist contracts across micro1, Mercor, and Turing. Double opt-in, unsubscribe anytime.
+        </p>
+      </div>
+      <a id="newsletterBtn" class="btn-apply" href="#" target="_blank" rel="noopener noreferrer">
+        Subscribe free &rarr;
       </a>
-    </p>
+    </aside>
 
-    <hr />
+    <aside class="payout-box" aria-label="International payout tip">
+      <div>
+        <div class="payout-title">Getting paid internationally (USD / EUR / GBP)?</div>
+        <p class="payout-desc">
+          Many remote contractors use <strong>Wise</strong> to receive international transfers at real mid-market exchange rates with low conversion fees.
+        </p>
+      </div>
+      <a class="btn-outline" href="https://wise.com/invite/dic/quockhanht29" target="_blank" rel="noopener noreferrer">
+        Open Wise account &rarr;
+      </a>
+    </aside>
 
-    <h2>Quick notes for the technical screen (~20–30 min)</h2>
-    <ul>
-      <li>Use a laptop or desktop with a working webcam, clear mic, quiet room, and a single monitor.</li>
-      <li>The screen is a spoken AI interview (Zara) — wait for it to finish speaking before replying, and avoid switching tabs or external tools.</li>
-      <li>Keep answers concise (2–3 min) and focus on real project architecture and trade-offs.</li>
-    </ul>
-  </main>
+    <footer>
+      Curated directory of public remote &amp; specialist openings across <strong>micro1.ai</strong>, <strong>Mercor</strong>, and <strong>Turing</strong> for faster browsing by domain.
+      Links include a referral tag at zero cost to applicants — final pay rates, eligibility, and hiring decisions are managed directly by each platform.
+    </footer>
+  </div>
 
   <script>
     const REF_CODE = "b137d387-4beb-4988-a2c0-2ae35d895c14";
-    const params = new URLSearchParams(window.location.search);
-    const jobId = (params.get("j") || "").replace(/[^a-zA-Z0-9-]/g, "");
-    const title = (params.get("t") || "").trim();
+    const NEWSLETTER_URL = "https://remoterolehub.substack.com/subscribe";
+    const PAGE_SIZE = 30;
+    const INITIAL_PILL_LIMIT = 8;
 
-    if (title) {
-      document.getElementById("roleTitle").textContent = title;
-      document.title = title;
+    let allJobs = [];
+    let dynamicCategories = ["All"];
+    let showAllCategories = false;
+    let activeCategory = "All";
+    let searchQuery = "";
+    let highPayOnly = false;
+    let sortMode = "pay_desc";
+    let visibleLimit = PAGE_SIZE;
+
+    const params = new URLSearchParams(window.location.search);
+    const featuredJobId = (params.get("j") || "").replace(/[^a-zA-Z0-9-]/g, "");
+    const initialCategory = (params.get("c") || "").trim();
+    const initialQuery = (params.get("q") || "").trim();
+
+    if (initialQuery) {
+      searchQuery = initialQuery;
     }
-    if (jobId) {
-      document.getElementById("applyBtn").href =
-        "https://jobs.micro1.ai/post/" + encodeURIComponent(jobId) + "?referralCode=" + encodeURIComponent(REF_CODE);
+
+    function applyUrl(jobId) {
+      return "https://jobs.micro1.ai/post/" + encodeURIComponent(jobId) + "?referralCode=" + encodeURIComponent(REF_CODE);
     }
+
+    function shareUrl(jobId) {
+      const u = new URL(window.location.href);
+      u.search = "?j=" + encodeURIComponent(jobId);
+      return u.toString();
+    }
+
+    function formatRate(job) {
+      const mn = Number(job.min || 0);
+      const mx = Number(job.max || 0);
+      if (mn > 0 && mx > 0 && mn !== mx) return "$" + mn + "–$" + mx + "/hr";
+      if (mx > 0) return "$" + mx + "/hr";
+      if (mn > 0) return "$" + mn + "+/hr";
+      return "Competitive rate";
+    }
+
+    function buildJobCard(job, isFeatured) {
+      const card = document.createElement("article");
+      card.className = isFeatured ? "" : "job-card";
+
+      const main = document.createElement("div");
+      main.className = "job-main";
+
+      if (isFeatured) {
+        const lbl = document.createElement("div");
+        lbl.className = "featured-label";
+        lbl.textContent = "Selected Role";
+        main.appendChild(lbl);
+      }
+
+      const title = document.createElement("div");
+      title.className = "job-title";
+      title.textContent = job.title;
+      main.appendChild(title);
+
+      const meta = document.createElement("div");
+      meta.className = "job-meta";
+
+      const rate = document.createElement("span");
+      rate.className = "rate-tag";
+      rate.textContent = formatRate(job);
+      meta.appendChild(rate);
+
+      const cat = document.createElement("span");
+      cat.className = "cat-tag";
+      cat.textContent = job.category || "Specialist";
+      meta.appendChild(cat);
+
+      const skills = Array.isArray(job.skills) ? job.skills.slice(0, 4) : [];
+      for (const s of skills) {
+        const tag = document.createElement("span");
+        tag.className = "skill-tag";
+        tag.textContent = s;
+        meta.appendChild(tag);
+      }
+
+      main.appendChild(meta);
+
+      const actions = document.createElement("div");
+      actions.className = "job-actions";
+      if (isFeatured) {
+        actions.style.marginTop = "14px";
+      }
+
+      const btn = document.createElement("a");
+      btn.className = "btn-apply";
+      btn.href = applyUrl(job.id);
+      btn.target = "_blank";
+      btn.rel = "noopener noreferrer";
+      btn.textContent = "Apply on micro1 \u2192";
+      actions.appendChild(btn);
+
+      const share = document.createElement("button");
+      share.type = "button";
+      share.className = "btn-share";
+      share.textContent = "Copy link";
+      share.addEventListener("click", () => {
+        const url = shareUrl(job.id);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(() => {
+            share.textContent = "Copied!";
+            setTimeout(() => { share.textContent = "Copy link"; }, 1400);
+          }).catch(() => {
+            window.prompt("Copy role link:", url);
+          });
+        } else {
+          window.prompt("Copy role link:", url);
+        }
+      });
+      actions.appendChild(share);
+
+      card.appendChild(main);
+      card.appendChild(actions);
+      return card;
+    }
+
+    function renderFeatured() {
+      const wrap = document.getElementById("featuredWrap");
+      wrap.innerHTML = "";
+      wrap.classList.remove("active");
+      if (!featuredJobId) return;
+
+      const match = allJobs.find(j => j.id === featuredJobId);
+      if (match) {
+        document.title = match.title + " — Remote Role Hub";
+        wrap.appendChild(buildJobCard(match, true));
+        wrap.classList.add("active");
+      } else {
+        const fallback = {
+          id: featuredJobId,
+          title: (params.get("t") || "Featured micro1.ai Contract Role").trim(),
+          min: 0,
+          max: 0,
+          category: "Remote Contract",
+          skills: ["Flexible Hours", "Global Remote"]
+        };
+        wrap.appendChild(buildJobCard(fallback, true));
+        wrap.classList.add("active");
+      }
+    }
+
+    function getFilteredJobs() {
+      const q = searchQuery.trim().toLowerCase();
+      const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
+
+      let list = allJobs.filter(job => {
+        if (activeCategory !== "All" && job.category !== activeCategory) return false;
+        if (highPayOnly && Math.max(Number(job.max || 0), Number(job.min || 0)) < 100) return false;
+        if (tokens.length > 0) {
+          const hay = (job.title + " " + (job.category || "") + " " + (job.skills || []).join(" ")).toLowerCase();
+          for (const t of tokens) {
+            if (!hay.includes(t)) return false;
+          }
+        }
+        return true;
+      });
+
+      if (sortMode === "title_asc") {
+        list = list.slice().sort((a, b) => a.title.localeCompare(b.title));
+      } else if (sortMode === "newest") {
+        list = list.slice().sort((a, b) => (b.posted || "").localeCompare(a.posted || "") || (b.max || 0) - (a.max || 0));
+      } else {
+        list = list.slice().sort((a, b) => {
+          const aMax = a.max || a.min || 0;
+          const bMax = b.max || b.min || 0;
+          if (bMax !== aMax) return bMax - aMax;
+          if ((b.min || 0) !== (a.min || 0)) return (b.min || 0) - (a.min || 0);
+          return a.title.localeCompare(b.title);
+        });
+      }
+      return list;
+    }
+
+    function buildDynamicCategories() {
+      const counts = {};
+      for (const j of allJobs) {
+        const cat = (j.category || "Other Specialists").trim();
+        counts[cat] = (counts[cat] || 0) + 1;
+      }
+      const sorted = Object.keys(counts).sort((a, b) => {
+        if (a === "Other Specialists") return 1;
+        if (b === "Other Specialists") return -1;
+        return counts[b] - counts[a] || a.localeCompare(b);
+      });
+      dynamicCategories = ["All", ...sorted];
+      if (initialCategory) {
+        const match = dynamicCategories.find(c => c.toLowerCase() === initialCategory.toLowerCase());
+        if (match) {
+          activeCategory = match;
+          if (dynamicCategories.indexOf(match) > INITIAL_PILL_LIMIT) {
+            showAllCategories = true;
+          }
+        }
+      }
+    }
+
+    function renderPills() {
+      const container = document.getElementById("categoryPills");
+      container.innerHTML = "";
+      const baseJobs = highPayOnly
+        ? allJobs.filter(j => Math.max(Number(j.max || 0), Number(j.min || 0)) >= 100)
+        : allJobs;
+      const counts = { All: baseJobs.length };
+      for (const j of baseJobs) {
+        const cat = (j.category || "Other Specialists").trim();
+        counts[cat] = (counts[cat] || 0) + 1;
+      }
+
+      const maxShow = showAllCategories ? dynamicCategories.length : Math.min(dynamicCategories.length, INITIAL_PILL_LIMIT + 1);
+      const visibleCats = dynamicCategories.slice(0, maxShow);
+
+      for (const cat of visibleCats) {
+        const count = counts[cat] || 0;
+        if (cat !== "All" && count === 0 && activeCategory !== cat) continue;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pill" + (activeCategory === cat ? " active" : "");
+        btn.setAttribute("role", "tab");
+        btn.setAttribute("aria-selected", activeCategory === cat ? "true" : "false");
+
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = cat;
+        const cntSpan = document.createElement("span");
+        cntSpan.className = "cnt";
+        cntSpan.textContent = "(" + count + ")";
+
+        btn.appendChild(nameSpan);
+        btn.appendChild(cntSpan);
+        btn.addEventListener("click", () => {
+          activeCategory = cat;
+          visibleLimit = PAGE_SIZE;
+          renderPills();
+          renderJobs();
+        });
+        container.appendChild(btn);
+      }
+
+      if (dynamicCategories.length > INITIAL_PILL_LIMIT + 1) {
+        const toggle = document.createElement("button");
+        toggle.type = "button";
+        toggle.className = "pill";
+        toggle.textContent = showAllCategories
+          ? "Show fewer"
+          : "+ " + (dynamicCategories.length - (INITIAL_PILL_LIMIT + 1)) + " more categories";
+        toggle.addEventListener("click", () => {
+          showAllCategories = !showAllCategories;
+          renderPills();
+        });
+        container.appendChild(toggle);
+      }
+    }
+
+    function renderJobs() {
+      const listEl = document.getElementById("jobList");
+      const countEl = document.getElementById("resultsCount");
+      const noteEl = document.getElementById("activeFilterNote");
+      const moreWrap = document.getElementById("loadMoreWrap");
+
+      const filtered = getFilteredJobs();
+      listEl.innerHTML = "";
+
+      countEl.textContent = "Showing " + Math.min(filtered.length, visibleLimit) + " of " + filtered.length + " open micro1 roles";
+      noteEl.textContent = activeCategory !== "All" ? "Category: " + activeCategory : "";
+
+      if (filtered.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        const msg = document.createElement("p");
+        msg.textContent = "No micro1 roles matched your filters. Try clearing filters — or explore Mercor and Turing above.";
+        empty.appendChild(msg);
+        const resetBtn = document.createElement("button");
+        resetBtn.type = "button";
+        resetBtn.className = "btn-more";
+        resetBtn.style.marginTop = "12px";
+        resetBtn.textContent = "Reset filters";
+        resetBtn.addEventListener("click", () => {
+          activeCategory = "All";
+          searchQuery = "";
+          highPayOnly = false;
+          visibleLimit = PAGE_SIZE;
+          document.getElementById("searchInput").value = "";
+          document.getElementById("clearSearch").classList.remove("visible");
+          const hp = document.getElementById("highPayBtn");
+          hp.classList.remove("active");
+          hp.setAttribute("aria-pressed", "false");
+          renderPills();
+          renderJobs();
+        });
+        empty.appendChild(resetBtn);
+        listEl.appendChild(empty);
+        moreWrap.style.display = "none";
+        return;
+      }
+
+      const slice = filtered.slice(0, visibleLimit);
+      const frag = document.createDocumentFragment();
+      for (const job of slice) {
+        frag.appendChild(buildJobCard(job, false));
+      }
+      listEl.appendChild(frag);
+
+      if (filtered.length > visibleLimit) {
+        moreWrap.style.display = "block";
+        document.getElementById("loadMoreBtn").textContent =
+          "Show more roles (" + (filtered.length - visibleLimit) + " remaining)";
+      } else {
+        moreWrap.style.display = "none";
+      }
+    }
+
+    async function init() {
+      const searchInput = document.getElementById("searchInput");
+      const clearBtn = document.getElementById("clearSearch");
+      const highPayBtn = document.getElementById("highPayBtn");
+      const sortSelect = document.getElementById("sortSelect");
+
+      if (NEWSLETTER_URL && NEWSLETTER_URL.startsWith("https://")) {
+        document.getElementById("newsletterBtn").href = NEWSLETTER_URL;
+        document.getElementById("alertBox").classList.add("active");
+      }
+
+      if (searchQuery) {
+        searchInput.value = searchQuery;
+        clearBtn.classList.add("visible");
+      }
+
+      highPayBtn.addEventListener("click", () => {
+        highPayOnly = !highPayOnly;
+        highPayBtn.classList.toggle("active", highPayOnly);
+        highPayBtn.setAttribute("aria-pressed", highPayOnly ? "true" : "false");
+        visibleLimit = PAGE_SIZE;
+        renderPills();
+        renderJobs();
+      });
+
+      searchInput.addEventListener("input", (e) => {
+        searchQuery = e.target.value;
+        visibleLimit = PAGE_SIZE;
+        clearBtn.classList.toggle("visible", searchQuery.length > 0);
+        renderJobs();
+      });
+
+      clearBtn.addEventListener("click", () => {
+        searchQuery = "";
+        searchInput.value = "";
+        clearBtn.classList.remove("visible");
+        visibleLimit = PAGE_SIZE;
+        renderJobs();
+        searchInput.focus();
+      });
+
+      sortSelect.addEventListener("change", (e) => {
+        sortMode = e.target.value;
+        renderJobs();
+      });
+
+      document.getElementById("loadMoreBtn").addEventListener("click", () => {
+        visibleLimit += PAGE_SIZE;
+        renderJobs();
+      });
+
+      try {
+        const resp = await fetch("./jobs.json?v=" + Math.floor(Date.now() / 3600000));
+        if (!resp.ok) throw new Error("HTTP " + resp.status);
+        const data = await resp.json();
+        allJobs = Array.isArray(data.jobs) ? data.jobs : [];
+        document.getElementById("totalBadge").textContent = allJobs.length + " live micro1 roles · plus Mercor & Turing";
+        if (data.updated_at) {
+          document.getElementById("updatedText").textContent = "Updated " + data.updated_at;
+        }
+        renderFeatured();
+        buildDynamicCategories();
+        renderPills();
+        renderJobs();
+      } catch (err) {
+        document.getElementById("totalBadge").textContent = "Live Remote Roles · Mercor, Turing & micro1";
+        document.getElementById("resultsCount").textContent = "";
+        const listEl = document.getElementById("jobList");
+        const box = document.createElement("div");
+        box.className = "empty-state";
+        box.textContent = "Could not load the micro1 list right now. You can still apply on Mercor or Turing above.";
+        listEl.appendChild(box);
+        renderFeatured();
+      }
+    }
+
+    init();
   </script>
 </body>
 </html>
