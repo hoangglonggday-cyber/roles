@@ -5,6 +5,8 @@ Can be run locally or automatically on a schedule via GitHub Actions.
 """
 import json
 import os
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
@@ -92,7 +94,10 @@ def fetch_all_jobs(max_pages: int = 25, per_page: int = 40) -> list[dict]:
             method="POST",
             headers={
                 "Content-Type": "application/json",
-                "User-Agent": "Mozilla/5.0 (compatible; RoleDirectorySync/1.0)",
+                "Accept": "application/json, text/plain, */*",
+                "Origin": "https://jobs.micro1.ai",
+                "Referer": "https://jobs.micro1.ai/",
+                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             },
         )
         payload = None
@@ -102,11 +107,23 @@ def fetch_all_jobs(max_pages: int = 25, per_page: int = 40) -> list[dict]:
                     if resp.status == 200:
                         payload = json.loads(resp.read().decode("utf-8"))
                         break
+            except urllib.error.HTTPError as e:
+                err_body = ""
+                try:
+                    err_body = e.read().decode("utf-8", errors="ignore")[:240]
+                except Exception:
+                    pass
+                print(f"Page {page} HTTP {e.code}: {err_body}")
+                if attempt == 1:
+                    raise
+                time.sleep(1.5)
             except Exception:
                 if attempt == 1:
                     raise
+                time.sleep(1.0)
         if not payload:
             break
+        time.sleep(0.3)
         items = payload.get("data") or []
         if not items:
             break
