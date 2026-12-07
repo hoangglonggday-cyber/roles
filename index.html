@@ -2030,7 +2030,7 @@
       });
 
       try {
-        const resp = await fetch("./jobs.json?v=" + Math.floor(Date.now() / 3600000));
+        const resp = await fetch("./jobs.json?v=" + Math.floor(Date.now() / 300000));
         if (!resp.ok) throw new Error("HTTP " + resp.status);
         const data = await resp.json();
         directoryJobs = Array.isArray(data.jobs) ? data.jobs : [];
