@@ -337,6 +337,11 @@
       margin-bottom: 28px;
     }
 
+    .role-section.bordered {
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
     .role-section h2 {
       font-size: 13.5px;
       font-weight: 600;
@@ -347,14 +352,48 @@
     .role-section p, .role-section li {
       font-size: 13.5px;
       color: var(--ink-secondary);
-      line-height: 1.6;
+      line-height: 1.65;
+    }
+
+    .role-section p {
+      margin-bottom: 10px;
+    }
+
+    .role-section p:last-child {
+      margin-bottom: 0;
     }
 
     .role-section ul {
       padding-left: 18px;
+      margin-bottom: 10px;
+    }
+
+    .role-section ul:last-child {
+      margin-bottom: 0;
     }
 
     .role-section li { margin-bottom: 6px; }
+
+    .role-schedule {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-bottom: 18px;
+    }
+
+    .role-jd-block {
+      margin-bottom: 22px;
+    }
+
+    .role-jd-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .toggle-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
 
     .role-skills {
       display: flex;
@@ -1142,11 +1181,17 @@
         </div>
 
         <div>
-          <div class="filter-label">Compensation</div>
-          <button id="highPayBtn" class="toggle-row" type="button" aria-pressed="false">
-            <span>$100+/hr only</span>
-            <span id="highPayCount" class="toggle-pill">—</span>
-          </button>
+          <div class="filter-label">Quick filters</div>
+          <div class="toggle-stack">
+            <button id="highPayBtn" class="toggle-row" type="button" aria-pressed="false">
+              <span>$100+/hr only</span>
+              <span id="highPayCount" class="toggle-pill">—</span>
+            </button>
+            <button id="globalOnlyBtn" class="toggle-row" type="button" aria-pressed="false">
+              <span>Global / Worldwide</span>
+              <span id="globalCount" class="toggle-pill">—</span>
+            </button>
+          </div>
         </div>
 
         <div class="sidebar-cats-block">
@@ -1264,6 +1309,26 @@
         rateLabel: "Flexible hourly",
         min: 0,
         max: 0,
+        loc: "Global",
+        region: "global",
+        hours: "Flexible hourly · Weekly pay",
+        desc: [
+          {
+            h: "About this pool",
+            b: [
+              "Apply once to enter a vetted global network of independent domain experts matched to flexible remote contracts across frontier AI labs and technology teams.",
+              "Open to experienced professionals across Software Engineering, AI/ML, Finance, Law, Medicine, Sciences, Operations, and Languages."
+            ]
+          },
+          {
+            h: "What to expect",
+            l: [
+              "Asynchronous remote contracts with flexible weekly hours and transparent hourly compensation.",
+              "Automated short technical or domain screen (~20 minutes) to match your background to active projects.",
+              "Weekly USD payouts available internationally."
+            ]
+          }
+        ],
         posted: "9999-12-31",
         externalUrl: "https://work.mercor.com?referralCode=6b872d97-3a10-b4c5-b298-bda494a4fa59&utm_campaign=platform&utm_medium=direct&utm_source=referral",
         featured: true
@@ -1276,6 +1341,7 @@
     let activeCategory = "All";
     let searchQuery = "";
     let highPayOnly = false;
+    let globalOnly = false;
     let sortMode = "pay_desc";
     let visibleLimit = PAGE_SIZE;
 
@@ -1283,6 +1349,7 @@
     let activeRoleId = (params.get("j") || "").replace(/[^a-zA-Z0-9-]/g, "");
     const initialCategory = (params.get("c") || "").trim();
     const initialQuery = (params.get("q") || "").trim();
+    if (params.get("g") === "1") globalOnly = true;
 
     if (initialQuery) searchQuery = initialQuery;
 
@@ -1309,6 +1376,22 @@
 
     function isHighPay(job) {
       return Math.max(Number(job.max || 0), Number(job.min || 0)) >= 100;
+    }
+
+    function isGlobalJob(job) {
+      return !job.region || job.region === "global";
+    }
+
+    function formatLocationLabel(job) {
+      const loc = (job.loc || "").trim();
+      if (!loc || loc.toLowerCase() === "global") return "Remote · Global";
+      return "Remote · " + loc;
+    }
+
+    function formatRowLocation(job) {
+      const loc = (job.loc || "").trim();
+      if (!loc || loc.toLowerCase() === "global") return "Global";
+      return loc;
     }
 
     let toastTimer = null;
@@ -1469,7 +1552,8 @@
         sub.appendChild(document.createTextNode(" \u00B7 " + skills.join(" \u00B7 ")));
       }
       const dateStr = sortMode === "newest" ? formatShortDate(job.posted) : "";
-      sub.appendChild(document.createTextNode(dateStr ? " \u00B7 Remote \u00B7 " + dateStr : " \u00B7 Remote"));
+      const locTag = formatRowLocation(job);
+      sub.appendChild(document.createTextNode(dateStr ? " \u00B7 " + locTag + " \u00B7 " + dateStr : " \u00B7 " + locTag));
 
       info.appendChild(titleLine);
       info.appendChild(sub);
@@ -1561,7 +1645,7 @@
 
       const kicker = document.createElement("div");
       kicker.className = "role-kicker";
-      kicker.textContent = (job.featured ? "FEATURED TRACK \u00B7 " : "") + (job.category || "Specialist").toUpperCase() + " \u00B7 GLOBAL REMOTE";
+      kicker.textContent = (job.featured ? "FEATURED TRACK \u00B7 " : "") + (job.category || "Specialist").toUpperCase() + " \u00B7 " + formatLocationLabel(job).toUpperCase();
 
       const h1 = document.createElement("h1");
       h1.className = "role-title";
@@ -1610,10 +1694,10 @@
       f2.appendChild(v2);
 
       const f3 = document.createElement("div");
-      f3.innerHTML = '<div class="fact-label">Format</div>';
+      f3.innerHTML = '<div class="fact-label">Location</div>';
       const v3 = document.createElement("div");
       v3.className = "fact-val";
-      v3.textContent = "Remote · Contract";
+      v3.textContent = formatLocationLabel(job);
       f3.appendChild(v3);
 
       const f4 = document.createElement("div");
@@ -1656,13 +1740,58 @@
         view.appendChild(secSkills);
       }
 
+      // Full structured role description synced from source
+      const descSections = Array.isArray(job.desc) ? job.desc : [];
+      if (job.hours || descSections.length > 0) {
+        const secJd = document.createElement("div");
+        secJd.className = "role-section";
+
+        if (job.hours) {
+          const sched = document.createElement("div");
+          sched.className = "role-schedule";
+          sched.textContent = "Schedule: " + job.hours;
+          secJd.appendChild(sched);
+        }
+
+        for (const s of descSections) {
+          const blk = document.createElement("div");
+          blk.className = "role-jd-block";
+          if (s.h) {
+            const h2 = document.createElement("h2");
+            h2.textContent = s.h;
+            blk.appendChild(h2);
+          }
+          if (Array.isArray(s.b)) {
+            for (const para of s.b) {
+              const p = document.createElement("p");
+              p.textContent = para;
+              blk.appendChild(p);
+            }
+          }
+          if (Array.isArray(s.l) && s.l.length > 0) {
+            const ul = document.createElement("ul");
+            for (const item of s.l) {
+              const li = document.createElement("li");
+              li.textContent = item;
+              ul.appendChild(li);
+            }
+            blk.appendChild(ul);
+          }
+          secJd.appendChild(blk);
+        }
+        view.appendChild(secJd);
+      }
+
       // Concise screen tips
       const secTips = document.createElement("div");
-      secTips.className = "role-section";
+      secTips.className = "role-section" + (descSections.length > 0 ? " bordered" : "");
       const h2Tips = document.createElement("h2");
       h2Tips.textContent = "Before you apply";
       const ul = document.createElement("ul");
-      const tips = [
+      const tips = descSections.length > 0 ? [
+        "If an automated spoken technical screen (~20 min) is included, use a laptop/desktop with a clear mic, quiet room, and single monitor without switching tabs.",
+        "Pause 1 second after each question finishes and walk through concrete real-world projects and trade-offs."
+      ] : [
         "Full role scope, exact schedule, and onboarding requirements are shown on the application page.",
         "If an automated spoken technical screen (~20 min) is included, use a laptop/desktop with a clear mic, quiet room, and single monitor without switching tabs.",
         "Pause 1 second after each question finishes and walk through concrete real-world projects and trade-offs."
@@ -1755,12 +1884,13 @@
 
       const matchingFeatured = FEATURED_TRACKS.filter(job => {
         if (highPayOnly && !isHighPay(job)) return false;
+        if (globalOnly && !isGlobalJob(job)) return false;
         if (activeCategory !== "All") {
           const cats = Array.isArray(job.matchCategories) ? job.matchCategories : [job.category];
           if (!cats.includes(activeCategory)) return false;
         }
         if (tokens.length > 0) {
-          const hay = (job.title + " " + job.category + " " + (job.matchCategories || []).join(" ") + " " + job.skills.join(" ")).toLowerCase();
+          const hay = (job.title + " " + job.category + " " + (job.loc || "") + " " + (job.matchCategories || []).join(" ") + " " + job.skills.join(" ")).toLowerCase();
           return tokens.every(t => hay.includes(t));
         }
         return true;
@@ -1769,8 +1899,9 @@
       let list = directoryJobs.filter(job => {
         if (activeCategory !== "All" && job.category !== activeCategory) return false;
         if (highPayOnly && !isHighPay(job)) return false;
+        if (globalOnly && !isGlobalJob(job)) return false;
         if (tokens.length > 0) {
-          const hay = (job.title + " " + (job.category || "") + " " + (job.skills || []).join(" ")).toLowerCase();
+          const hay = (job.title + " " + (job.category || "") + " " + (job.loc || "") + " " + (job.skills || []).join(" ")).toLowerCase();
           return tokens.every(t => hay.includes(t));
         }
         return true;
@@ -1794,8 +1925,9 @@
     }
 
     function renderFilters() {
-      const base = highPayOnly ? directoryJobs.filter(isHighPay) : directoryJobs;
-      const featBase = highPayOnly ? FEATURED_TRACKS.filter(isHighPay) : FEATURED_TRACKS;
+      const matchQuick = (j) => (!highPayOnly || isHighPay(j)) && (!globalOnly || isGlobalJob(j));
+      const base = directoryJobs.filter(matchQuick);
+      const featBase = FEATURED_TRACKS.filter(matchQuick);
       const counts = { All: base.length + featBase.length };
       for (const j of base) {
         const c = (j.category || "Other Specialists").trim();
@@ -1809,7 +1941,12 @@
       }
 
       document.getElementById("highPayCount").textContent = String(
-        directoryJobs.filter(isHighPay).length + FEATURED_TRACKS.filter(isHighPay).length
+        directoryJobs.filter(j => isHighPay(j) && (!globalOnly || isGlobalJob(j))).length +
+        FEATURED_TRACKS.filter(j => isHighPay(j) && (!globalOnly || isGlobalJob(j))).length
+      );
+      document.getElementById("globalCount").textContent = String(
+        directoryJobs.filter(j => isGlobalJob(j) && (!highPayOnly || isHighPay(j))).length +
+        FEATURED_TRACKS.filter(j => isGlobalJob(j) && (!highPayOnly || isHighPay(j))).length
       );
 
       // Desktop sidebar list
@@ -1882,6 +2019,7 @@
       activeCategory = "All";
       searchQuery = "";
       highPayOnly = false;
+      globalOnly = false;
       visibleLimit = PAGE_SIZE;
       document.getElementById("searchInput").value = "";
       document.getElementById("clearSearch").classList.remove("visible");
@@ -1889,6 +2027,9 @@
       const hp = document.getElementById("highPayBtn");
       hp.classList.remove("active");
       hp.setAttribute("aria-pressed", "false");
+      const gp = document.getElementById("globalOnlyBtn");
+      gp.classList.remove("active");
+      gp.setAttribute("aria-pressed", "false");
       renderFilters();
       renderRows();
     }
@@ -1991,7 +2132,13 @@
       const clearBtn = document.getElementById("clearSearch");
       const kbdHint = document.getElementById("kbdHint");
       const highPayBtn = document.getElementById("highPayBtn");
+      const globalOnlyBtn = document.getElementById("globalOnlyBtn");
       const sortSelect = document.getElementById("sortSelect");
+
+      if (globalOnly) {
+        globalOnlyBtn.classList.add("active");
+        globalOnlyBtn.setAttribute("aria-pressed", "true");
+      }
 
       function syncSearchUi() {
         const hasVal = searchQuery.length > 0;
@@ -2031,6 +2178,15 @@
         highPayOnly = !highPayOnly;
         highPayBtn.classList.toggle("active", highPayOnly);
         highPayBtn.setAttribute("aria-pressed", highPayOnly ? "true" : "false");
+        visibleLimit = PAGE_SIZE;
+        renderFilters();
+        renderRows();
+      });
+
+      globalOnlyBtn.addEventListener("click", () => {
+        globalOnly = !globalOnly;
+        globalOnlyBtn.classList.toggle("active", globalOnly);
+        globalOnlyBtn.setAttribute("aria-pressed", globalOnly ? "true" : "false");
         visibleLimit = PAGE_SIZE;
         renderFilters();
         renderRows();
