@@ -1620,11 +1620,13 @@
       }
 
       const pool = getCombinedPool();
-      const job = pool.find(j => j.id === activeRoleId) || {
+      const matchedJob = pool.find(j => j.id === activeRoleId);
+      const isUnlisted = !matchedJob;
+      const job = matchedJob || {
         id: activeRoleId,
-        title: (params.get("t") || "Remote Specialist Contract").trim(),
+        title: (params.get("t") || "Direct Partner Opening").trim(),
         category: "Remote Contract",
-        skills: ["Flexible Hours", "Global Remote"],
+        skills: [],
         min: 0,
         max: 0
       };
@@ -1659,7 +1661,7 @@
       applyBtn.href = getApplyUrl(job);
       applyBtn.target = "_blank";
       applyBtn.rel = "noopener";
-      applyBtn.textContent = "Apply for this role \u2197";
+      applyBtn.textContent = isUnlisted ? "Check & apply on partner page \u2197" : "Apply for this role \u2197";
 
       const copyBtn = document.createElement("button");
       copyBtn.type = "button";
@@ -1675,7 +1677,18 @@
       header.appendChild(ctaBar);
       view.appendChild(header);
 
-      // Structured facts bar
+      // Notice when a shared role link has rotated out of the public index
+      if (isUnlisted) {
+        const noteSec = document.createElement("div");
+        noteSec.className = "role-section";
+        const np = document.createElement("p");
+        np.textContent = "This opening recently rotated out of the main public directory, though the direct partner application link above may still accept applications. You can check it directly or explore active global openings below.";
+        noteSec.appendChild(np);
+        view.appendChild(noteSec);
+      }
+
+      // Structured facts bar (only for indexed roles)
+      if (!isUnlisted) {
       const facts = document.createElement("div");
       facts.className = "role-facts";
 
@@ -1719,6 +1732,7 @@
       facts.appendChild(f3);
       facts.appendChild(f4);
       view.appendChild(facts);
+      }
 
       // Key skills
       const skills = Array.isArray(job.skills) ? job.skills : [];
@@ -1819,10 +1833,12 @@
       // Inline digest strip on the single-role page too
       view.appendChild(buildInlineDigestRow());
 
-      // Related roles in the same category (max 4, never duplicating the current role)
-      const related = pool
-        .filter(j => j.id !== job.id && (j.category === job.category || (Array.isArray(j.matchCategories) && j.matchCategories.includes(job.category))))
-        .slice(0, 4);
+      // Related roles (or top live global openings when viewing an unlisted link)
+      const related = isUnlisted
+        ? pool.filter(j => isGlobalJob(j) && !j.featured).slice(0, 6)
+        : pool
+            .filter(j => j.id !== job.id && (j.category === job.category || (Array.isArray(j.matchCategories) && j.matchCategories.includes(job.category))))
+            .slice(0, 4);
 
       if (related.length > 0) {
         const sim = document.createElement("div");
@@ -1830,7 +1846,7 @@
         const head = document.createElement("div");
         head.className = "similar-head";
         const sh2 = document.createElement("h2");
-        sh2.textContent = "More openings in " + (job.category || "this field");
+        sh2.textContent = isUnlisted ? "Current live global openings" : ("More openings in " + (job.category || "this field"));
         const allBtn = document.createElement("button");
         allBtn.type = "button";
         allBtn.className = "nav-link";
