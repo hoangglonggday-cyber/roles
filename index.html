@@ -1280,6 +1280,7 @@
 
   <script>
     const REF_CODE = "b137d387-4beb-4988-a2c0-2ae35d895c14";
+    const MERCOR_REF_CODE = "6b872d97-3a10-b4c5-b298-bda494a4fa59";
     const NEWSLETTER_URL = "https://remoterolehub.substack.com/embed";
     const TELEGRAM_URL = "https://t.me/remoterolehub";
     const WISE_URL = "https://wise.com/invite/dic/quockhanht29";
@@ -1346,7 +1347,7 @@
     let visibleLimit = PAGE_SIZE;
 
     const params = new URLSearchParams(window.location.search);
-    let activeRoleId = (params.get("j") || "").replace(/[^a-zA-Z0-9-]/g, "");
+    let activeRoleId = (params.get("j") || "").replace(/[^a-zA-Z0-9_-]/g, "");
     const initialCategory = (params.get("c") || "").trim();
     const initialQuery = (params.get("q") || "").trim();
     if (params.get("g") === "1") globalOnly = true;
@@ -1355,6 +1356,9 @@
 
     function getApplyUrl(job) {
       if (job.externalUrl) return job.externalUrl;
+      if (job.src === "mercor" || String(job.id || "").startsWith("list_")) {
+        return "https://work.mercor.com/jobs/" + encodeURIComponent(job.id) + "?referralCode=" + encodeURIComponent(MERCOR_REF_CODE);
+      }
       return "https://jobs.micro1.ai/post/" + encodeURIComponent(job.id) + "?referralCode=" + encodeURIComponent(REF_CODE);
     }
 
@@ -1368,13 +1372,15 @@
       if (job.rateLabel) return job.rateLabel;
       const mn = Number(job.min || 0);
       const mx = Number(job.max || 0);
-      if (mn > 0 && mx > 0 && mn !== mx) return "$" + mn + "–$" + mx + "/hr";
-      if (mx > 0) return "$" + mx + "/hr";
-      if (mn > 0) return "$" + mn + "+/hr";
+      const suffix = job.unit === "task" ? "/task" : (job.unit === "project" ? " flat" : "/hr");
+      if (mn > 0 && mx > 0 && mn !== mx) return "$" + mn + "–$" + mx + suffix;
+      if (mx > 0) return "$" + mx + suffix;
+      if (mn > 0) return "$" + mn + "+" + suffix;
       return "Competitive";
     }
 
     function isHighPay(job) {
+      if (job.unit) return false;
       return Math.max(Number(job.max || 0), Number(job.min || 0)) >= 100;
     }
 
@@ -1929,6 +1935,9 @@
         list = list.slice().sort((a, b) => (b.posted || "").localeCompare(a.posted || "") || (b.max || 0) - (a.max || 0));
       } else {
         list = list.slice().sort((a, b) => {
+          const aHourly = a.unit ? 0 : 1;
+          const bHourly = b.unit ? 0 : 1;
+          if (bHourly !== aHourly) return bHourly - aHourly;
           const aMax = a.max || a.min || 0;
           const bMax = b.max || b.min || 0;
           if (bMax !== aMax) return bMax - aMax;
@@ -2220,7 +2229,7 @@
 
       window.addEventListener("popstate", () => {
         const p = new URLSearchParams(window.location.search);
-        activeRoleId = (p.get("j") || "").replace(/[^a-zA-Z0-9-]/g, "");
+        activeRoleId = (p.get("j") || "").replace(/[^a-zA-Z0-9_-]/g, "");
         renderRoleView();
       });
 
