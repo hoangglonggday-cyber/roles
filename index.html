@@ -1146,6 +1146,7 @@
       </a>
       <div class="nav-links">
         <button id="openGuideBtn" class="nav-link" type="button">Screen guide</button>
+        <a id="navFbLink" class="nav-link hide-sm" href="https://www.facebook.com/groups/remoterolehub" target="_blank" rel="noopener noreferrer">FB Group</a>
         <a id="navTelegramLink" class="nav-link hide-sm" href="#" target="_blank" rel="noopener" style="display:none;">Telegram</a>
         <a id="navDigestLink" class="nav-cta" href="https://remoterolehub.substack.com/embed" target="_blank" rel="noopener">Weekly digest</a>
       </div>
@@ -1375,6 +1376,12 @@
       if (job.rateLabel) return job.rateLabel;
       const mn = Number(job.min || 0);
       const mx = Number(job.max || 0);
+      if (job.unit === "year" || mx >= 2000) {
+        const fmtK = (v) => v >= 1000 ? "$" + Math.round(v / 1000) + "k" : "$" + v;
+        if (mn > 0 && mx > 0 && mn !== mx) return fmtK(mn) + "–" + fmtK(mx) + "/yr";
+        if (mx > 0) return fmtK(mx) + "/yr";
+        if (mn > 0) return fmtK(mn) + "+/yr";
+      }
       const suffix = job.unit === "task" ? "/task" : (job.unit === "project" ? " flat" : "/hr");
       if (mn > 0 && mx > 0 && mn !== mx) return "$" + mn + "–$" + mx + suffix;
       if (mx > 0) return "$" + mx + suffix;
@@ -1384,7 +1391,8 @@
 
     function isHighPay(job) {
       if (job.unit) return false;
-      return Math.max(Number(job.max || 0), Number(job.min || 0)) >= 100;
+      const mx = Math.max(Number(job.max || 0), Number(job.min || 0));
+      return mx >= 100 && mx < 2000;
     }
 
     function isGlobalJob(job) {
@@ -1950,8 +1958,8 @@
         list = list.slice().sort((a, b) => (b.posted || "").localeCompare(a.posted || "") || (b.max || 0) - (a.max || 0));
       } else {
         list = list.slice().sort((a, b) => {
-          const aHourly = a.unit ? 0 : 1;
-          const bHourly = b.unit ? 0 : 1;
+          const aHourly = (!a.unit && (a.max || a.min || 0) < 2000) ? 1 : 0;
+          const bHourly = (!b.unit && (b.max || b.min || 0) < 2000) ? 1 : 0;
           if (bHourly !== aHourly) return bHourly - aHourly;
           const aMax = a.max || a.min || 0;
           const bMax = b.max || b.min || 0;
