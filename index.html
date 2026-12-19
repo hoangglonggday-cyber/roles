@@ -1205,6 +1205,7 @@
           <div style="display:flex;gap:14px;flex-wrap:wrap;">
             <a href="https://remoterolehub.substack.com/embed" target="_blank" rel="noopener">Email digest &rarr;</a>
             <a id="sideTelegramLink" href="#" target="_blank" rel="noopener" style="display:none;">Telegram &rarr;</a>
+            <a href="https://www.facebook.com/groups/remoterolehub" target="_blank" rel="noopener noreferrer">FB Group &rarr;</a>
           </div>
         </div>
 
@@ -1250,6 +1251,7 @@
         <span>Remote Role Hub</span>
         <a href="https://remoterolehub.substack.com/embed" target="_blank" rel="noopener">Weekly Digest</a>
         <a id="footerTelegramLink" href="#" target="_blank" rel="noopener" style="display:none;">Telegram Alerts</a>
+        <a href="https://www.facebook.com/groups/remoterolehub" target="_blank" rel="noopener noreferrer">Facebook Group</a>
         <a href="https://wise.com/invite/dic/quockhanht29" target="_blank" rel="noopener">Receive USD via Wise ↗</a>
         <button id="footerGuideBtn" class="nav-link" type="button" style="font-size:12px;">Screen Guide</button>
       </div>
@@ -1283,6 +1285,7 @@
     const MERCOR_REF_CODE = "6b872d97-3a10-b4c5-b298-bda494a4fa59";
     const NEWSLETTER_URL = "https://remoterolehub.substack.com/embed";
     const TELEGRAM_URL = "https://t.me/remoterolehub";
+    const FB_GROUP_URL = "https://www.facebook.com/groups/remoterolehub";
     const WISE_URL = "https://wise.com/invite/dic/quockhanht29";
     const PAGE_SIZE = 35;
     const INITIAL_SIDEBAR_CATS = 10;
@@ -1490,6 +1493,7 @@
 
       const acts = document.createElement("div");
       acts.className = "inline-digest-actions";
+      acts.style.flexWrap = "wrap";
 
       const sub = document.createElement("a");
       sub.className = "btn-apply";
@@ -1508,6 +1512,17 @@
         tg.rel = "noopener";
         tg.textContent = "Telegram \u2197";
         acts.appendChild(tg);
+      }
+
+      if (FB_GROUP_URL && FB_GROUP_URL.startsWith("https://")) {
+        const fb = document.createElement("a");
+        fb.className = "nav-cta";
+        fb.style.height = "30px";
+        fb.href = FB_GROUP_URL;
+        fb.target = "_blank";
+        fb.rel = "noopener noreferrer";
+        fb.textContent = "FB Group \u2197";
+        acts.appendChild(fb);
       }
 
       box.appendChild(copy);
