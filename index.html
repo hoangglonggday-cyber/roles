@@ -35,6 +35,7 @@
       scroll-behavior: smooth;
       background: var(--bg);
       color: var(--ink);
+      overflow-x: clip;
     }
 
     body {
@@ -43,6 +44,7 @@
       color: var(--ink);
       font-size: 14px;
       line-height: 1.5;
+      overflow-x: clip;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
@@ -441,6 +443,11 @@
       grid-template-columns: 232px minmax(0, 1fr);
       gap: 40px;
       align-items: start;
+    }
+
+    .workspace > main,
+    .sidebar {
+      min-width: 0;
     }
 
     /* Sticky Left Sidebar */
@@ -1069,70 +1076,333 @@
     .modal-body li { margin-bottom: 8px; }
     .modal-body strong { color: var(--ink); font-weight: 600; }
 
+    /* Mobile Sticky Apply Bar (only visible on small screens inside ?j= role view) */
+    .mobile-sticky-apply {
+      display: none;
+    }
+
     /* Responsive */
     @media (max-width: 860px) {
       .workspace {
-        grid-template-columns: 1fr;
-        gap: 20px;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
       }
       .sidebar {
         position: static;
         max-height: none;
         overflow-y: visible;
         padding-bottom: 0;
-        gap: 12px;
+        gap: 10px;
       }
       .sidebar-cats-block, .side-digest {
         display: none;
       }
+      .kbd-hint {
+        display: none;
+      }
+      .toggle-stack {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .toggle-row {
+        padding: 9px 10px;
+        font-size: 12.5px;
+        border-radius: 8px;
+      }
       .mobile-cats {
         display: flex;
+        gap: 8px;
+        padding: 2px 0 8px;
+        margin-bottom: 10px;
+        scroll-snap-type: x proximity;
+      }
+      .m-chip {
+        padding: 7px 13px;
+        font-size: 13px;
+        scroll-snap-align: start;
       }
       .hero {
         flex-direction: column;
         align-items: flex-start;
-        gap: 14px;
+        gap: 10px;
+        padding-bottom: 18px;
+        margin-bottom: 18px;
       }
       .hero-stats {
-        align-items: flex-start;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px 14px;
       }
     }
 
     @media (max-width: 640px) {
-      .topnav-inner { padding: 0 16px; }
-      .shell { padding: 28px 16px 64px; }
-      .nav-links .hide-sm { display: none; }
+      .topnav-inner {
+        height: 52px;
+        padding: 0 14px;
+        gap: 10px;
+      }
+      .brand {
+        font-size: 13.5px;
+        gap: 8px;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .nav-links {
+        gap: 10px;
+        flex-shrink: 0;
+      }
+      .nav-links .hide-sm,
+      #openGuideBtn { display: none; }
+      .nav-cta {
+        padding: 6px 10px;
+        font-size: 12.5px;
+        white-space: nowrap;
+      }
+      .shell {
+        padding: 18px 14px 64px;
+      }
+      .hero h1 {
+        font-size: 1.45rem;
+        line-height: 1.18;
+        margin-bottom: 6px;
+      }
+      .hero p {
+        font-size: 13.5px;
+        line-height: 1.48;
+      }
+      .sidebar .filter-label {
+        display: none;
+      }
+      .search-wrap input {
+        height: 42px;
+        font-size: 16px;
+        padding: 0 38px 0 13px;
+        border-radius: 10px;
+      }
+      .clear-search {
+        right: 8px;
+        font-size: 20px;
+        padding: 4px 8px;
+      }
+      .board-toolbar {
+        padding-bottom: 10px;
+        gap: 8px;
+      }
+      .result-summary {
+        font-size: 12.5px;
+      }
+      .sort-select {
+        height: 34px;
+        font-size: 13px;
+        padding: 4px 8px;
+      }
       .table-head { display: none; }
+      .job-rows {
+        gap: 10px;
+        padding-top: 12px;
+      }
       .job-row {
         grid-template-columns: minmax(0, 1fr) auto;
         grid-template-areas:
-          "info act"
+          "info info"
           "rate act";
-        gap: 4px 12px;
-        padding: 14px 4px;
+        row-gap: 11px;
+        column-gap: 0;
+        padding: 15px 14px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: var(--bg);
+        box-shadow: 0 1px 2px rgba(13, 14, 17, 0.03);
       }
-      .job-info { grid-area: info; }
+      .job-row:hover {
+        background: var(--bg);
+      }
+      .job-info {
+        grid-area: info;
+      }
+      .job-title-line {
+        gap: 6px;
+        margin-bottom: 6px;
+      }
+      .job-title {
+        font-size: 15.5px;
+        line-height: 1.35;
+        display: block;
+      }
+      .job-sub {
+        font-size: 13px;
+        line-height: 1.45;
+        white-space: normal;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
       .job-rate {
         grid-area: rate;
         text-align: left;
-        font-size: 12.5px;
+        font-size: 14px;
+        font-weight: 600;
+        color: #059669;
+        padding-top: 10px;
+        padding-right: 12px;
+        border-top: 1px solid var(--border);
+        align-self: stretch;
+        display: flex;
+        align-items: center;
       }
-      .job-actions { grid-area: act; }
+      .job-rate.muted {
+        color: var(--ink-secondary);
+        font-weight: 500;
+      }
+      .job-actions {
+        grid-area: act;
+        gap: 8px;
+        padding-top: 10px;
+        border-top: 1px solid var(--border);
+        align-self: stretch;
+      }
       .icon-copy {
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
         border-color: var(--border);
-        background: var(--bg);
+        background: var(--bg-subtle);
         color: var(--ink-secondary);
       }
+      .btn-apply {
+        height: 36px;
+        padding: 0 16px;
+        font-size: 13.5px;
+        font-weight: 600;
+        border-radius: 8px;
+      }
       .inline-digest {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 15px 14px;
+        margin: 4px 0;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+      }
+      .inline-digest-actions {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .inline-digest-actions .btn-apply,
+      .inline-digest-actions .btn-ghost {
+        height: 36px;
+        font-size: 13px;
+      }
+      /* Single-Role Detail Page (?j=...) on Mobile */
+      .role-view.active {
+        padding-bottom: 78px;
+      }
+      .back-link {
+        margin-bottom: 16px;
+        padding: 6px 0;
+        font-size: 14px;
+      }
+      .role-header {
+        padding-bottom: 18px;
+        margin-bottom: 18px;
+      }
+      .role-title {
+        font-size: 1.45rem;
+        line-height: 1.24;
+        margin-bottom: 16px;
+      }
+      .role-cta-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+      }
+      .btn-apply-lg {
+        width: 100%;
+        height: 46px;
+        font-size: 15px;
+        font-weight: 600;
+        border-radius: 10px;
+      }
+      .role-cta-bar .btn-ghost {
+        width: 100%;
+        height: 40px !important;
+        border-radius: 10px;
+      }
+      .role-facts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        padding: 0 0 18px;
+        margin-bottom: 20px;
+      }
+      .role-facts > div {
+        background: var(--bg-subtle);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 11px 12px;
+      }
+      .role-section h2 {
+        font-size: 15px;
+      }
+      .role-section p, .role-section li {
+        font-size: 14.5px;
+        line-height: 1.65;
+      }
+      .mobile-sticky-apply {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 60;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-top: 1px solid var(--border-strong);
+        box-shadow: 0 -4px 16px rgba(13, 14, 17, 0.08);
+      }
+      .mobile-sticky-rate {
+        font-family: var(--font-mono);
+        font-size: 14px;
+        font-weight: 600;
+        color: #059669;
+        line-height: 1.2;
+      }
+      .mobile-sticky-loc {
+        font-size: 11.5px;
+        color: var(--ink-muted);
+      }
+      .mobile-sticky-apply .btn-apply {
+        height: 42px;
+        padding: 0 22px;
+        font-size: 14.5px;
+        border-radius: 10px;
+      }
+      footer {
+        margin-top: 40px;
         flex-direction: column;
         align-items: flex-start;
         gap: 10px;
       }
       .toast {
-        left: 16px;
-        right: 16px;
-        bottom: 16px;
+        left: 14px;
+        right: 14px;
+        bottom: 14px;
         text-align: center;
+      }
+    }
+
+    @media (max-width: 440px) {
+      #openGuideBtn {
+        display: none;
       }
     }
   </style>
@@ -1893,6 +2163,28 @@
         sim.appendChild(rows);
         view.appendChild(sim);
       }
+
+      // Sticky bottom Apply bar for mobile single-role pages
+      const sticky = document.createElement("div");
+      sticky.className = "mobile-sticky-apply";
+      const stickyMeta = document.createElement("div");
+      const stickyRate = document.createElement("div");
+      stickyRate.className = "mobile-sticky-rate";
+      stickyRate.textContent = formatRate(job);
+      const stickyLoc = document.createElement("div");
+      stickyLoc.className = "mobile-sticky-loc";
+      stickyLoc.textContent = formatLocationLabel(job);
+      stickyMeta.appendChild(stickyRate);
+      stickyMeta.appendChild(stickyLoc);
+      const stickyBtn = document.createElement("a");
+      stickyBtn.className = "btn-apply";
+      stickyBtn.href = getApplyUrl(job);
+      stickyBtn.target = "_blank";
+      stickyBtn.rel = "noopener";
+      stickyBtn.textContent = "Apply now \u2197";
+      sticky.appendChild(stickyMeta);
+      sticky.appendChild(stickyBtn);
+      view.appendChild(sticky);
     }
 
     function getCombinedPool() {
