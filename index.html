@@ -294,6 +294,69 @@
 
     .btn-apply-lg:hover { opacity: 0.85; }
 
+    .region-fallback-note {
+      margin-top: 14px;
+      padding: 10px 13px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+    }
+
+    .inline-link-btn {
+      display: inline;
+      background: none;
+      border: none;
+      padding: 0;
+      margin: 0;
+      font-family: inherit;
+      font-size: inherit;
+      font-weight: 600;
+      color: var(--ink);
+      text-align: left;
+      text-decoration: underline;
+      text-decoration-color: var(--border-strong);
+      text-underline-offset: 3px;
+      cursor: pointer;
+      transition: text-decoration-color 0.15s;
+    }
+
+    .inline-link-btn:hover {
+      text-decoration-color: var(--ink);
+    }
+
+    .backup-filter-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      padding: 10px 13px;
+      margin-bottom: 12px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: var(--radius-md);
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: #065f46;
+    }
+
+    .backup-filter-banner.visible {
+      display: flex;
+    }
+
+    .backup-filter-banner .inline-link-btn {
+      color: #064e3b;
+      text-decoration-color: #6ee7b7;
+      white-space: nowrap;
+    }
+
+    .backup-filter-banner .inline-link-btn:hover {
+      text-decoration-color: #064e3b;
+    }
+
     .role-facts {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1031,6 +1094,8 @@
     .modal {
       width: 100%;
       max-width: 520px;
+      max-height: 85vh;
+      overflow-y: auto;
       background: var(--bg);
       border: 1px solid var(--border-strong);
       border-radius: 10px;
@@ -1370,21 +1435,42 @@
         border-top: 1px solid var(--border-strong);
         box-shadow: 0 -4px 16px rgba(13, 14, 17, 0.08);
       }
+      .mobile-sticky-meta {
+        min-width: 0;
+        flex: 1 1 auto;
+      }
       .mobile-sticky-rate {
         font-family: var(--font-mono);
         font-size: 14px;
         font-weight: 600;
         color: #059669;
         line-height: 1.2;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
       .mobile-sticky-loc {
         font-size: 11.5px;
         color: var(--ink-muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
       .mobile-sticky-apply .btn-apply {
+        flex-shrink: 0;
         height: 42px;
         padding: 0 22px;
         font-size: 14.5px;
+        border-radius: 10px;
+      }
+      .region-fallback-note {
+        padding: 11px 12px;
+        font-size: 13px;
+        border-radius: 10px;
+      }
+      .backup-filter-banner {
+        padding: 11px 12px;
+        font-size: 13px;
         border-radius: 10px;
       }
       footer {
@@ -1490,6 +1576,11 @@
 
       <main>
         <div id="mobileCats" class="mobile-cats" role="tablist" aria-label="Filter by field"></div>
+
+        <div id="backupFilterBanner" class="backup-filter-banner" role="status" aria-live="polite">
+          <span>Showing Worldwide backup roles (Deel, Wise &amp; bank wire payouts).</span>
+          <button id="clearBackupFilterBtn" class="inline-link-btn" type="button">Show all roles</button>
+        </div>
 
         <div class="board-toolbar">
           <div id="resultSummary" class="result-summary">Loading openings...</div>
@@ -1618,6 +1709,7 @@
     let searchQuery = "";
     let highPayOnly = false;
     let globalOnly = false;
+    let intlFallbackOnly = false;
     let sortMode = "pay_desc";
     let visibleLimit = PAGE_SIZE;
 
@@ -1626,8 +1718,16 @@
     const initialCategory = (params.get("c") || "").trim();
     const initialQuery = (params.get("q") || "").trim();
     if (params.get("g") === "1") globalOnly = true;
+    if (params.get("intl") === "1") {
+      intlFallbackOnly = true;
+      globalOnly = true;
+    }
 
     if (initialQuery) searchQuery = initialQuery;
+
+    function isMercorJob(job) {
+      return job.src === "mercor" || String(job.id || "").startsWith("list_") || Boolean(job.externalUrl && job.externalUrl.includes("mercor.com"));
+    }
 
     function getApplyUrl(job) {
       if (job.externalUrl) return job.externalUrl;
@@ -1901,11 +2001,49 @@
     function closeRoleView() {
       activeRoleId = "";
       const u = new URL(window.location.href);
-      u.search = "";
+      u.search = intlFallbackOnly ? "?intl=1" : "";
       window.history.pushState({ roleId: "" }, "", u.toString());
       document.title = "Remote Role Hub — Global Remote & Specialist Contracts";
       renderRoleView();
       window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function openWorldwideBackup(preferredCategory) {
+      activeRoleId = "";
+      intlFallbackOnly = true;
+      globalOnly = true;
+      highPayOnly = false;
+      searchQuery = "";
+      visibleLimit = PAGE_SIZE;
+
+      const backupInCat = preferredCategory
+        ? directoryJobs.filter(j => !isMercorJob(j) && isGlobalJob(j) && j.category === preferredCategory).length
+        : 0;
+      activeCategory = backupInCat >= 3 ? preferredCategory : "All";
+
+      const searchInput = document.getElementById("searchInput");
+      if (searchInput) searchInput.value = "";
+      document.getElementById("clearSearch").classList.remove("visible");
+      document.getElementById("kbdHint").style.display = "";
+      const hp = document.getElementById("highPayBtn");
+      hp.classList.remove("active");
+      hp.setAttribute("aria-pressed", "false");
+      const gp = document.getElementById("globalOnlyBtn");
+      gp.classList.add("active");
+      gp.setAttribute("aria-pressed", "true");
+
+      const u = new URL(window.location.href);
+      u.search = "?intl=1";
+      window.history.pushState({ roleId: "" }, "", u.toString());
+      document.title = "Worldwide Backup Roles — Remote Role Hub";
+      renderFilters();
+      renderRows();
+      renderRoleView();
+      window.scrollTo({ top: 0, behavior: "instant" });
+      const activeChip = document.querySelector("#mobileCats .m-chip.active");
+      if (activeChip && activeChip.scrollIntoView) {
+        activeChip.scrollIntoView({ behavior: "instant", block: "nearest", inline: "center" });
+      }
     }
 
     function renderRoleView() {
@@ -1975,6 +2113,20 @@
       header.appendChild(kicker);
       header.appendChild(h1);
       header.appendChild(ctaBar);
+
+      if (isMercorJob(job)) {
+        const fbNote = document.createElement("div");
+        fbNote.className = "region-fallback-note";
+        fbNote.appendChild(document.createTextNode("Portal restricted in your country? "));
+        const fbBtn = document.createElement("button");
+        fbBtn.type = "button";
+        fbBtn.className = "inline-link-btn";
+        fbBtn.textContent = "Browse Worldwide backup roles (Deel/Wise payouts) \u2192";
+        fbBtn.addEventListener("click", () => openWorldwideBackup(job.category));
+        fbNote.appendChild(fbBtn);
+        header.appendChild(fbNote);
+      }
+
       view.appendChild(header);
 
       // Notice when a shared role link has rotated out of the public index
@@ -2169,6 +2321,7 @@
       const sticky = document.createElement("div");
       sticky.className = "mobile-sticky-apply";
       const stickyMeta = document.createElement("div");
+      stickyMeta.className = "mobile-sticky-meta";
       const stickyRate = document.createElement("div");
       stickyRate.className = "mobile-sticky-rate";
       stickyRate.textContent = formatRate(job);
@@ -2221,6 +2374,7 @@
       const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
 
       const matchingFeatured = FEATURED_TRACKS.filter(job => {
+        if (intlFallbackOnly && isMercorJob(job)) return false;
         if (highPayOnly && !isHighPay(job)) return false;
         if (globalOnly && !isGlobalJob(job)) return false;
         if (activeCategory !== "All") {
@@ -2235,6 +2389,7 @@
       });
 
       let list = directoryJobs.filter(job => {
+        if (intlFallbackOnly && isMercorJob(job)) return false;
         if (activeCategory !== "All" && job.category !== activeCategory) return false;
         if (highPayOnly && !isHighPay(job)) return false;
         if (globalOnly && !isGlobalJob(job)) return false;
@@ -2266,7 +2421,7 @@
     }
 
     function renderFilters() {
-      const matchQuick = (j) => (!highPayOnly || isHighPay(j)) && (!globalOnly || isGlobalJob(j));
+      const matchQuick = (j) => (!intlFallbackOnly || !isMercorJob(j)) && (!highPayOnly || isHighPay(j)) && (!globalOnly || isGlobalJob(j));
       const base = directoryJobs.filter(matchQuick);
       const featBase = FEATURED_TRACKS.filter(matchQuick);
       const counts = { All: base.length + featBase.length };
@@ -2281,13 +2436,16 @@
         }
       }
 
+      const backupBanner = document.getElementById("backupFilterBanner");
+      if (backupBanner) backupBanner.classList.toggle("visible", intlFallbackOnly);
+
       document.getElementById("highPayCount").textContent = String(
-        directoryJobs.filter(j => isHighPay(j) && (!globalOnly || isGlobalJob(j))).length +
-        FEATURED_TRACKS.filter(j => isHighPay(j) && (!globalOnly || isGlobalJob(j))).length
+        directoryJobs.filter(j => (!intlFallbackOnly || !isMercorJob(j)) && isHighPay(j) && (!globalOnly || isGlobalJob(j))).length +
+        FEATURED_TRACKS.filter(j => (!intlFallbackOnly || !isMercorJob(j)) && isHighPay(j) && (!globalOnly || isGlobalJob(j))).length
       );
       document.getElementById("globalCount").textContent = String(
-        directoryJobs.filter(j => isGlobalJob(j) && (!highPayOnly || isHighPay(j))).length +
-        FEATURED_TRACKS.filter(j => isGlobalJob(j) && (!highPayOnly || isHighPay(j))).length
+        directoryJobs.filter(j => (!intlFallbackOnly || !isMercorJob(j)) && isGlobalJob(j) && (!highPayOnly || isHighPay(j))).length +
+        FEATURED_TRACKS.filter(j => (!intlFallbackOnly || !isMercorJob(j)) && isGlobalJob(j) && (!highPayOnly || isHighPay(j))).length
       );
 
       // Desktop sidebar list
@@ -2361,6 +2519,7 @@
       searchQuery = "";
       highPayOnly = false;
       globalOnly = false;
+      intlFallbackOnly = false;
       visibleLimit = PAGE_SIZE;
       document.getElementById("searchInput").value = "";
       document.getElementById("clearSearch").classList.remove("visible");
@@ -2371,6 +2530,11 @@
       const gp = document.getElementById("globalOnlyBtn");
       gp.classList.remove("active");
       gp.setAttribute("aria-pressed", "false");
+      const u = new URL(window.location.href);
+      if (u.searchParams.has("intl")) {
+        u.searchParams.delete("intl");
+        window.history.replaceState({ roleId: "" }, "", u.toString());
+      }
       renderFilters();
       renderRows();
     }
@@ -2533,6 +2697,14 @@
         renderRows();
       });
 
+      const clearBackupBtn = document.getElementById("clearBackupFilterBtn");
+      if (clearBackupBtn) {
+        clearBackupBtn.addEventListener("click", () => {
+          resetAllFilters();
+          document.title = "Remote Role Hub — Global Remote & Specialist Contracts";
+        });
+      }
+
       sortSelect.addEventListener("change", (e) => {
         sortMode = e.target.value;
         renderRows();
@@ -2546,6 +2718,10 @@
       window.addEventListener("popstate", () => {
         const p = new URLSearchParams(window.location.search);
         activeRoleId = (p.get("j") || "").replace(/[^a-zA-Z0-9_-]/g, "");
+        intlFallbackOnly = p.get("intl") === "1";
+        if (intlFallbackOnly) globalOnly = true;
+        renderFilters();
+        renderRows();
         renderRoleView();
       });
 
