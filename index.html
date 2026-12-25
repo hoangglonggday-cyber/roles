@@ -283,16 +283,64 @@
       gap: 6px;
       height: 40px;
       padding: 0 20px;
+      border: none;
       border-radius: var(--radius-sm);
       background: var(--ink);
       color: #ffffff;
+      font-family: inherit;
       font-size: 13.5px;
       font-weight: 500;
       text-decoration: none;
+      cursor: pointer;
       transition: opacity 0.15s;
     }
 
     .btn-apply-lg:hover { opacity: 0.85; }
+
+    .unlisted-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px 24px 22px;
+      margin-bottom: 24px;
+    }
+
+    .unlisted-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      max-width: 100%;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1.35;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #92400e;
+      background: #fef3c7;
+      border: 1px solid #fde68a;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .unlisted-card .role-title {
+      margin-bottom: 8px;
+    }
+
+    .unlisted-desc {
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+      margin-bottom: 18px;
+      max-width: 64ch;
+    }
+
+    .similar-block.unlisted-similar {
+      margin-top: 8px;
+      padding-top: 0;
+      border-top: none;
+    }
 
     .region-fallback-note {
       margin-top: 14px;
@@ -1368,6 +1416,18 @@
       .role-view.active {
         padding-bottom: 78px;
       }
+      .role-view.active.no-sticky {
+        padding-bottom: 12px;
+      }
+      .unlisted-card {
+        padding: 18px 16px;
+        border-radius: 12px;
+        margin-bottom: 20px;
+      }
+      .unlisted-desc {
+        font-size: 13.5px;
+        margin-bottom: 16px;
+      }
       .back-link {
         margin-bottom: 16px;
         padding: 6px 0;
@@ -2046,10 +2106,65 @@
       }
     }
 
+    function openGlobalDirectory() {
+      activeRoleId = "";
+      intlFallbackOnly = false;
+      globalOnly = true;
+      highPayOnly = false;
+      searchQuery = "";
+      activeCategory = "All";
+      visibleLimit = PAGE_SIZE;
+
+      const searchInput = document.getElementById("searchInput");
+      if (searchInput) searchInput.value = "";
+      document.getElementById("clearSearch").classList.remove("visible");
+      document.getElementById("kbdHint").style.display = "";
+      const hp = document.getElementById("highPayBtn");
+      hp.classList.remove("active");
+      hp.setAttribute("aria-pressed", "false");
+      const gp = document.getElementById("globalOnlyBtn");
+      gp.classList.add("active");
+      gp.setAttribute("aria-pressed", "true");
+
+      const u = new URL(window.location.href);
+      u.search = "?g=1";
+      window.history.pushState({ roleId: "" }, "", u.toString());
+      document.title = "Worldwide Remote Roles — Remote Role Hub";
+      renderFilters();
+      renderRows();
+      renderRoleView();
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function pickActiveGlobalShowcase(pool, maxItems) {
+      const candidates = pool
+        .filter(j => isGlobalJob(j) && !j.featured)
+        .slice()
+        .sort((a, b) => (b.max || b.min || 0) - (a.max || a.min || 0));
+      const picked = [];
+      const catCounts = {};
+      for (const j of candidates) {
+        const cat = j.category || "Other";
+        if ((catCounts[cat] || 0) >= 2) continue;
+        catCounts[cat] = (catCounts[cat] || 0) + 1;
+        picked.push(j);
+        if (picked.length >= maxItems) break;
+      }
+      if (picked.length < maxItems) {
+        for (const j of candidates) {
+          if (picked.includes(j)) continue;
+          picked.push(j);
+          if (picked.length >= maxItems) break;
+        }
+      }
+      return picked;
+    }
+
     function renderRoleView() {
       const view = document.getElementById("roleView");
       const board = document.getElementById("boardView");
       view.innerHTML = "";
+      view.classList.remove("no-sticky");
 
       if (!activeRoleId) {
         view.classList.remove("active");
@@ -2060,14 +2175,90 @@
       const pool = getCombinedPool();
       const matchedJob = pool.find(j => j.id === activeRoleId);
       const isUnlisted = !matchedJob;
-      const job = matchedJob || {
-        id: activeRoleId,
-        title: (params.get("t") || "Direct Partner Opening").trim(),
-        category: "Remote Contract",
-        skills: [],
-        min: 0,
-        max: 0
-      };
+
+      if (isUnlisted) {
+        const customTitle = (params.get("t") || "").trim();
+        document.title = (customTitle ? customTitle + " (Filled)" : "Opening Filled") + " — Remote Role Hub";
+        board.classList.add("hidden");
+        view.classList.add("active", "no-sticky");
+
+        const back = document.createElement("button");
+        back.type = "button";
+        back.className = "back-link";
+        back.textContent = "\u2190 All " + pool.length + " open roles";
+        back.addEventListener("click", closeRoleView);
+        view.appendChild(back);
+
+        const card = document.createElement("header");
+        card.className = "unlisted-card";
+
+        const badge = document.createElement("div");
+        badge.className = "unlisted-badge";
+        badge.textContent = "Position filled \u00B7 Directory synced daily";
+
+        const h1 = document.createElement("h1");
+        h1.className = "role-title";
+        h1.textContent = customTitle ? (customTitle + " has recently filled") : "This opening has recently filled";
+
+        const desc = document.createElement("p");
+        desc.className = "unlisted-desc";
+        desc.textContent = "This contract recently rotated out of our active directory. Explore currently open worldwide remote contracts below, or browse all " + pool.length + " live roles.";
+
+        const ctaBar = document.createElement("div");
+        ctaBar.className = "role-cta-bar";
+
+        const browseAllBtn = document.createElement("button");
+        browseAllBtn.type = "button";
+        browseAllBtn.className = "btn-apply-lg";
+        browseAllBtn.textContent = "Browse all " + pool.length + " live roles \u2192";
+        browseAllBtn.addEventListener("click", closeRoleView);
+
+        const globalBtn = document.createElement("button");
+        globalBtn.type = "button";
+        globalBtn.className = "btn-ghost";
+        globalBtn.style.height = "40px";
+        globalBtn.textContent = "Worldwide remote only";
+        globalBtn.addEventListener("click", openGlobalDirectory);
+
+        ctaBar.appendChild(browseAllBtn);
+        ctaBar.appendChild(globalBtn);
+        card.appendChild(badge);
+        card.appendChild(h1);
+        card.appendChild(desc);
+        card.appendChild(ctaBar);
+        view.appendChild(card);
+
+        const showcase = pickActiveGlobalShowcase(pool, 8);
+        if (showcase.length > 0) {
+          const sim = document.createElement("div");
+          sim.className = "similar-block unlisted-similar";
+          const head = document.createElement("div");
+          head.className = "similar-head";
+          const sh2 = document.createElement("h2");
+          sh2.textContent = "Active global openings hiring now";
+          const allBtn = document.createElement("button");
+          allBtn.type = "button";
+          allBtn.className = "nav-link";
+          allBtn.textContent = "See all \u2192";
+          allBtn.addEventListener("click", closeRoleView);
+          head.appendChild(sh2);
+          head.appendChild(allBtn);
+          sim.appendChild(head);
+
+          const rows = document.createElement("div");
+          rows.className = "job-rows";
+          for (const r of showcase) {
+            rows.appendChild(buildRow(r));
+          }
+          sim.appendChild(rows);
+          view.appendChild(sim);
+        }
+
+        view.appendChild(buildInlineDigestRow());
+        return;
+      }
+
+      const job = matchedJob;
 
       document.title = job.title + " — Remote Role Hub";
       board.classList.add("hidden");
@@ -2099,7 +2290,7 @@
       applyBtn.href = getApplyUrl(job);
       applyBtn.target = "_blank";
       applyBtn.rel = "noopener";
-      applyBtn.textContent = isUnlisted ? "Check & apply on partner page \u2197" : "Apply for this role \u2197";
+      applyBtn.textContent = "Apply for this role \u2197";
 
       const copyBtn = document.createElement("button");
       copyBtn.type = "button";
@@ -2129,18 +2320,7 @@
 
       view.appendChild(header);
 
-      // Notice when a shared role link has rotated out of the public index
-      if (isUnlisted) {
-        const noteSec = document.createElement("div");
-        noteSec.className = "role-section";
-        const np = document.createElement("p");
-        np.textContent = "This opening recently rotated out of the main public directory, though the direct partner application link above may still accept applications. You can check it directly or explore active global openings below.";
-        noteSec.appendChild(np);
-        view.appendChild(noteSec);
-      }
-
-      // Structured facts bar (only for indexed roles)
-      if (!isUnlisted) {
+      // Structured facts bar
       const facts = document.createElement("div");
       facts.className = "role-facts";
 
@@ -2184,7 +2364,6 @@
       facts.appendChild(f3);
       facts.appendChild(f4);
       view.appendChild(facts);
-      }
 
       // Key skills
       const skills = Array.isArray(job.skills) ? job.skills : [];
@@ -2285,12 +2464,10 @@
       // Inline digest strip on the single-role page too
       view.appendChild(buildInlineDigestRow());
 
-      // Related roles (or top live global openings when viewing an unlisted link)
-      const related = isUnlisted
-        ? pool.filter(j => isGlobalJob(j) && !j.featured).slice(0, 6)
-        : pool
-            .filter(j => j.id !== job.id && (j.category === job.category || (Array.isArray(j.matchCategories) && j.matchCategories.includes(job.category))))
-            .slice(0, 4);
+      // Related roles
+      const related = pool
+        .filter(j => j.id !== job.id && (j.category === job.category || (Array.isArray(j.matchCategories) && j.matchCategories.includes(job.category))))
+        .slice(0, 4);
 
       if (related.length > 0) {
         const sim = document.createElement("div");
@@ -2298,7 +2475,7 @@
         const head = document.createElement("div");
         head.className = "similar-head";
         const sh2 = document.createElement("h2");
-        sh2.textContent = isUnlisted ? "Current live global openings" : ("More openings in " + (job.category || "this field"));
+        sh2.textContent = "More openings in " + (job.category || "this field");
         const allBtn = document.createElement("button");
         allBtn.type = "button";
         allBtn.className = "nav-link";
