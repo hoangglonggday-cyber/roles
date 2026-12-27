@@ -1547,9 +1547,603 @@
       }
     }
 
-    @media (max-width: 440px) {
+    .prep-lbl-short,
+    .nav-cta-short {
+      display: none;
+    }
+
+    @media (max-width: 520px) {
+      .topnav-inner {
+        padding: 0 12px;
+        gap: 8px;
+      }
+      .brand {
+        font-size: 13px;
+        gap: 7px;
+        white-space: nowrap;
+      }
+      .nav-links {
+        gap: 6px;
+        flex-shrink: 0;
+      }
+      .prep-lbl-full {
+        display: none;
+      }
+      .prep-lbl-short {
+        display: inline;
+      }
+      .prep-nav-btn {
+        font-size: 12px;
+        padding: 5px 8px;
+        gap: 5px;
+      }
+      #navDigestLink {
+        font-size: 12px;
+        padding: 5px 8px;
+        white-space: nowrap;
+      }
+      .nav-cta-full {
+        display: none;
+      }
+      .nav-cta-short {
+        display: inline;
+      }
       #openGuideBtn {
         display: none;
+      }
+    }
+
+    /* Dedicated AI Screen Prep View (?prep=1) */
+    .prep-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 5px 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .prep-nav-btn:hover,
+    .prep-nav-btn.active {
+      background: var(--bg-hover);
+      border-color: var(--ink);
+    }
+
+    .prep-nav-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--dot-live);
+      flex-shrink: 0;
+    }
+
+    .prep-view {
+      display: none;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .prep-view.active {
+      display: block;
+    }
+
+    .prep-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .prep-top-bar .back-link {
+      margin-bottom: 0;
+    }
+
+    .prep-lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    .prep-lang-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 11px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: background 0.12s, color 0.12s;
+    }
+
+    .prep-lang-btn.active {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    .prep-header {
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 22px;
+    }
+
+    .prep-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: #059669;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .prep-title {
+      font-size: clamp(1.45rem, 3vw, 1.95rem);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .prep-sub {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--ink-secondary);
+      max-width: 64ch;
+    }
+
+    .prep-privacy {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 11px;
+    }
+
+    .prep-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .prep-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .prep-step-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin-bottom: 3px;
+    }
+
+    .prep-card h2 {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+    }
+
+    .prep-check-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .prep-check-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      min-width: 0;
+    }
+
+    .prep-check-box.ok {
+      border-color: #a7f3d0;
+      background: #f0fdf4;
+    }
+
+    .prep-check-box.warn {
+      border-color: #fde68a;
+      background: #fffbeb;
+    }
+
+    .prep-check-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .prep-check-val {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 3px;
+      word-break: break-word;
+    }
+
+    .prep-check-note {
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--ink-secondary);
+    }
+
+    .prep-mic-panel {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+    }
+
+    .prep-mic-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .prep-mic-meter {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 36px;
+      padding: 6px 10px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .prep-meter-bar {
+      flex: 1 1 0;
+      height: 18%;
+      border-radius: 2px;
+      background: #d4d7dd;
+      transition: height 0.07s ease, background 0.1s ease;
+    }
+
+    .prep-mic-status {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    .prep-audio-wrap {
+      margin-top: 10px;
+      display: none;
+    }
+
+    .prep-audio-wrap.visible {
+      display: block;
+    }
+
+    .prep-audio-wrap audio {
+      width: 100%;
+      height: 36px;
+      margin-top: 6px;
+    }
+
+    .prep-tracks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+
+    .prep-track-btn {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+
+    .prep-track-btn:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .prep-track-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+
+    .prep-prompt-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .prep-prompt-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .prep-prompt-q {
+      font-size: 15.5px;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .prep-probe-box {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: #ffffff;
+      border-left: 3px solid #2563eb;
+      border-radius: 6px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+    }
+
+    .prep-probe-box.visible {
+      display: block;
+    }
+
+    .prep-probe-box strong {
+      color: #1d4ed8;
+      display: block;
+      font-size: 11.5px;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    .prep-sim-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 14px;
+      background: #0d0e11;
+      color: #ffffff;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+
+    .prep-timer-readout {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .prep-timer-clock {
+      font-family: var(--font-mono);
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: #ffffff;
+    }
+
+    .prep-timer-phase {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: #9ca3af;
+    }
+
+    .prep-sim-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .prep-btn-primary {
+      height: 36px;
+      padding: 0 15px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: #10b981;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+
+    .prep-btn-primary:hover { opacity: 0.9; }
+
+    .prep-btn-primary.stop {
+      background: #ef4444;
+    }
+
+    .prep-btn-dark {
+      height: 36px;
+      padding: 0 12px;
+      border: 1px solid #374151;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: #e5e7eb;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .prep-btn-dark:hover {
+      border-color: #9ca3af;
+      color: #ffffff;
+    }
+
+    .prep-pause-alert {
+      display: none;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .prep-pause-alert.visible {
+      display: block;
+    }
+
+    .prep-summary-banner {
+      display: none;
+      padding: 11px 13px;
+      border-radius: 8px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      font-size: 13px;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .prep-summary-banner.visible {
+      display: block;
+    }
+
+    .prep-pyramid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .prep-pyr-step {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 11px;
+    }
+
+    .prep-pyr-time {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: #059669;
+      margin-bottom: 3px;
+    }
+
+    .prep-pyr-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .prep-pyr-desc {
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--ink-secondary);
+    }
+
+    .prep-cta-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 14px 16px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-top: 14px;
+    }
+
+    .prep-cta-strip p {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      margin: 0;
+    }
+
+    .prep-cta-strip strong {
+      color: var(--ink);
+    }
+
+    @media (max-width: 720px) {
+      .prep-privacy {
+        border-radius: 10px;
+        line-height: 1.45;
+      }
+      .prep-check-grid,
+      .prep-pyramid {
+        grid-template-columns: 1fr;
+      }
+      .prep-card {
+        padding: 15px 14px;
+      }
+      .prep-sim-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .prep-sim-actions {
+        width: 100%;
+      }
+      .prep-sim-actions button {
+        flex: 1 1 auto;
+      }
+      .prep-mic-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .prep-mic-row .btn-apply {
+        width: 100%;
+        justify-content: center;
       }
     }
   </style>
@@ -1562,15 +2156,19 @@
         <span>Remote Role Hub</span>
       </a>
       <div class="nav-links">
+        <button id="openPrepBtn" class="prep-nav-btn" type="button"><span class="prep-nav-dot" aria-hidden="true"></span><span class="prep-lbl-full">AI Screen Prep</span><span class="prep-lbl-short">AI Prep</span></button>
         <button id="openGuideBtn" class="nav-link" type="button">Screen guide</button>
         <a id="navFbLink" class="nav-link hide-sm" href="https://www.facebook.com/groups/remoterolehub" target="_blank" rel="noopener noreferrer">FB Group</a>
         <a id="navTelegramLink" class="nav-link hide-sm" href="#" target="_blank" rel="noopener" style="display:none;">Telegram</a>
-        <a id="navDigestLink" class="nav-cta" href="https://remoterolehub.substack.com/embed" target="_blank" rel="noopener">Weekly digest</a>
+        <a id="navDigestLink" class="nav-cta" href="https://remoterolehub.substack.com/embed" target="_blank" rel="noopener"><span class="nav-cta-full">Weekly digest</span><span class="nav-cta-short">Digest</span></a>
       </div>
     </div>
   </nav>
 
   <div class="shell">
+    <!-- Dedicated AI Screen Prep View (?prep=1) -->
+    <section id="prepView" class="prep-view" aria-live="polite"></section>
+
     <!-- Dedicated Single-Role View (?j=...) -->
     <section id="roleView" class="role-view" aria-live="polite"></section>
 
@@ -1615,6 +2213,12 @@
         <div class="sidebar-cats-block">
           <div class="filter-label">Field</div>
           <div id="sidebarCats" class="cat-list" role="tablist" aria-label="Filter by field"></div>
+        </div>
+
+        <div class="side-digest">
+          <div class="filter-label">AI Screen Prep</div>
+          <p>Free 2-min mic check, pause detector &amp; 75s practice simulator before your automated interview.</p>
+          <button id="sidePrepBtn" class="inline-link-btn" type="button" style="font-size:12.5px;">Open free prep tool &rarr;</button>
         </div>
 
         <div class="side-digest">
@@ -1676,6 +2280,7 @@
         <a id="footerTelegramLink" href="#" target="_blank" rel="noopener" style="display:none;">Telegram Alerts</a>
         <a href="https://www.facebook.com/groups/remoterolehub" target="_blank" rel="noopener noreferrer">Facebook Group</a>
         <a href="https://wise.com/invite/dic/quockhanht29" target="_blank" rel="noopener">Receive USD via Wise ↗</a>
+        <button id="footerPrepBtn" class="nav-link" type="button" style="font-size:12px;">AI Screen Prep</button>
         <button id="footerGuideBtn" class="nav-link" type="button" style="font-size:12px;">Screen Guide</button>
       </div>
       <span>Disclosure: Outbound apply links may carry referral tags at zero cost to applicants.</span>
@@ -1775,6 +2380,13 @@
 
     const params = new URLSearchParams(window.location.search);
     let activeRoleId = (params.get("j") || "").replace(/[^a-zA-Z0-9_-]/g, "");
+    let prepMode = params.get("prep") === "1" || window.location.hash === "#prep";
+    let prepLang = (params.get("lang") || "").toLowerCase() === "vi" ? "vi" : "en";
+    let prepTrack = ["software", "design", "vietnamese", "generalist"].includes((params.get("track") || "").toLowerCase())
+      ? params.get("track").toLowerCase()
+      : "software";
+    let prepPromptIdx = 0;
+    let prepReturnRoleId = "";
     const initialCategory = (params.get("c") || "").trim();
     const initialQuery = (params.get("q") || "").trim();
     if (params.get("g") === "1") globalOnly = true;
@@ -2050,21 +2662,29 @@
     }
 
     function openRoleView(jobId) {
+      stopPrepAudio();
+      prepMode = false;
       activeRoleId = jobId;
       const u = new URL(window.location.href);
+      u.hash = "";
       u.search = "?j=" + encodeURIComponent(jobId);
-      window.history.pushState({ roleId: jobId }, "", u.toString());
+      window.history.pushState({ roleId: jobId, prep: false }, "", u.toString());
       renderRoleView();
+      renderPrepView();
       window.scrollTo({ top: 0, behavior: "instant" });
     }
 
     function closeRoleView() {
+      stopPrepAudio();
+      prepMode = false;
       activeRoleId = "";
       const u = new URL(window.location.href);
+      u.hash = "";
       u.search = intlFallbackOnly ? "?intl=1" : "";
-      window.history.pushState({ roleId: "" }, "", u.toString());
+      window.history.pushState({ roleId: "", prep: false }, "", u.toString());
       document.title = "Remote Role Hub — Global Remote & Specialist Contracts";
       renderRoleView();
+      renderPrepView();
       window.scrollTo({ top: 0, behavior: "instant" });
     }
 
@@ -2165,6 +2785,12 @@
       const board = document.getElementById("boardView");
       view.innerHTML = "";
       view.classList.remove("no-sticky");
+
+      if (prepMode) {
+        view.classList.remove("active");
+        board.classList.add("hidden");
+        return;
+      }
 
       if (!activeRoleId) {
         view.classList.remove("active");
@@ -2459,6 +3085,24 @@
       ul.appendChild(payoutLi);
       secTips.appendChild(h2Tips);
       secTips.appendChild(ul);
+
+      const prepStrip = document.createElement("div");
+      prepStrip.className = "prep-cta-strip";
+      const prepStripText = document.createElement("p");
+      prepStripText.innerHTML = "<strong>New to 20-min AI screens?</strong> Run a free 2-min mic check &amp; 75s practice drill in your browser first.";
+      const prepStripBtn = document.createElement("button");
+      prepStripBtn.type = "button";
+      prepStripBtn.className = "btn-ghost";
+      prepStripBtn.style.height = "34px";
+      prepStripBtn.textContent = "Run AI Screen Prep \u2192";
+      prepStripBtn.addEventListener("click", () => {
+        prepReturnRoleId = job.id;
+        openPrepView(inferPrepTrackFromJob(job));
+      });
+      prepStrip.appendChild(prepStripText);
+      prepStrip.appendChild(prepStripBtn);
+      secTips.appendChild(prepStrip);
+
       view.appendChild(secTips);
 
       // Inline digest strip on the single-role page too
@@ -2784,6 +3428,1010 @@
       }
     }
 
+    // -------------------------------------------------------------------------
+    // AI Screen Prep — 100% Client-Side ($0, zero API keys, audio stays local)
+    // -------------------------------------------------------------------------
+    const PREP_COPY = {
+      en: {
+        backAll: "\u2190 All open roles",
+        backRole: "\u2190 Back to role & Apply",
+        kicker: "Free Browser Utility \u00B7 100% Local",
+        title: "20-Minute AI Screen Prep & Mic Check",
+        sub: "Most skilled candidates fail automated spoken interviews because of audio clipping, VPN/mobile flags, or silent pauses over 4 seconds. Verify your setup and run one 75-second practice drill before you apply.",
+        privacy: "Privacy: Microphone audio never leaves your browser \u00B7 Zero sign-up required",
+        step1Tag: "Step 1 of 2",
+        step1Title: "5-Second Environment & Microphone Check",
+        lblBrowser: "Browser & Device",
+        lblScreen: "Screen & Focus",
+        lblVpn: "Timezone / VPN Check",
+        browserOk: "Desktop Chromium ready",
+        browserOkNote: "Ideal setup for automated interview portals.",
+        browserWarnMobile: "Mobile / tablet detected",
+        browserWarnMobileNote: "Switch to a laptop or desktop with Chrome before starting your real screen.",
+        browserWarnNonChrome: "Non-Chrome desktop browser",
+        browserWarnNonChromeNote: "Desktop Chrome or Edge is strongly recommended to avoid mic/proctoring glitches.",
+        screenVal: (w, h) => w + " \u00D7 " + h + " px",
+        screenNote: "Use a single monitor, keep eyes on the camera, and do not switch tabs during the screen.",
+        vpnNote: "Turn OFF any VPN or proxy before applying so your session isn\u2019t auto-flagged.",
+        micBtnStart: "Test Mic & Record 5s",
+        micBtnStop: "Stop Mic",
+        micIdle: "Click \u201CTest Mic & Record 5s\u201D and speak 1 sentence to check volume, noise floor, and playback clarity.",
+        micListening: (sec) => "Recording 5s voice sample... " + sec + "s left (speak normally)",
+        micReady: "Mic active \u2014 listen to your 5s playback below to verify there is no echo or static.",
+        micNoiseQuiet: "Room noise: Quiet \u2713",
+        micNoiseMed: "Room noise: Moderate \u2014 close windows or use a headset",
+        micNoiseLoud: "Room noise: Loud / static \u2014 switch to a headset mic",
+        micDenied: "Microphone access blocked or unavailable. Click the lock/mic icon in Chrome\u2019s address bar, allow Microphone, and retry.",
+        playbackLabel: "Your 5-second local playback (check for static or room echo):",
+        step2Tag: "Step 2 of 2",
+        step2Title: "75-Second Practice Simulator & Live >3.5s Pause Detector",
+        qCounter: (i, n) => "Prompt " + (i + 1) + " of " + n,
+        nextPrompt: "Next prompt \u21BB",
+        revealProbe: "Show AI 2nd-layer follow-up",
+        hideProbe: "Hide follow-up",
+        probeHead: "Dynamic 2nd-Layer AI Follow-Up Probe",
+        simStart: "Start 75s Practice",
+        simStop: "Stop & Review",
+        phaseReady: "Target: 60\u201380s concise, concrete answer",
+        phaseActive: (withMic) => withMic ? "LIVE \u00B7 Mic pause detector active (>3.5s alert)" : "LIVE \u00B7 Timer mode (enable mic above for pause alerts)",
+        phaseDone: "Session complete",
+        pauseWarn: (sec) => "\u26A0 Pause of " + sec.toFixed(1) + "s detected \u2014 AI voice screeners may cut you off! Use a verbal bridge (\u201CLet me weigh the trade-offs...\u201D).",
+        summaryGood: (sec, p) => "\u2713 Solid run: " + sec + "s spoken with " + p + " long pauses. That fits the ideal 60\u201380s scoring window.",
+        summaryShort: (sec, p) => "Finished in " + sec + "s (" + p + " long pauses). Aim for 60\u201380s with 1 concrete project example + 1 trade-off so the AI doesn\u2019t loop extra probes.",
+        summaryPauses: (sec, p) => "Finished in " + sec + "s with " + p + " pauses over 3.5s. Practice bridging thoughts out loud so speech-to-text never cuts you off mid-answer.",
+        pyr: [
+          ["0\u201315s", "1. Direct Thesis First", "State your core approach or decision immediately \u2014 skip long intros."],
+          ["15\u201355s", "2. Concrete Real Project", "Walk through one real bug, deliverable, or metric you personally owned."],
+          ["55\u201375s", "3. Explicit Trade-Off", "Name one bottleneck or trade-off (and never name-drop tools you can\u2019t explain 2 layers deep)."]
+        ],
+        matchHead: "Live global roles matching this track",
+        browseGlobal: "Browse all live Global roles \u2192",
+        copyPrepLink: "Copy prep tool link",
+        copiedPrep: "Prep tool link copied"
+      },
+      vi: {
+        backAll: "\u2190 Xem tất cả job đang mở",
+        backRole: "\u2190 Quay lại job & Ứng tuyển",
+        kicker: "Công cụ miễn phí \u00B7 Chạy 100% trên máy bạn",
+        title: "Kiểm Tra Mic & Luyện Phỏng Vấn AI 20 Phút",
+        sub: "Đa số ứng viên có nghề bị trượt oan vòng phỏng vấn AI vì mic rè/vang, mở bằng điện thoại/bật VPN, hoặc im lặng quá 4 giây khiến hệ thống tự ngắt câu. Kiểm tra thiết bị và luyện nhanh 1 lượt 75 giây trước khi bấm ứng tuyển.",
+        privacy: "Riêng tư: Âm thanh mic xử lý 100% trên trình duyệt, không gửi lên máy chủ \u00B7 Không cần đăng ký",
+        step1Tag: "Bước 1 / 2",
+        step1Title: "Kiểm Tra Thiết Bị & Micro Trong 5 Giây",
+        lblBrowser: "Trình duyệt & Thiết bị",
+        lblScreen: "Màn hình & Tập trung",
+        lblVpn: "Múi giờ / Kiểm tra VPN",
+        browserOk: "Chrome/Edge máy tính đạt chuẩn",
+        browserOkNote: "Môi trường tối ưu cho cổng phỏng vấn tự động.",
+        browserWarnMobile: "Đang mở bằng điện thoại / tablet",
+        browserWarnMobileNote: "Hãy chuyển sang máy tính (Chrome) trước khi vào vòng phỏng vấn thật để tránh bị loại tự động.",
+        browserWarnNonChrome: "Trình duyệt máy tính chưa phải Chrome",
+        browserWarnNonChromeNote: "Nên dùng Chrome hoặc Edge trên máy tính để tránh lỗi micro và hệ thống giám sát.",
+        screenVal: (w, h) => w + " \u00D7 " + h + " px",
+        screenNote: "Dùng 1 màn hình duy nhất, nhìn thẳng camera và tuyệt đối không chuyển tab khi đang phỏng vấn.",
+        vpnNote: "Tắt hẳn VPN hoặc Proxy trước khi bấm ứng tuyển để phiên làm việc không bị gắn cờ.",
+        micBtnStart: "Test Mic & Ghi âm 5s",
+        micBtnStop: "Tắt Mic",
+        micIdle: "Bấm \u201CTest Mic & Ghi âm 5s\u201D rồi nói thử 1 câu để kiểm tra độ lớn, độ ồn phòng và nghe lại tiếng thật.",
+        micListening: (sec) => "Đang ghi mẫu giọng 5 giây... còn " + sec + "s (nói bình thường)",
+        micReady: "Mic hoạt động tốt \u2014 bấm nghe lại đoạn 5s bên dưới xem có bị rè, nhỏ tiếng hay vang phòng không.",
+        micNoiseQuiet: "Độ ồn phòng: Yên tĩnh \u2713",
+        micNoiseMed: "Độ ồn phòng: Hơi ồn \u2014 nên đóng cửa hoặc dùng tai nghe có mic",
+        micNoiseLoud: "Độ ồn phòng: Rất ồn / rè \u2014 hãy đổi sang tai nghe có mic lọc ồn",
+        micDenied: "Trình duyệt chưa được cấp quyền Micro. Hãy bấm biểu tượng ổ khóa/mic trên thanh địa chỉ Chrome, chọn Cho phép rồi thử lại.",
+        playbackLabel: "Nghe lại 5 giây giọng thật của bạn (kiểm tra độ rõ & tiếng vang):",
+        step2Tag: "Bước 2 / 2",
+        step2Title: "Mô Phỏng Trả Lời 75 Giây & Cảnh Báo Ngưng >3.5 Giây",
+        qCounter: (i, n) => "Câu hỏi " + (i + 1) + " / " + n,
+        nextPrompt: "Đổi câu khác \u21BB",
+        revealProbe: "Xem câu hỏi xoáy sâu tầng 2",
+        hideProbe: "Ẩn câu xoáy sâu",
+        probeHead: "Câu Hỏi Xoáy Sâu Tầng 2 (AI hay hỏi vặn ngay sau đó)",
+        simStart: "Bắt đầu tập nói 75s",
+        simStop: "Dừng & Xem kết quả",
+        phaseReady: "Mục tiêu: Trả lời gọn, trúng trọng tâm trong 60\u201380 giây",
+        phaseActive: (withMic) => withMic ? "ĐANG CHẠY \u00B7 Tự cảnh báo nếu bạn im lặng quá 3.5 giây" : "ĐANG CHẠY \u00B7 Chế độ bấm giờ (bật Test Mic ở trên để kích hoạt cảnh báo ngưng)",
+        phaseDone: "Hoàn thành lượt luyện",
+        pauseWarn: (sec) => "\u26A0 Bạn vừa im lặng " + sec.toFixed(1) + " giây \u2014 AI rất dễ tưởng bạn nói xong và ngắt ngang! Hãy nói câu nối (\u201CĐể mình phân tích nhanh 2 phương án...\u201D).",
+        summaryGood: (sec, p) => "\u2713 Rất ổn: Bạn nói " + sec + " giây với " + p + " lần ngưng dài. Nhịp độ này khớp chuẩn khung chấm điểm 60\u201380s.",
+        summaryShort: (sec, p) => "Bạn dừng ở " + sec + " giây (" + p + " lần ngưng dài). Nên kéo lên 60\u201380 giây gồm 1 dự án thật + 1 đánh đổi kỹ thuật để đạt điểm cao.",
+        summaryPauses: (sec, p) => "Bạn nói " + sec + " giây nhưng có " + p + " lần im lặng >3.5s. Hãy tập nối câu thành tiếng khi đang suy nghĩ để AI không cắt ngang.",
+        pyr: [
+          ["0\u201315s", "1. Đi Thẳng Vào Đáp Án", "Nêu hướng xử lý hoặc kết luận ngay đầu câu, bỏ phần mở bài dài dòng."],
+          ["15\u201355s", "2. Kể 1 Dự Án Thật", "Đưa ra 1 lỗi thật, sản phẩm thật hoặc con số cụ thể chính bạn đã xử lý."],
+          ["55\u201375s", "3. Nêu Rõ Đánh Đổi", "Chỉ ra điểm yếu/đánh đổi của giải pháp (tuyệt đối không kể tên công cụ mà bạn không giải thích sâu 2 tầng được)."]
+        ],
+        matchHead: "Các job Global đang tuyển phù hợp mảng này",
+        browseGlobal: "Xem toàn bộ job Global đang mở \u2192",
+        copyPrepLink: "Copy link công cụ luyện",
+        copiedPrep: "Đã copy link công cụ luyện"
+      }
+    };
+
+    const PREP_TRACKS = {
+      software: {
+        enLabel: "Software & Cyber",
+        viLabel: "Lập trình & Bảo mật",
+        matchCategories: ["Software Engineering", "Cybersecurity", "AI & Machine Learning", "Applied Engineering"],
+        prompts: {
+          en: [
+            {
+              q: "Walk through a production performance bottleneck or outage you personally debugged. How did you isolate the root cause, and what trade-off did your fix introduce?",
+              probe: "Why did you choose that fix over a simpler caching or horizontal scaling approach, and how did you verify it wouldn\u2019t regress under peak load?"
+            },
+            {
+              q: "Suppose you\u2019re reviewing a pull request or AI-generated patch that passes all unit tests. What architectural, concurrency, or security flaws do you check first?",
+              probe: "Give one concrete example of a subtle bug (race condition, auth bypass, memory leak, or N+1 query) that unit tests missed in a real repo you worked on."
+            },
+            {
+              q: "Design a rate-limited webhook ingestion service handling sudden 20x traffic spikes. State your assumptions first, then explain the main failure mode.",
+              probe: "If your queue backs up for 15 minutes during a spike, how do you handle idempotency and duplicate deliveries without losing paid events?"
+            }
+          ],
+          vi: [
+            {
+              q: "Kể lại 1 lần hệ thống production gặp lỗi nghẽn cổ chai hoặc sập mà chính bạn xử lý. Bạn khoanh vùng nguyên nhân gốc ra sao và giải pháp có đánh đổi gì?",
+              probe: "Tại sao bạn chọn phương án đó thay vì chỉ thêm cache hoặc scale ngang, và làm sao kiểm chứng lỗi không tái phát khi traffic tăng đột biến?"
+            },
+            {
+              q: "Khi bạn review 1 PR hoặc đoạn code do AI sinh ra đã pass hết unit test, bạn kiểm tra những lỗi kiến trúc, đồng thời (concurrency) hay bảo mật nào đầu tiên?",
+              probe: "Nêu 1 ví dụ thật về lỗi tinh vi (race condition, lỗ hổng phân quyền, rò bộ nhớ hoặc N+1 query) từng lọt qua unit test trong dự án bạn làm."
+            },
+            {
+              q: "Thiết kế dịch vụ nhận webhook chịu được lượng truy cập tăng đột ngột 20 lần. Nêu giả định trước, rồi chỉ ra điểm dễ lỗi nhất của hệ thống.",
+              probe: "Nếu hàng đợi bị ứ 15 phút khi cao điểm, bạn xử lý idempotency và chống xử lý trùng sự kiện thế nào để không mất dữ liệu quan trọng?"
+            }
+          ]
+        }
+      },
+      design: {
+        enLabel: "Design, Video & 3D",
+        viLabel: "Design, Video & 3D",
+        matchCategories: ["Arts & Design", "Software Engineering"],
+        prompts: {
+          en: [
+            {
+              q: "Pick a real video edit, 3D scene, or UI flow you shipped where viewers or users dropped off early. What specific change fixed retention, and why?",
+              probe: "How did you balance visual polish against render time, asset weight, or client turnaround deadlines?"
+            },
+            {
+              q: "When critiquing two competing UI layouts or motion cuts for the same brief, what concrete rubric do you use to decide which one is objectively stronger?",
+              probe: "Describe a time a client requested a change that hurt usability or pacing \u2014 how did you prove your alternative worked better?"
+            },
+            {
+              q: "Walk through your exact file organization, naming, and optimization workflow in Premiere Pro, Blender, Unreal, or Figma when handing off assets to a remote team.",
+              probe: "What is the single most common handoff mistake you see junior artists make that breaks downstream pipelines?"
+            }
+          ],
+          vi: [
+            {
+              q: "Chọn 1 video, cảnh 3D hoặc giao diện UI thật bạn từng làm bị tụt người xem/người dùng ở những giây đầu. Bạn đã sửa chi tiết cụ thể nào để kéo giữ chân lên?",
+              probe: "Bạn cân bằng giữa độ trau chuốt hình ảnh với thời gian render, dung lượng file và deadline gấp của khách hàng như thế nào?"
+            },
+            {
+              q: "Khi chấm điểm 2 phương án thiết kế UI hoặc 2 bản dựng video cho cùng 1 đề bài, bạn dùng bộ tiêu chí cụ thể nào để kết luận bản nào tốt hơn khách quan?",
+              probe: "Kể 1 lần khách hàng yêu cầu sửa làm giảm trải nghiệm hoặc nhịp video \u2014 bạn đã chứng minh phương án của mình hiệu quả hơn ra sao?"
+            },
+            {
+              q: "Mô tả quy trình tổ chức file, đặt tên layer/node và tối ưu dung lượng của bạn trên Premiere, Blender, Unreal hoặc Figma khi bàn giao cho team remote.",
+              probe: "Lỗi bàn giao phổ biến nhất mà các bạn mới vào nghề hay mắc khiến khâu sau bị vỡ pipeline là gì?"
+            }
+          ]
+        }
+      },
+      vietnamese: {
+        enLabel: "Vietnamese & Languages",
+        viLabel: "Ngôn ngữ Việt & Biên dịch",
+        matchCategories: ["Languages & Audio", "Generalist"],
+        prompts: {
+          en: [
+            {
+              q: "Compare two Vietnamese translations of a technical or conversational English paragraph where both are grammatically correct. What makes one sound genuinely native and the other robotic?",
+              probe: "How do you handle English technical terms that Vietnamese speakers keep in English versus terms that must be localized for clarity?"
+            },
+            {
+              q: "You are evaluating two AI responses to a nuanced Vietnamese user prompt. Response A is longer and polite but misses a local cultural nuance; Response B is concise and accurate. How do you score and justify your ranking?",
+              probe: "What checks do you run to spot subtle hallucinations, unnatural honorifics (xưng hô), or translationese in Vietnamese outputs?"
+            },
+            {
+              q: "Describe how you write an unambiguous grading rubric so two independent linguists reviewing the same Vietnamese writing sample arrive at the exact same score.",
+              probe: "Give an example of a subjective edge case (tone, dialect, or formatting) and how you would make the rubric rule objective."
+            }
+          ],
+          vi: [
+            {
+              q: "So sánh 2 bản dịch tiếng Việt từ cùng 1 đoạn tiếng Anh mà cả hai đều đúng ngữ pháp. Dấu hiệu cụ thể nào cho thấy bản nào tự nhiên như người bản xứ, bản nào nghe cứng như máy dịch?",
+              probe: "Bạn xử lý thế nào giữa các thuật ngữ tiếng Anh người Việt quen giữ nguyên và các thuật ngữ bắt buộc phải Việt hoá để dễ hiểu?"
+            },
+            {
+              q: "Bạn đang chấm 2 câu trả lời AI cho 1 câu hỏi tiếng Việt khó. Bản A dài, lịch sự nhưng sai sắc thái văn hoá/xưng hô; bản B ngắn gọn, đúng ý. Bạn chấm điểm và viết lý do đánh giá thế nào?",
+              probe: "Bạn kiểm tra những điểm nào để phát hiện nhanh lỗi bịa thông tin tinh vi, sai đại từ xưng hô hoặc câu dịch word-by-word?"
+            },
+            {
+              q: "Bạn xây dựng bộ tiêu chí chấm điểm (rubric) rõ ràng thế nào để 2 chuyên gia ngôn ngữ chấm độc lập cùng 1 bài tiếng Việt vẫn cho ra kết quả khớp nhau?",
+              probe: "Nêu 1 tình huống biên dễ gây tranh cãi (giọng vùng miền, văn phong thân mật hay trang trọng) và cách bạn chuẩn hoá quy tắc chấm."
+            }
+          ]
+        }
+      },
+      generalist: {
+        enLabel: "Finance, Law & Generalist",
+        viLabel: "Tài chính, Luật & Tổng hợp",
+        matchCategories: ["Finance", "Law & Legal", "Business & Operations", "Medicine & Healthcare", "Generalist"],
+        prompts: {
+          en: [
+            {
+              q: "Walk through how you verify a complex AI-generated financial, legal, or research memo when it cites plausible-looking numbers and clauses. What is your step-by-step audit process?",
+              probe: "Tell me about a subtle factual or reasoning error you caught in a real document that looked completely convincing at first glance."
+            },
+            {
+              q: "Explain a high-stakes recommendation you made using incomplete data. What assumptions did you state explicitly, and what would have changed your conclusion?",
+              probe: "If a senior reviewer challenged your main assumption, how did you stress-test the downside scenario quantitatively?"
+            },
+            {
+              q: "How do you break down an ambiguous multi-step prompt into clear, verifiable evaluation criteria without adding personal bias?",
+              probe: "How do you distinguish between a minor stylistic flaw and a critical factual failure when ranking two competing drafts?"
+            }
+          ],
+          vi: [
+            {
+              q: "Mô tả quy trình từng bước bạn kiểm chứng 1 báo cáo tài chính, pháp lý hoặc nghiên cứu phức tạp do AI viết có dẫn số liệu trông rất thuyết phục.",
+              probe: "Kể 1 lỗi sai số liệu hoặc lỗi lập luận tinh vi bạn từng bắt được trong tài liệu thật dù đọc lướt qua trông hoàn toàn hợp lý."
+            },
+            {
+              q: "Trình bày 1 khuyến nghị quan trọng bạn từng đưa ra khi dữ liệu chưa đầy đủ. Bạn đã nêu rõ giả định nào và yếu tố nào sẽ làm đảo ngược kết luận?",
+              probe: "Nếu cấp trên phản biện giả định chính của bạn, bạn kiểm thử kịch bản rủi ro bằng con số cụ thể như thế nào?"
+            },
+            {
+              q: "Bạn tách 1 yêu cầu nhiều bước còn mơ hồ thành các tiêu chí đánh giá rõ ràng, kiểm chứng được mà không bị cảm tính cá nhân như thế nào?",
+              probe: "Bạn phân biệt rạch ròi giữa lỗi diễn đạt nhỏ với lỗi sai sự thật nghiêm trọng ra sao khi xếp hạng 2 bản nháp?"
+            }
+          ]
+        }
+      }
+    };
+
+    let prepStream = null;
+    let prepAudioCtx = null;
+    let prepAnalyser = null;
+    let prepRafId = null;
+    let prepRecorder = null;
+    let prepRecordChunks = [];
+    let prepRecordTimer = null;
+    let prepAudioUrl = "";
+    let prepSimInterval = null;
+    let prepSimRunning = false;
+    let prepSimRemaining = 75;
+    let prepSimElapsed = 0;
+    let prepSilenceSec = 0;
+    let prepLongPauses = 0;
+    let prepPauseCountedThisGap = false;
+    let prepProbeVisible = false;
+    let prepNoiseSamples = [];
+    let prepMicActive = false;
+
+    function inferPrepTrackFromJob(job) {
+      if (!job) return "software";
+      const hay = ((job.title || "") + " " + (job.category || "")).toLowerCase();
+      if (hay.includes("vietnamese") || hay.includes("linguist") || hay.includes("language") || hay.includes("audio")) return "vietnamese";
+      if (hay.includes("design") || hay.includes("video") || hay.includes("premiere") || hay.includes("blender") || hay.includes("3d") || hay.includes("creative") || hay.includes("illustrator") || hay.includes("photoshop")) return "design";
+      if (hay.includes("software") || hay.includes("cyber") || hay.includes("engineer") || hay.includes("developer") || hay.includes("security") || hay.includes("data") || hay.includes("ai")) return "software";
+      return "generalist";
+    }
+
+    function stopPrepSim() {
+      prepSimRunning = false;
+      if (prepSimInterval) {
+        clearInterval(prepSimInterval);
+        prepSimInterval = null;
+      }
+    }
+
+    function stopPrepAudio() {
+      stopPrepSim();
+      prepMicActive = false;
+      if (prepRecordTimer) {
+        clearInterval(prepRecordTimer);
+        prepRecordTimer = null;
+      }
+      if (prepRafId) {
+        cancelAnimationFrame(prepRafId);
+        prepRafId = null;
+      }
+      if (prepRecorder && prepRecorder.state !== "inactive") {
+        try { prepRecorder.stop(); } catch (_) {}
+      }
+      prepRecorder = null;
+      if (prepStream) {
+        try { prepStream.getTracks().forEach(t => t.stop()); } catch (_) {}
+        prepStream = null;
+      }
+      if (prepAudioCtx) {
+        try { prepAudioCtx.close(); } catch (_) {}
+        prepAudioCtx = null;
+      }
+      prepAnalyser = null;
+    }
+
+    function openPrepView(trackOverride) {
+      if (trackOverride && PREP_TRACKS[trackOverride]) prepTrack = trackOverride;
+      stopPrepAudio();
+      prepMode = true;
+      prepProbeVisible = false;
+      activeRoleId = "";
+      const u = new URL(window.location.href);
+      u.hash = "";
+      u.search = "?prep=1" + (prepLang === "vi" ? "&lang=vi" : "") + (prepTrack !== "software" ? "&track=" + encodeURIComponent(prepTrack) : "");
+      window.history.pushState({ roleId: "", prep: true, lang: prepLang, track: prepTrack }, "", u.toString());
+      renderRoleView();
+      renderPrepView();
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function closePrepView() {
+      stopPrepAudio();
+      prepMode = false;
+      if (prepReturnRoleId) {
+        const ret = prepReturnRoleId;
+        prepReturnRoleId = "";
+        openRoleView(ret);
+        return;
+      }
+      const u = new URL(window.location.href);
+      u.hash = "";
+      u.search = intlFallbackOnly ? "?intl=1" : "";
+      window.history.pushState({ roleId: "", prep: false }, "", u.toString());
+      document.title = "Remote Role Hub — Global Remote & Specialist Contracts";
+      renderPrepView();
+      renderRoleView();
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function detectEnvironmentInfo(t) {
+      const ua = navigator.userAgent || "";
+      const isMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(ua) || (window.innerWidth > 0 && window.innerWidth <= 768);
+      const isChromeLike = /Chrome|Edg|CriOS/i.test(ua) && !/Firefox/i.test(ua);
+      let browserStatus = "ok";
+      let browserVal = t.browserOk;
+      let browserNote = t.browserOkNote;
+      if (isMobile) {
+        browserStatus = "warn";
+        browserVal = t.browserWarnMobile;
+        browserNote = t.browserWarnMobileNote;
+      } else if (!isChromeLike) {
+        browserStatus = "warn";
+        browserVal = t.browserWarnNonChrome;
+        browserNote = t.browserWarnNonChromeNote;
+      }
+      let tz = "Local timezone";
+      try {
+        tz = Intl.DateTimeFormat().resolvedOptions().timeZone || tz;
+      } catch (_) {}
+      return {
+        browserStatus,
+        browserVal,
+        browserNote,
+        screenVal: t.screenVal(window.screen ? window.screen.width : window.innerWidth, window.screen ? window.screen.height : window.innerHeight),
+        tz
+      };
+    }
+
+    async function startPrepMicCheck() {
+      const t = PREP_COPY[prepLang];
+      const statusEl = document.getElementById("prepMicStatus");
+      const btnEl = document.getElementById("prepMicBtn");
+      const audioWrap = document.getElementById("prepAudioWrap");
+      const audioEl = document.getElementById("prepPlayback");
+
+      if (prepMicActive) {
+        stopPrepAudio();
+        if (btnEl) btnEl.textContent = t.micBtnStart;
+        if (statusEl) statusEl.textContent = t.micIdle;
+        return;
+      }
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        if (statusEl) statusEl.textContent = t.micDenied;
+        return;
+      }
+
+      try {
+        prepStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+      } catch (_) {
+        if (statusEl) statusEl.textContent = t.micDenied;
+        return;
+      }
+
+      prepMicActive = true;
+      prepNoiseSamples = [];
+      if (btnEl) btnEl.textContent = t.micBtnStop;
+
+      const AC = window.AudioContext || window.webkitAudioContext;
+      prepAudioCtx = new AC();
+      const source = prepAudioCtx.createMediaStreamSource(prepStream);
+      prepAnalyser = prepAudioCtx.createAnalyser();
+      prepAnalyser.fftSize = 256;
+      source.connect(prepAnalyser);
+
+      const dataArr = new Uint8Array(prepAnalyser.frequencyBinCount);
+      const bars = Array.from(document.querySelectorAll("#prepMicMeter .prep-meter-bar"));
+      let lastFrameTs = performance.now();
+
+      function tickMeter(now) {
+        if (!prepMicActive || !prepAnalyser) return;
+        prepAnalyser.getByteTimeDomainData(dataArr);
+        let sumSq = 0;
+        for (let i = 0; i < dataArr.length; i++) {
+          const v = (dataArr[i] - 128) / 128;
+          sumSq += v * v;
+        }
+        const rms = Math.sqrt(sumSq / dataArr.length);
+        const level = Math.min(1, rms * 6.5);
+
+        if (prepNoiseSamples.length < 35) prepNoiseSamples.push(rms);
+
+        for (let i = 0; i < bars.length; i++) {
+          const wave = Math.max(0.14, Math.min(1, level * (0.65 + 0.55 * Math.sin(now * 0.012 + i * 0.55))));
+          bars[i].style.height = Math.round(wave * 100) + "%";
+          bars[i].style.background = level > 0.09 ? "#10b981" : "#94a3b8";
+        }
+
+        // Real-time >3.5s silence detector when 75s practice simulator is active!
+        const dt = Math.min(0.25, (now - lastFrameTs) / 1000);
+        lastFrameTs = now;
+        if (prepSimRunning) {
+          const alertEl = document.getElementById("prepPauseAlert");
+          if (rms < 0.016) {
+            prepSilenceSec += dt;
+            if (prepSilenceSec >= 3.5) {
+              if (!prepPauseCountedThisGap) {
+                prepLongPauses += 1;
+                prepPauseCountedThisGap = true;
+              }
+              if (alertEl) {
+                alertEl.textContent = PREP_COPY[prepLang].pauseWarn(prepSilenceSec);
+                alertEl.classList.add("visible");
+              }
+            }
+          } else {
+            prepSilenceSec = 0;
+            prepPauseCountedThisGap = false;
+            if (alertEl) alertEl.classList.remove("visible");
+          }
+        }
+
+        prepRafId = requestAnimationFrame(tickMeter);
+      }
+      prepRafId = requestAnimationFrame(tickMeter);
+
+      // Record a 5-second local playback clip so candidate hears their own mic clarity
+      if (typeof MediaRecorder !== "undefined") {
+        try {
+          prepRecordChunks = [];
+          prepRecorder = new MediaRecorder(prepStream);
+          prepRecorder.ondataavailable = (ev) => {
+            if (ev.data && ev.data.size > 0) prepRecordChunks.push(ev.data);
+          };
+          prepRecorder.onstop = () => {
+            if (prepRecordChunks.length > 0 && audioEl && audioWrap) {
+              if (prepAudioUrl) URL.revokeObjectURL(prepAudioUrl);
+              const blob = new Blob(prepRecordChunks, { type: prepRecorder ? (prepRecorder.mimeType || "audio/webm") : "audio/webm" });
+              prepAudioUrl = URL.createObjectURL(blob);
+              audioEl.src = prepAudioUrl;
+              audioWrap.classList.add("visible");
+            }
+          };
+          prepRecorder.start();
+          let rem = 5;
+          if (statusEl) statusEl.textContent = t.micListening(rem);
+          prepRecordTimer = setInterval(() => {
+            rem -= 1;
+            if (rem > 0) {
+              if (statusEl) statusEl.textContent = PREP_COPY[prepLang].micListening(rem);
+            } else {
+              clearInterval(prepRecordTimer);
+              prepRecordTimer = null;
+              if (prepRecorder && prepRecorder.state !== "inactive") {
+                try { prepRecorder.stop(); } catch (_) {}
+              }
+              const avgNoise = prepNoiseSamples.length
+                ? prepNoiseSamples.reduce((a, b) => a + b, 0) / prepNoiseSamples.length
+                : 0.01;
+              const noiseMsg = avgNoise < 0.025 ? PREP_COPY[prepLang].micNoiseQuiet : (avgNoise < 0.06 ? PREP_COPY[prepLang].micNoiseMed : PREP_COPY[prepLang].micNoiseLoud);
+              if (statusEl) statusEl.textContent = noiseMsg + " \u00B7 " + PREP_COPY[prepLang].micReady;
+            }
+          }, 1000);
+        } catch (_) {
+          if (statusEl) statusEl.textContent = t.micReady;
+        }
+      } else {
+        if (statusEl) statusEl.textContent = t.micReady;
+      }
+    }
+
+    function formatClock(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return m + ":" + (r < 10 ? "0" + r : String(r));
+    }
+
+    function togglePrepSimulator() {
+      const t = PREP_COPY[prepLang];
+      const btn = document.getElementById("prepSimBtn");
+      const clock = document.getElementById("prepTimerClock");
+      const phase = document.getElementById("prepTimerPhase");
+      const alertEl = document.getElementById("prepPauseAlert");
+      const summaryEl = document.getElementById("prepSummaryBanner");
+      const probeBox = document.getElementById("prepProbeBox");
+
+      if (prepSimRunning) {
+        stopPrepSim();
+        if (btn) {
+          btn.textContent = t.simStart;
+          btn.classList.remove("stop");
+        }
+        if (phase) phase.textContent = t.phaseDone;
+        if (alertEl) alertEl.classList.remove("visible");
+        if (summaryEl) {
+          const spoken = Math.max(1, prepSimElapsed);
+          if (prepLongPauses > 0) {
+            summaryEl.textContent = t.summaryPauses(spoken, prepLongPauses);
+          } else if (spoken < 45) {
+            summaryEl.textContent = t.summaryShort(spoken, prepLongPauses);
+          } else {
+            summaryEl.textContent = t.summaryGood(spoken, prepLongPauses);
+          }
+          summaryEl.classList.add("visible");
+        }
+        return;
+      }
+
+      prepSimRunning = true;
+      prepSimRemaining = 75;
+      prepSimElapsed = 0;
+      prepSilenceSec = 0;
+      prepLongPauses = 0;
+      prepPauseCountedThisGap = false;
+      if (alertEl) alertEl.classList.remove("visible");
+      if (summaryEl) summaryEl.classList.remove("visible");
+      if (btn) {
+        btn.textContent = t.simStop;
+        btn.classList.add("stop");
+      }
+      if (clock) clock.textContent = formatClock(prepSimRemaining);
+      if (phase) phase.textContent = t.phaseActive(prepMicActive);
+
+      prepSimInterval = setInterval(() => {
+        prepSimRemaining -= 1;
+        prepSimElapsed += 1;
+        if (clock) clock.textContent = formatClock(prepSimRemaining);
+        // Automatically reveal the 2nd-layer follow-up probe at 40s elapsed so candidate sees what AI probes next
+        if (prepSimElapsed === 40 && probeBox && !probeBox.classList.contains("visible")) {
+          prepProbeVisible = true;
+          probeBox.classList.add("visible");
+          const probeBtn = document.getElementById("prepProbeBtn");
+          if (probeBtn) probeBtn.textContent = PREP_COPY[prepLang].hideProbe;
+        }
+        if (prepSimRemaining <= 0) {
+          togglePrepSimulator();
+        }
+      }, 1000);
+    }
+
+    function pickPrepMatchingRoles(trackKey, maxItems) {
+      const track = PREP_TRACKS[trackKey] || PREP_TRACKS.software;
+      const cats = track.matchCategories || [];
+      const pool = getCombinedPool().filter(j => isGlobalJob(j) && !j.featured);
+      let matched = pool.filter(j => {
+        const hay = ((j.title || "") + " " + (j.category || "")).toLowerCase();
+        if (trackKey === "vietnamese") {
+          if (hay.includes("vietnamese")) return true;
+          if (j.category === "Generalist") return true;
+          return hay.includes("bilingual") || hay.includes("english") || hay.includes("writing");
+        }
+        if (trackKey === "design") {
+          return hay.includes("design") || hay.includes("video") || hay.includes("premiere") || hay.includes("blender") || hay.includes("3d") || hay.includes("creative") || cats.includes(j.category);
+        }
+        return cats.includes(j.category);
+      });
+      matched = matched.slice().sort((a, b) => {
+        const aBoost = (trackKey === "vietnamese" && (a.title || "").toLowerCase().includes("vietnamese")) ? 1000 : 0;
+        const bBoost = (trackKey === "vietnamese" && (b.title || "").toLowerCase().includes("vietnamese")) ? 1000 : 0;
+        if (bBoost !== aBoost) return bBoost - aBoost;
+        return (b.max || b.min || 0) - (a.max || a.min || 0);
+      });
+      if (matched.length < maxItems) {
+        matched = matched.concat(pickActiveGlobalShowcase(getCombinedPool(), maxItems));
+      }
+      const seen = new Set();
+      const out = [];
+      for (const j of matched) {
+        if (seen.has(j.id)) continue;
+        seen.add(j.id);
+        out.push(j);
+        if (out.length >= maxItems) break;
+      }
+      return out;
+    }
+
+    function renderPrepView() {
+      const view = document.getElementById("prepView");
+      const board = document.getElementById("boardView");
+      const navBtn = document.getElementById("openPrepBtn");
+      if (navBtn) navBtn.classList.toggle("active", prepMode);
+      if (!view) return;
+
+      if (!prepMode) {
+        view.classList.remove("active");
+        view.innerHTML = "";
+        return;
+      }
+
+      board.classList.add("hidden");
+      view.classList.add("active");
+      view.innerHTML = "";
+
+      const t = PREP_COPY[prepLang];
+      const trackObj = PREP_TRACKS[prepTrack] || PREP_TRACKS.software;
+      const prompts = trackObj.prompts[prepLang];
+      const prompt = prompts[prepPromptIdx % prompts.length];
+      const env = detectEnvironmentInfo(t);
+
+      document.title = (prepLang === "vi" ? "Luyện Phỏng Vấn AI & Test Mic" : "AI Screen Prep & Mic Check") + " — Remote Role Hub";
+
+      // Top bar: Back + EN/VI toggle
+      const topBar = document.createElement("div");
+      topBar.className = "prep-top-bar";
+
+      const backBtn = document.createElement("button");
+      backBtn.type = "button";
+      backBtn.className = "back-link";
+      backBtn.textContent = prepReturnRoleId ? t.backRole : t.backAll;
+      backBtn.addEventListener("click", closePrepView);
+      topBar.appendChild(backBtn);
+
+      const rightTools = document.createElement("div");
+      rightTools.style.display = "flex";
+      rightTools.style.alignItems = "center";
+      rightTools.style.gap = "8px";
+
+      const copyLinkBtn = document.createElement("button");
+      copyLinkBtn.type = "button";
+      copyLinkBtn.className = "btn-ghost";
+      copyLinkBtn.style.height = "30px";
+      copyLinkBtn.style.padding = "0 10px";
+      copyLinkBtn.style.fontSize = "12px";
+      copyLinkBtn.textContent = t.copyPrepLink;
+      copyLinkBtn.addEventListener("click", () => {
+        const shareU = new URL(window.location.href);
+        shareU.hash = "";
+        shareU.search = "?prep=1" + (prepLang === "vi" ? "&lang=vi" : "") + (prepTrack !== "software" ? "&track=" + encodeURIComponent(prepTrack) : "");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareU.toString()).then(() => showToast(t.copiedPrep)).catch(() => window.prompt("Copy link:", shareU.toString()));
+        } else {
+          window.prompt("Copy link:", shareU.toString());
+        }
+      });
+      rightTools.appendChild(copyLinkBtn);
+
+      const langWrap = document.createElement("div");
+      langWrap.className = "prep-lang-toggle";
+      langWrap.setAttribute("role", "group");
+      langWrap.setAttribute("aria-label", "Language");
+      for (const code of ["en", "vi"]) {
+        const lb = document.createElement("button");
+        lb.type = "button";
+        lb.className = "prep-lang-btn" + (prepLang === code ? " active" : "");
+        lb.textContent = code.toUpperCase();
+        lb.addEventListener("click", () => {
+          if (prepLang === code) return;
+          stopPrepAudio();
+          prepLang = code;
+          const u = new URL(window.location.href);
+          u.search = "?prep=1" + (prepLang === "vi" ? "&lang=vi" : "") + (prepTrack !== "software" ? "&track=" + encodeURIComponent(prepTrack) : "");
+          window.history.replaceState({ roleId: "", prep: true, lang: prepLang, track: prepTrack }, "", u.toString());
+          renderPrepView();
+        });
+        langWrap.appendChild(lb);
+      }
+      rightTools.appendChild(langWrap);
+      topBar.appendChild(rightTools);
+      view.appendChild(topBar);
+
+      // Header
+      const hdr = document.createElement("header");
+      hdr.className = "prep-header";
+      const kick = document.createElement("div");
+      kick.className = "prep-kicker";
+      kick.innerHTML = '<span class="live-dot"></span>';
+      kick.appendChild(document.createTextNode(t.kicker));
+      const h1 = document.createElement("h1");
+      h1.className = "prep-title";
+      h1.textContent = t.title;
+      const sub = document.createElement("p");
+      sub.className = "prep-sub";
+      sub.textContent = t.sub;
+      const priv = document.createElement("div");
+      priv.className = "prep-privacy";
+      priv.textContent = t.privacy;
+      hdr.appendChild(kick);
+      hdr.appendChild(h1);
+      hdr.appendChild(sub);
+      hdr.appendChild(priv);
+      view.appendChild(hdr);
+
+      // STEP 1: Environment & Live Mic Check
+      const c1 = document.createElement("section");
+      c1.className = "prep-card";
+      const c1Head = document.createElement("div");
+      c1Head.className = "prep-card-head";
+      const c1Left = document.createElement("div");
+      const c1Tag = document.createElement("div");
+      c1Tag.className = "prep-step-tag";
+      c1Tag.textContent = t.step1Tag;
+      const c1H2 = document.createElement("h2");
+      c1H2.textContent = t.step1Title;
+      c1Left.appendChild(c1Tag);
+      c1Left.appendChild(c1H2);
+      c1Head.appendChild(c1Left);
+      c1.appendChild(c1Head);
+
+      const grid = document.createElement("div");
+      grid.className = "prep-check-grid";
+
+      const b1 = document.createElement("div");
+      b1.className = "prep-check-box " + env.browserStatus;
+      b1.innerHTML = '<div class="prep-check-label"></div><div class="prep-check-val"></div><div class="prep-check-note"></div>';
+      b1.children[0].textContent = t.lblBrowser;
+      b1.children[1].textContent = env.browserVal;
+      b1.children[2].textContent = env.browserNote;
+
+      const b2 = document.createElement("div");
+      b2.className = "prep-check-box ok";
+      b2.innerHTML = '<div class="prep-check-label"></div><div class="prep-check-val"></div><div class="prep-check-note"></div>';
+      b2.children[0].textContent = t.lblScreen;
+      b2.children[1].textContent = env.screenVal;
+      b2.children[2].textContent = t.screenNote;
+
+      const b3 = document.createElement("div");
+      b3.className = "prep-check-box warn";
+      b3.innerHTML = '<div class="prep-check-label"></div><div class="prep-check-val"></div><div class="prep-check-note"></div>';
+      b3.children[0].textContent = t.lblVpn;
+      b3.children[1].textContent = env.tz;
+      b3.children[2].textContent = t.vpnNote;
+
+      grid.appendChild(b1);
+      grid.appendChild(b2);
+      grid.appendChild(b3);
+      c1.appendChild(grid);
+
+      const micPanel = document.createElement("div");
+      micPanel.className = "prep-mic-panel";
+      const micRow = document.createElement("div");
+      micRow.className = "prep-mic-row";
+      const micStatus = document.createElement("div");
+      micStatus.id = "prepMicStatus";
+      micStatus.className = "prep-mic-status";
+      micStatus.textContent = t.micIdle;
+      const micBtn = document.createElement("button");
+      micBtn.id = "prepMicBtn";
+      micBtn.type = "button";
+      micBtn.className = "btn-apply";
+      micBtn.style.height = "36px";
+      micBtn.style.padding = "0 14px";
+      micBtn.textContent = t.micBtnStart;
+      micBtn.addEventListener("click", startPrepMicCheck);
+      micRow.appendChild(micStatus);
+      micRow.appendChild(micBtn);
+
+      const meter = document.createElement("div");
+      meter.id = "prepMicMeter";
+      meter.className = "prep-mic-meter";
+      meter.setAttribute("aria-hidden", "true");
+      for (let i = 0; i < 20; i++) {
+        const bar = document.createElement("span");
+        bar.className = "prep-meter-bar";
+        meter.appendChild(bar);
+      }
+
+      const audioWrap = document.createElement("div");
+      audioWrap.id = "prepAudioWrap";
+      audioWrap.className = "prep-audio-wrap";
+      const audioLbl = document.createElement("div");
+      audioLbl.className = "prep-mic-status";
+      audioLbl.textContent = t.playbackLabel;
+      const audioEl = document.createElement("audio");
+      audioEl.id = "prepPlayback";
+      audioEl.controls = true;
+      audioWrap.appendChild(audioLbl);
+      audioWrap.appendChild(audioEl);
+
+      micPanel.appendChild(micRow);
+      micPanel.appendChild(meter);
+      micPanel.appendChild(audioWrap);
+      c1.appendChild(micPanel);
+      view.appendChild(c1);
+
+      // STEP 2: 75-Second Practice Simulator
+      const c2 = document.createElement("section");
+      c2.className = "prep-card";
+      const c2Head = document.createElement("div");
+      c2Head.className = "prep-card-head";
+      const c2Left = document.createElement("div");
+      const c2Tag = document.createElement("div");
+      c2Tag.className = "prep-step-tag";
+      c2Tag.textContent = t.step2Tag;
+      const c2H2 = document.createElement("h2");
+      c2H2.textContent = t.step2Title;
+      c2Left.appendChild(c2Tag);
+      c2Left.appendChild(c2H2);
+      c2Head.appendChild(c2Left);
+      c2.appendChild(c2Head);
+
+      // Track selector pills
+      const trackRow = document.createElement("div");
+      trackRow.className = "prep-tracks";
+      for (const key of Object.keys(PREP_TRACKS)) {
+        const tb = document.createElement("button");
+        tb.type = "button";
+        tb.className = "prep-track-btn" + (prepTrack === key ? " active" : "");
+        tb.textContent = prepLang === "vi" ? PREP_TRACKS[key].viLabel : PREP_TRACKS[key].enLabel;
+        tb.addEventListener("click", () => {
+          stopPrepSim();
+          prepTrack = key;
+          prepPromptIdx = 0;
+          prepProbeVisible = false;
+          const u = new URL(window.location.href);
+          u.search = "?prep=1" + (prepLang === "vi" ? "&lang=vi" : "") + (prepTrack !== "software" ? "&track=" + encodeURIComponent(prepTrack) : "");
+          window.history.replaceState({ roleId: "", prep: true, lang: prepLang, track: prepTrack }, "", u.toString());
+          renderPrepView();
+        });
+        trackRow.appendChild(tb);
+      }
+      c2.appendChild(trackRow);
+
+      // Prompt card
+      const pBox = document.createElement("div");
+      pBox.className = "prep-prompt-box";
+      const pMeta = document.createElement("div");
+      pMeta.className = "prep-prompt-meta";
+      const pCount = document.createElement("span");
+      pCount.textContent = t.qCounter(prepPromptIdx % prompts.length, prompts.length);
+      const nextBtn = document.createElement("button");
+      nextBtn.type = "button";
+      nextBtn.className = "inline-link-btn";
+      nextBtn.style.fontSize = "12px";
+      nextBtn.textContent = t.nextPrompt;
+      nextBtn.addEventListener("click", () => {
+        stopPrepSim();
+        prepPromptIdx = (prepPromptIdx + 1) % prompts.length;
+        prepProbeVisible = false;
+        renderPrepView();
+      });
+      pMeta.appendChild(pCount);
+      pMeta.appendChild(nextBtn);
+
+      const pQ = document.createElement("div");
+      pQ.className = "prep-prompt-q";
+      pQ.textContent = prompt.q;
+
+      const probeBox = document.createElement("div");
+      probeBox.id = "prepProbeBox";
+      probeBox.className = "prep-probe-box" + (prepProbeVisible ? " visible" : "");
+      const probeH = document.createElement("strong");
+      probeH.textContent = t.probeHead;
+      probeBox.appendChild(probeH);
+      probeBox.appendChild(document.createTextNode(prompt.probe));
+
+      pBox.appendChild(pMeta);
+      pBox.appendChild(pQ);
+      pBox.appendChild(probeBox);
+      c2.appendChild(pBox);
+
+      // Timer & Pause Detector control bar
+      const simBar = document.createElement("div");
+      simBar.className = "prep-sim-bar";
+      const readout = document.createElement("div");
+      readout.className = "prep-timer-readout";
+      const clockEl = document.createElement("span");
+      clockEl.id = "prepTimerClock";
+      clockEl.className = "prep-timer-clock";
+      clockEl.textContent = "1:15";
+      const phaseEl = document.createElement("span");
+      phaseEl.id = "prepTimerPhase";
+      phaseEl.className = "prep-timer-phase";
+      phaseEl.textContent = t.phaseReady;
+      readout.appendChild(clockEl);
+      readout.appendChild(phaseEl);
+
+      const simActs = document.createElement("div");
+      simActs.className = "prep-sim-actions";
+      const simBtn = document.createElement("button");
+      simBtn.id = "prepSimBtn";
+      simBtn.type = "button";
+      simBtn.className = "prep-btn-primary";
+      simBtn.textContent = t.simStart;
+      simBtn.addEventListener("click", togglePrepSimulator);
+
+      const probeBtn = document.createElement("button");
+      probeBtn.id = "prepProbeBtn";
+      probeBtn.type = "button";
+      probeBtn.className = "prep-btn-dark";
+      probeBtn.textContent = prepProbeVisible ? t.hideProbe : t.revealProbe;
+      probeBtn.addEventListener("click", () => {
+        prepProbeVisible = !prepProbeVisible;
+        probeBox.classList.toggle("visible", prepProbeVisible);
+        probeBtn.textContent = prepProbeVisible ? t.hideProbe : t.revealProbe;
+      });
+
+      simActs.appendChild(simBtn);
+      simActs.appendChild(probeBtn);
+      simBar.appendChild(readout);
+      simBar.appendChild(simActs);
+      c2.appendChild(simBar);
+
+      const pauseAlert = document.createElement("div");
+      pauseAlert.id = "prepPauseAlert";
+      pauseAlert.className = "prep-pause-alert";
+      pauseAlert.setAttribute("role", "alert");
+      c2.appendChild(pauseAlert);
+
+      const sumBanner = document.createElement("div");
+      sumBanner.id = "prepSummaryBanner";
+      sumBanner.className = "prep-summary-banner";
+      sumBanner.setAttribute("role", "status");
+      c2.appendChild(sumBanner);
+
+      // Inverted Pyramid Cheat Sheet
+      const pyr = document.createElement("div");
+      pyr.className = "prep-pyramid";
+      for (const [tm, pt, pd] of t.pyr) {
+        const st = document.createElement("div");
+        st.className = "prep-pyr-step";
+        st.innerHTML = '<div class="prep-pyr-time"></div><div class="prep-pyr-title"></div><div class="prep-pyr-desc"></div>';
+        st.children[0].textContent = tm;
+        st.children[1].textContent = pt;
+        st.children[2].textContent = pd;
+        pyr.appendChild(st);
+      }
+      c2.appendChild(pyr);
+      view.appendChild(c2);
+
+      // STEP 3: Matching live Global roles funnel
+      const matchedRoles = pickPrepMatchingRoles(prepTrack, 4);
+      if (matchedRoles.length > 0) {
+        const sim = document.createElement("div");
+        sim.className = "similar-block";
+        sim.style.marginTop = "24px";
+        const head = document.createElement("div");
+        head.className = "similar-head";
+        const sh2 = document.createElement("h2");
+        sh2.textContent = t.matchHead;
+        const allBtn = document.createElement("button");
+        allBtn.type = "button";
+        allBtn.className = "nav-link";
+        allBtn.textContent = t.browseGlobal;
+        allBtn.addEventListener("click", () => {
+          stopPrepAudio();
+          prepMode = false;
+          openGlobalDirectory();
+          renderPrepView();
+        });
+        head.appendChild(sh2);
+        head.appendChild(allBtn);
+        sim.appendChild(head);
+
+        const rows = document.createElement("div");
+        rows.className = "job-rows";
+        for (const r of matchedRoles) {
+          rows.appendChild(buildRow(r));
+        }
+        sim.appendChild(rows);
+        view.appendChild(sim);
+      }
+    }
+
     function setupModal() {
       const modal = document.getElementById("guideModal");
       const open = () => modal.classList.add("open");
@@ -2892,19 +4540,35 @@
         renderRows();
       });
 
+      for (const pid of ["openPrepBtn", "sidePrepBtn", "footerPrepBtn"]) {
+        const el = document.getElementById(pid);
+        if (el) {
+          el.addEventListener("click", () => {
+            prepReturnRoleId = activeRoleId || "";
+            openPrepView();
+          });
+        }
+      }
+
       window.addEventListener("popstate", () => {
+        stopPrepAudio();
         const p = new URLSearchParams(window.location.search);
-        activeRoleId = (p.get("j") || "").replace(/[^a-zA-Z0-9_-]/g, "");
+        prepMode = p.get("prep") === "1" || window.location.hash === "#prep";
+        if (p.get("lang")) prepLang = p.get("lang").toLowerCase() === "vi" ? "vi" : "en";
+        if (p.get("track") && PREP_TRACKS[p.get("track").toLowerCase()]) prepTrack = p.get("track").toLowerCase();
+        activeRoleId = prepMode ? "" : (p.get("j") || "").replace(/[^a-zA-Z0-9_-]/g, "");
         intlFallbackOnly = p.get("intl") === "1";
         if (intlFallbackOnly) globalOnly = true;
         renderFilters();
         renderRows();
         renderRoleView();
+        renderPrepView();
       });
 
       document.querySelector(".brand").addEventListener("click", (e) => {
-        if (activeRoleId && !e.metaKey && !e.ctrlKey) {
+        if ((activeRoleId || prepMode) && !e.metaKey && !e.ctrlKey) {
           e.preventDefault();
+          prepReturnRoleId = "";
           closeRoleView();
         }
       });
@@ -2923,6 +4587,7 @@
         renderFilters();
         renderRows();
         renderRoleView();
+        renderPrepView();
       } catch (err) {
         directoryJobs = [];
         document.getElementById("liveCount").textContent = FEATURED_TRACKS.length + " featured tracks";
@@ -2930,6 +4595,7 @@
         renderFilters();
         renderRows();
         renderRoleView();
+        renderPrepView();
       }
     }
 
