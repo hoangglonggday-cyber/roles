@@ -1593,41 +1593,34 @@
       }
     }
 
-    /* Dedicated AI Screen Prep View (?prep=1) */
+    /* Dedicated AI Screen Prep View (?prep=1) — matches .role-view editorial monochrome style */
     .prep-nav-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      background: none;
+      border: none;
+      padding: 0;
       font-family: inherit;
       font-size: 13px;
       font-weight: 500;
-      color: var(--ink);
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 5px 10px;
+      color: var(--ink-secondary);
       cursor: pointer;
       white-space: nowrap;
-      transition: background 0.15s, border-color 0.15s;
+      transition: color 0.15s;
     }
 
     .prep-nav-btn:hover,
     .prep-nav-btn.active {
-      background: var(--bg-hover);
-      border-color: var(--ink);
+      color: var(--ink);
     }
 
-    .prep-nav-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--dot-live);
-      flex-shrink: 0;
+    .prep-nav-btn.active {
+      text-decoration: underline;
+      text-decoration-color: var(--ink);
+      text-underline-offset: 4px;
     }
 
     .prep-view {
       display: none;
-      max-width: 820px;
+      max-width: 720px;
       margin: 0 auto;
     }
 
@@ -1641,11 +1634,17 @@
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 20px;
+      margin-bottom: 24px;
     }
 
     .prep-top-bar .back-link {
       margin-bottom: 0;
+    }
+
+    .prep-top-tools {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
     .prep-lang-toggle {
@@ -1660,9 +1659,9 @@
     .prep-lang-btn {
       border: none;
       background: transparent;
-      padding: 5px 11px;
+      padding: 4px 9px;
       font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 500;
       color: var(--ink-secondary);
       cursor: pointer;
@@ -1677,179 +1676,160 @@
     .prep-header {
       padding-bottom: 22px;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 22px;
-    }
-
-    .prep-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      font-weight: 500;
-      color: #059669;
-      margin-bottom: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .prep-title {
-      font-size: clamp(1.45rem, 3vw, 1.95rem);
-      font-weight: 600;
-      letter-spacing: -0.03em;
-      line-height: 1.2;
-      color: var(--ink);
-      margin-bottom: 10px;
+      margin-bottom: 0;
     }
 
     .prep-sub {
       font-size: 14px;
       line-height: 1.6;
       color: var(--ink-secondary);
-      max-width: 64ch;
+      max-width: 62ch;
+      margin-bottom: 8px;
     }
 
-    .prep-privacy {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 12px;
+    .prep-privacy-note {
       font-family: var(--font-mono);
       font-size: 11.5px;
       color: var(--ink-muted);
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 4px 11px;
     }
 
-    .prep-card {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 20px;
-      margin-bottom: 20px;
+    .prep-section {
+      padding: 24px 0;
+      border-bottom: 1px solid var(--border);
     }
 
-    .prep-card-head {
+    .prep-section-head {
       display: flex;
-      align-items: center;
+      align-items: baseline;
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
       margin-bottom: 14px;
     }
 
-    .prep-step-tag {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--ink-muted);
-      margin-bottom: 3px;
-    }
-
-    .prep-card h2 {
-      font-size: 15.5px;
+    .prep-section h2 {
+      font-size: 14px;
       font-weight: 600;
       color: var(--ink);
-      letter-spacing: -0.015em;
+      letter-spacing: -0.01em;
     }
 
-    .prep-check-grid {
+    .prep-step-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .prep-env-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 16px;
+      gap: 16px;
+      margin-bottom: 18px;
     }
 
-    .prep-check-box {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px;
+    .prep-env-item {
       min-width: 0;
     }
 
-    .prep-check-box.ok {
-      border-color: #a7f3d0;
-      background: #f0fdf4;
-    }
-
-    .prep-check-box.warn {
-      border-color: #fde68a;
-      background: #fffbeb;
-    }
-
-    .prep-check-label {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--ink-muted);
-      margin-bottom: 4px;
-    }
-
-    .prep-check-val {
-      font-size: 13px;
-      font-weight: 600;
+    .prep-env-val {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13.5px;
+      font-weight: 500;
       color: var(--ink);
       margin-bottom: 3px;
       word-break: break-word;
     }
 
-    .prep-check-note {
-      font-size: 12px;
+    .prep-status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: var(--dot-live);
+    }
+
+    .prep-status-dot.warn {
+      background: #d97706;
+    }
+
+    .prep-env-note {
+      font-size: 12.5px;
       line-height: 1.45;
       color: var(--ink-secondary);
     }
 
-    .prep-mic-panel {
+    .prep-surface {
       background: var(--bg-subtle);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 14px;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
     }
 
-    .prep-mic-row {
+    .prep-mic-controls {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
       margin-bottom: 12px;
     }
 
-    .prep-mic-meter {
+    .prep-mic-select {
+      flex: 1 1 200px;
+      min-width: 0;
+      max-width: 100%;
+      height: 34px;
+      font-family: inherit;
+      font-size: 12.5px;
+      color: var(--ink);
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 0 8px;
+      outline: none;
+    }
+
+    .prep-mic-select:focus {
+      border-color: var(--ink);
+    }
+
+    .prep-meter-track {
       display: flex;
       align-items: flex-end;
-      gap: 4px;
-      height: 36px;
-      padding: 6px 10px;
-      background: #ffffff;
+      gap: 3px;
+      height: 26px;
+      padding: 4px 8px;
+      background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 6px;
-      margin-bottom: 10px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 9px;
     }
 
     .prep-meter-bar {
       flex: 1 1 0;
-      height: 18%;
-      border-radius: 2px;
-      background: #d4d7dd;
-      transition: height 0.07s ease, background 0.1s ease;
+      height: 14%;
+      border-radius: 1.5px;
+      background: var(--border-strong);
+      transition: height 0.06s ease, background 0.1s ease;
     }
 
     .prep-mic-status {
-      font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 12.5px;
+      line-height: 1.5;
       color: var(--ink-secondary);
     }
 
+    .prep-mic-status.warn {
+      color: #92400e;
+    }
+
     .prep-audio-wrap {
-      margin-top: 10px;
       display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
     }
 
     .prep-audio-wrap.visible {
@@ -1860,48 +1840,17 @@
       width: 100%;
       height: 36px;
       margin-top: 6px;
+      display: block;
     }
 
     .prep-tracks {
       display: flex;
       flex-wrap: wrap;
-      gap: 7px;
+      gap: 6px;
       margin-bottom: 16px;
     }
 
-    .prep-track-btn {
-      padding: 7px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg);
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 500;
-      color: var(--ink-secondary);
-      cursor: pointer;
-      transition: all 0.14s;
-    }
-
-    .prep-track-btn:hover {
-      border-color: var(--ink);
-      color: var(--ink);
-    }
-
-    .prep-track-btn.active {
-      background: var(--ink);
-      border-color: var(--ink);
-      color: #ffffff;
-    }
-
-    .prep-prompt-box {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-
-    .prep-prompt-meta {
+    .prep-prompt-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1913,23 +1862,30 @@
       color: var(--ink-muted);
     }
 
+    .prep-prompt-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+    }
+
     .prep-prompt-q {
-      font-size: 15.5px;
-      font-weight: 600;
-      line-height: 1.45;
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.55;
       color: var(--ink);
       margin-bottom: 12px;
     }
 
     .prep-probe-box {
       display: none;
-      margin-top: 10px;
-      padding: 10px 12px;
-      background: #ffffff;
-      border-left: 3px solid #2563eb;
-      border-radius: 6px;
+      margin: 0 0 14px;
+      padding: 10px 13px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 2px solid var(--ink);
+      border-radius: var(--radius-sm);
       font-size: 13px;
-      line-height: 1.5;
+      line-height: 1.55;
       color: var(--ink-secondary);
     }
 
@@ -1937,12 +1893,12 @@
       display: block;
     }
 
-    .prep-probe-box strong {
-      color: #1d4ed8;
-      display: block;
-      font-size: 11.5px;
+    .prep-probe-label {
       font-family: var(--font-mono);
+      font-size: 10.5px;
       text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
       margin-bottom: 3px;
     }
 
@@ -1952,143 +1908,101 @@
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      padding: 12px 14px;
-      background: #0d0e11;
-      color: #ffffff;
-      border-radius: 8px;
-      margin-bottom: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
     }
 
-    .prep-timer-readout {
+    .prep-sim-left {
       display: flex;
-      align-items: baseline;
-      gap: 10px;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
     .prep-timer-clock {
       font-family: var(--font-mono);
-      font-size: 26px;
+      font-size: 20px;
       font-weight: 600;
       letter-spacing: -0.02em;
       font-variant-numeric: tabular-nums;
-      color: #ffffff;
+      color: var(--ink);
     }
 
-    .prep-timer-phase {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: #9ca3af;
+    .prep-sim-opt {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      user-select: none;
     }
 
-    .prep-sim-actions {
+    .prep-sim-opt input {
+      accent-color: var(--ink);
+      cursor: pointer;
+    }
+
+    .prep-sim-btns {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
     }
 
-    .prep-btn-primary {
-      height: 36px;
-      padding: 0 15px;
-      border: none;
-      border-radius: var(--radius-sm);
-      background: #10b981;
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: opacity 0.15s;
+    .prep-live-line {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin-top: 10px;
     }
 
-    .prep-btn-primary:hover { opacity: 0.9; }
-
-    .prep-btn-primary.stop {
-      background: #ef4444;
-    }
-
-    .prep-btn-dark {
-      height: 36px;
-      padding: 0 12px;
-      border: 1px solid #374151;
+    .prep-notice {
+      display: none;
+      margin-top: 10px;
+      padding: 9px 12px;
       border-radius: var(--radius-sm);
-      background: transparent;
-      color: #e5e7eb;
-      font-family: inherit;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
       font-size: 12.5px;
-      font-weight: 500;
-      cursor: pointer;
-    }
-
-    .prep-btn-dark:hover {
-      border-color: #9ca3af;
-      color: #ffffff;
-    }
-
-    .prep-pause-alert {
-      display: none;
-      padding: 10px 12px;
-      border-radius: 8px;
-      background: #fef2f2;
-      border: 1px solid #fecaca;
-      color: #991b1b;
-      font-size: 13px;
-      font-weight: 500;
-      margin-bottom: 12px;
-    }
-
-    .prep-pause-alert.visible {
-      display: block;
-    }
-
-    .prep-summary-banner {
-      display: none;
-      padding: 11px 13px;
-      border-radius: 8px;
-      background: #ecfdf5;
-      border: 1px solid #a7f3d0;
-      color: #065f46;
-      font-size: 13px;
       line-height: 1.5;
-      margin-bottom: 12px;
+      color: var(--ink);
     }
 
-    .prep-summary-banner.visible {
+    .prep-notice.visible {
       display: block;
+    }
+
+    .prep-notice.warn {
+      border-color: #fde68a;
+      background: #fffbeb;
+      color: #92400e;
     }
 
     .prep-pyramid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .prep-pyr-step {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 10px 11px;
+      gap: 16px;
+      margin-top: 16px;
     }
 
     .prep-pyr-time {
       font-family: var(--font-mono);
       font-size: 11px;
-      font-weight: 600;
-      color: #059669;
+      color: var(--ink-muted);
       margin-bottom: 3px;
     }
 
     .prep-pyr-title {
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 600;
       color: var(--ink);
-      margin-bottom: 2px;
+      margin-bottom: 3px;
     }
 
     .prep-pyr-desc {
-      font-size: 12px;
-      line-height: 1.4;
+      font-size: 12.5px;
+      line-height: 1.5;
       color: var(--ink-secondary);
     }
 
@@ -2098,10 +2012,10 @@
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      padding: 14px 16px;
+      padding: 12px 14px;
       background: var(--bg-subtle);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: var(--radius-md);
       margin-top: 14px;
     }
 
@@ -2116,34 +2030,40 @@
     }
 
     @media (max-width: 720px) {
-      .prep-privacy {
-        border-radius: 10px;
-        line-height: 1.45;
-      }
-      .prep-check-grid,
+      .prep-env-grid,
       .prep-pyramid {
         grid-template-columns: 1fr;
+        gap: 12px;
       }
-      .prep-card {
-        padding: 15px 14px;
+      .prep-section {
+        padding: 20px 0;
+      }
+      .prep-surface {
+        padding: 13px 12px;
+      }
+      .prep-mic-controls {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .prep-mic-select {
+        flex: none;
+        width: 100%;
+      }
+      .prep-mic-controls .btn-apply {
+        width: 100%;
+        height: 38px;
+        justify-content: center;
       }
       .prep-sim-bar {
         flex-direction: column;
         align-items: stretch;
       }
-      .prep-sim-actions {
+      .prep-sim-btns {
         width: 100%;
       }
-      .prep-sim-actions button {
+      .prep-sim-btns button {
         flex: 1 1 auto;
-      }
-      .prep-mic-row {
-        flex-direction: column;
-        align-items: stretch;
-      }
-      .prep-mic-row .btn-apply {
-        width: 100%;
-        justify-content: center;
+        height: 38px;
       }
     }
   </style>
@@ -2156,8 +2076,8 @@
         <span>Remote Role Hub</span>
       </a>
       <div class="nav-links">
-        <button id="openPrepBtn" class="prep-nav-btn" type="button"><span class="prep-nav-dot" aria-hidden="true"></span><span class="prep-lbl-full">AI Screen Prep</span><span class="prep-lbl-short">AI Prep</span></button>
-        <button id="openGuideBtn" class="nav-link" type="button">Screen guide</button>
+        <button id="openPrepBtn" class="prep-nav-btn" type="button"><span class="prep-lbl-full">Screen prep</span><span class="prep-lbl-short">Prep</span></button>
+        <button id="openGuideBtn" class="nav-link" type="button">Guide</button>
         <a id="navFbLink" class="nav-link hide-sm" href="https://www.facebook.com/groups/remoterolehub" target="_blank" rel="noopener noreferrer">FB Group</a>
         <a id="navTelegramLink" class="nav-link hide-sm" href="#" target="_blank" rel="noopener" style="display:none;">Telegram</a>
         <a id="navDigestLink" class="nav-cta" href="https://remoterolehub.substack.com/embed" target="_blank" rel="noopener"><span class="nav-cta-full">Weekly digest</span><span class="nav-cta-short">Digest</span></a>
@@ -3435,116 +3355,124 @@
       en: {
         backAll: "\u2190 All open roles",
         backRole: "\u2190 Back to role & Apply",
-        kicker: "Free Browser Utility \u00B7 100% Local",
-        title: "20-Minute AI Screen Prep & Mic Check",
-        sub: "Most skilled candidates fail automated spoken interviews because of audio clipping, VPN/mobile flags, or silent pauses over 4 seconds. Verify your setup and run one 75-second practice drill before you apply.",
-        privacy: "Privacy: Microphone audio never leaves your browser \u00B7 Zero sign-up required",
-        step1Tag: "Step 1 of 2",
-        step1Title: "5-Second Environment & Microphone Check",
-        lblBrowser: "Browser & Device",
-        lblScreen: "Screen & Focus",
-        lblVpn: "Timezone / VPN Check",
-        browserOk: "Desktop Chromium ready",
-        browserOkNote: "Ideal setup for automated interview portals.",
-        browserWarnMobile: "Mobile / tablet detected",
-        browserWarnMobileNote: "Switch to a laptop or desktop with Chrome before starting your real screen.",
-        browserWarnNonChrome: "Non-Chrome desktop browser",
-        browserWarnNonChromeNote: "Desktop Chrome or Edge is strongly recommended to avoid mic/proctoring glitches.",
+        kicker: "SCREEN PREP \u00B7 LOCAL UTILITY",
+        title: "Technical Screen Prep & Mic Check",
+        sub: "Check your browser, microphone clarity, and pacing before starting an automated 20-minute spoken interview.",
+        privacy: "Runs locally in your browser \u00B7 Audio is never uploaded",
+        step1Title: "Environment & microphone",
+        step1Meta: "01 / 02",
+        lblBrowser: "Browser",
+        lblScreen: "Window",
+        lblVpn: "Timezone / VPN",
+        browserOk: "Desktop Chrome/Edge",
+        browserOkNote: "Recommended for automated interview portals.",
+        browserWarnMobile: "Mobile / narrow screen",
+        browserWarnMobileNote: "Switch to a laptop or desktop with Chrome before the real interview.",
+        browserWarnNonChrome: "Non-Chrome desktop",
+        browserWarnNonChromeNote: "Desktop Chrome or Edge is recommended to avoid audio glitches.",
         screenVal: (w, h) => w + " \u00D7 " + h + " px",
-        screenNote: "Use a single monitor, keep eyes on the camera, and do not switch tabs during the screen.",
-        vpnNote: "Turn OFF any VPN or proxy before applying so your session isn\u2019t auto-flagged.",
-        micBtnStart: "Test Mic & Record 5s",
-        micBtnStop: "Stop Mic",
-        micIdle: "Click \u201CTest Mic & Record 5s\u201D and speak 1 sentence to check volume, noise floor, and playback clarity.",
-        micListening: (sec) => "Recording 5s voice sample... " + sec + "s left (speak normally)",
-        micReady: "Mic active \u2014 listen to your 5s playback below to verify there is no echo or static.",
-        micNoiseQuiet: "Room noise: Quiet \u2713",
-        micNoiseMed: "Room noise: Moderate \u2014 close windows or use a headset",
-        micNoiseLoud: "Room noise: Loud / static \u2014 switch to a headset mic",
-        micDenied: "Microphone access blocked or unavailable. Click the lock/mic icon in Chrome\u2019s address bar, allow Microphone, and retry.",
-        playbackLabel: "Your 5-second local playback (check for static or room echo):",
-        step2Tag: "Step 2 of 2",
-        step2Title: "75-Second Practice Simulator & Live >3.5s Pause Detector",
-        qCounter: (i, n) => "Prompt " + (i + 1) + " of " + n,
-        nextPrompt: "Next prompt \u21BB",
-        revealProbe: "Show AI 2nd-layer follow-up",
+        screenNote: "Use a single screen and avoid switching tabs.",
+        vpnNote: "Turn off VPN or proxy before applying.",
+        micDefault: "Default microphone",
+        micBtnStart: "Record 5s check",
+        micBtnStop: "Stop recording",
+        micIdle: "Click \u201CRecord 5s check\u201D and read a sentence out loud to verify mic level, noise floor, and playback.",
+        micRecording: (sec) => "Recording... " + sec + "s left (speak normally at desk distance)",
+        micSilent: "No audio signal captured. Check if your mic is muted in system settings or pick a different input device above.",
+        micReady: (noiseLbl) => noiseLbl + " \u00B7 Mic released for clean playback. Press play below to check your voice.",
+        micNoiseQuiet: "Signal clear (quiet room)",
+        micNoiseMed: "Signal clear (moderate background noise)",
+        micNoiseLoud: "High background noise \u2014 try a headset mic",
+        micDenied: "Microphone permission blocked or unavailable. Click the mic/lock icon in your browser address bar, allow Microphone, and try again.",
+        playbackLabel: "5-second local WAV recording:",
+        step2Title: "75-second practice drill",
+        step2Meta: "02 / 02",
+        qCounter: (i, n) => "PROMPT " + (i + 1) + " / " + n,
+        nextPrompt: "Next prompt",
+        revealProbe: "Show follow-up",
         hideProbe: "Hide follow-up",
-        probeHead: "Dynamic 2nd-Layer AI Follow-Up Probe",
-        simStart: "Start 75s Practice",
-        simStop: "Stop & Review",
-        phaseReady: "Target: 60\u201380s concise, concrete answer",
-        phaseActive: (withMic) => withMic ? "LIVE \u00B7 Mic pause detector active (>3.5s alert)" : "LIVE \u00B7 Timer mode (enable mic above for pause alerts)",
-        phaseDone: "Session complete",
-        pauseWarn: (sec) => "\u26A0 Pause of " + sec.toFixed(1) + "s detected \u2014 AI voice screeners may cut you off! Use a verbal bridge (\u201CLet me weigh the trade-offs...\u201D).",
-        summaryGood: (sec, p) => "\u2713 Solid run: " + sec + "s spoken with " + p + " long pauses. That fits the ideal 60\u201380s scoring window.",
-        summaryShort: (sec, p) => "Finished in " + sec + "s (" + p + " long pauses). Aim for 60\u201380s with 1 concrete project example + 1 trade-off so the AI doesn\u2019t loop extra probes.",
-        summaryPauses: (sec, p) => "Finished in " + sec + "s with " + p + " pauses over 3.5s. Practice bridging thoughts out loud so speech-to-text never cuts you off mid-answer.",
+        probeHead: "Likely 2nd-layer follow-up",
+        simStart: "Start 75s drill",
+        simStop: "Stop",
+        simMicOpt: "Alert on >3.5s silence (mic)",
+        phaseReady: "Target: 60\u201380s structured answer",
+        phaseActiveMic: "Live \u00B7 Monitoring mic for >3.5s pauses",
+        phaseActiveTimer: "Live \u00B7 Timer only",
+        phaseDone: "Completed",
+        pauseWarn: (sec) => "Silent for " + sec.toFixed(1) + "s \u2014 automated screeners may cut you off. Bridge out loud (\u201CLet me compare the trade-offs...\u201D).",
+        summaryGood: (sec, p) => "Completed in " + sec + "s (" + p + " pauses >3.5s). Solid pacing for a 60\u201380s spoken screen.",
+        summaryShort: (sec, p) => "Stopped at " + sec + "s (" + p + " pauses >3.5s). Aim for 60\u201380s with one real project example and one explicit trade-off.",
+        summaryPauses: (sec, p) => "Completed in " + sec + "s with " + p + " pauses over 3.5s. Practice thinking out loud so speech-to-text does not interrupt mid-answer.",
         pyr: [
-          ["0\u201315s", "1. Direct Thesis First", "State your core approach or decision immediately \u2014 skip long intros."],
-          ["15\u201355s", "2. Concrete Real Project", "Walk through one real bug, deliverable, or metric you personally owned."],
-          ["55\u201375s", "3. Explicit Trade-Off", "Name one bottleneck or trade-off (and never name-drop tools you can\u2019t explain 2 layers deep)."]
+          ["0\u201315s", "Direct answer", "Lead with your recommendation or thesis immediately."],
+          ["15\u201355s", "Real project", "Walk through one concrete bug, deliverable, or metric you owned."],
+          ["55\u201375s", "Trade-off", "Name one bottleneck or limitation. Never cite tools you cannot explain two layers deep."]
         ],
-        matchHead: "Live global roles matching this track",
-        browseGlobal: "Browse all live Global roles \u2192",
-        copyPrepLink: "Copy prep tool link",
-        copiedPrep: "Prep tool link copied"
+        matchHead: "Open global roles in this track",
+        browseGlobal: "Browse all global roles \u2192",
+        copyPrepLink: "Copy link",
+        copiedPrep: "Link copied"
       },
       vi: {
-        backAll: "\u2190 Xem tất cả job đang mở",
+        backAll: "\u2190 Tất cả job đang mở",
         backRole: "\u2190 Quay lại job & Ứng tuyển",
-        kicker: "Công cụ miễn phí \u00B7 Chạy 100% trên máy bạn",
-        title: "Kiểm Tra Mic & Luyện Phỏng Vấn AI 20 Phút",
-        sub: "Đa số ứng viên có nghề bị trượt oan vòng phỏng vấn AI vì mic rè/vang, mở bằng điện thoại/bật VPN, hoặc im lặng quá 4 giây khiến hệ thống tự ngắt câu. Kiểm tra thiết bị và luyện nhanh 1 lượt 75 giây trước khi bấm ứng tuyển.",
-        privacy: "Riêng tư: Âm thanh mic xử lý 100% trên trình duyệt, không gửi lên máy chủ \u00B7 Không cần đăng ký",
-        step1Tag: "Bước 1 / 2",
-        step1Title: "Kiểm Tra Thiết Bị & Micro Trong 5 Giây",
-        lblBrowser: "Trình duyệt & Thiết bị",
-        lblScreen: "Màn hình & Tập trung",
-        lblVpn: "Múi giờ / Kiểm tra VPN",
-        browserOk: "Chrome/Edge máy tính đạt chuẩn",
-        browserOkNote: "Môi trường tối ưu cho cổng phỏng vấn tự động.",
-        browserWarnMobile: "Đang mở bằng điện thoại / tablet",
-        browserWarnMobileNote: "Hãy chuyển sang máy tính (Chrome) trước khi vào vòng phỏng vấn thật để tránh bị loại tự động.",
-        browserWarnNonChrome: "Trình duyệt máy tính chưa phải Chrome",
-        browserWarnNonChromeNote: "Nên dùng Chrome hoặc Edge trên máy tính để tránh lỗi micro và hệ thống giám sát.",
+        kicker: "LUYỆN PHỎNG VẤN \u00B7 CÔNG CỤ CỤC BỘ",
+        title: "Kiểm tra mic & luyện phỏng vấn AI",
+        sub: "Kiểm tra nhanh trình duyệt, độ rõ micro và nhịp trả lời 60\u201380 giây trước khi vào vòng phỏng vấn tự động 20 phút.",
+        privacy: "Chạy cục bộ trên trình duyệt \u00B7 Âm thanh không gửi ra ngoài",
+        step1Title: "Thiết bị & micro",
+        step1Meta: "01 / 02",
+        lblBrowser: "Trình duyệt",
+        lblScreen: "Cửa sổ",
+        lblVpn: "Múi giờ / VPN",
+        browserOk: "Chrome/Edge máy tính",
+        browserOkNote: "Đạt chuẩn cho cổng phỏng vấn tự động.",
+        browserWarnMobile: "Điện thoại / màn nhỏ",
+        browserWarnMobileNote: "Hãy đổi sang máy tính (Chrome) trước khi vào vòng phỏng vấn thật.",
+        browserWarnNonChrome: "Trình duyệt khác Chrome",
+        browserWarnNonChromeNote: "Nên dùng Chrome hoặc Edge trên máy tính để tránh lỗi âm thanh.",
         screenVal: (w, h) => w + " \u00D7 " + h + " px",
-        screenNote: "Dùng 1 màn hình duy nhất, nhìn thẳng camera và tuyệt đối không chuyển tab khi đang phỏng vấn.",
-        vpnNote: "Tắt hẳn VPN hoặc Proxy trước khi bấm ứng tuyển để phiên làm việc không bị gắn cờ.",
-        micBtnStart: "Test Mic & Ghi âm 5s",
-        micBtnStop: "Tắt Mic",
-        micIdle: "Bấm \u201CTest Mic & Ghi âm 5s\u201D rồi nói thử 1 câu để kiểm tra độ lớn, độ ồn phòng và nghe lại tiếng thật.",
-        micListening: (sec) => "Đang ghi mẫu giọng 5 giây... còn " + sec + "s (nói bình thường)",
-        micReady: "Mic hoạt động tốt \u2014 bấm nghe lại đoạn 5s bên dưới xem có bị rè, nhỏ tiếng hay vang phòng không.",
-        micNoiseQuiet: "Độ ồn phòng: Yên tĩnh \u2713",
-        micNoiseMed: "Độ ồn phòng: Hơi ồn \u2014 nên đóng cửa hoặc dùng tai nghe có mic",
-        micNoiseLoud: "Độ ồn phòng: Rất ồn / rè \u2014 hãy đổi sang tai nghe có mic lọc ồn",
-        micDenied: "Trình duyệt chưa được cấp quyền Micro. Hãy bấm biểu tượng ổ khóa/mic trên thanh địa chỉ Chrome, chọn Cho phép rồi thử lại.",
-        playbackLabel: "Nghe lại 5 giây giọng thật của bạn (kiểm tra độ rõ & tiếng vang):",
-        step2Tag: "Bước 2 / 2",
-        step2Title: "Mô Phỏng Trả Lời 75 Giây & Cảnh Báo Ngưng >3.5 Giây",
-        qCounter: (i, n) => "Câu hỏi " + (i + 1) + " / " + n,
-        nextPrompt: "Đổi câu khác \u21BB",
-        revealProbe: "Xem câu hỏi xoáy sâu tầng 2",
-        hideProbe: "Ẩn câu xoáy sâu",
-        probeHead: "Câu Hỏi Xoáy Sâu Tầng 2 (AI hay hỏi vặn ngay sau đó)",
-        simStart: "Bắt đầu tập nói 75s",
-        simStop: "Dừng & Xem kết quả",
-        phaseReady: "Mục tiêu: Trả lời gọn, trúng trọng tâm trong 60\u201380 giây",
-        phaseActive: (withMic) => withMic ? "ĐANG CHẠY \u00B7 Tự cảnh báo nếu bạn im lặng quá 3.5 giây" : "ĐANG CHẠY \u00B7 Chế độ bấm giờ (bật Test Mic ở trên để kích hoạt cảnh báo ngưng)",
-        phaseDone: "Hoàn thành lượt luyện",
-        pauseWarn: (sec) => "\u26A0 Bạn vừa im lặng " + sec.toFixed(1) + " giây \u2014 AI rất dễ tưởng bạn nói xong và ngắt ngang! Hãy nói câu nối (\u201CĐể mình phân tích nhanh 2 phương án...\u201D).",
-        summaryGood: (sec, p) => "\u2713 Rất ổn: Bạn nói " + sec + " giây với " + p + " lần ngưng dài. Nhịp độ này khớp chuẩn khung chấm điểm 60\u201380s.",
-        summaryShort: (sec, p) => "Bạn dừng ở " + sec + " giây (" + p + " lần ngưng dài). Nên kéo lên 60\u201380 giây gồm 1 dự án thật + 1 đánh đổi kỹ thuật để đạt điểm cao.",
-        summaryPauses: (sec, p) => "Bạn nói " + sec + " giây nhưng có " + p + " lần im lặng >3.5s. Hãy tập nối câu thành tiếng khi đang suy nghĩ để AI không cắt ngang.",
+        screenNote: "Dùng 1 màn hình và không chuyển tab khi phỏng vấn.",
+        vpnNote: "Tắt VPN hoặc proxy trước khi bấm ứng tuyển.",
+        micDefault: "Micro mặc định",
+        micBtnStart: "Ghi âm thử 5s",
+        micBtnStop: "Dừng ghi",
+        micIdle: "Bấm \u201CGhi âm thử 5s\u201D rồi nói 1 câu bình thường để kiểm tra tín hiệu mic, độ ồn phòng và nghe lại tiếng thật.",
+        micRecording: (sec) => "Đang ghi âm... còn " + sec + "s (nói bình thường)",
+        micSilent: "Không thu được tiếng nào từ mic. Kiểm tra lại xem mic có đang bị tắt tiếng (mute) trên máy không, hoặc chọn thiết bị mic khác ở danh sách trên.",
+        micReady: (noiseLbl) => noiseLbl + " \u00B7 Đã nhả mic để phát loa rõ. Bấm phát bên dưới để nghe lại giọng của bạn.",
+        micNoiseQuiet: "Tín hiệu rõ (phòng yên tĩnh)",
+        micNoiseMed: "Tín hiệu rõ (hơi có tiếng ồn nền)",
+        micNoiseLoud: "Ồn nền khá lớn \u2014 nên đổi sang tai nghe có mic",
+        micDenied: "Chưa có quyền truy cập Micro. Bấm biểu tượng ổ khóa/micro trên thanh địa chỉ trình duyệt, chọn Cho phép rồi thử lại.",
+        playbackLabel: "Bản ghi WAV 5 giây (lưu cục bộ trên máy bạn):",
+        step2Title: "Tập trả lời 75 giây",
+        step2Meta: "02 / 02",
+        qCounter: (i, n) => "CÂU HỎI " + (i + 1) + " / " + n,
+        nextPrompt: "Đổi câu khác",
+        revealProbe: "Xem câu hỏi vặn",
+        hideProbe: "Ẩn câu hỏi vặn",
+        probeHead: "Câu hỏi xoáy sâu tầng 2",
+        simStart: "Bắt đầu 75s",
+        simStop: "Dừng",
+        simMicOpt: "Báo khi im lặng >3.5s (dùng mic)",
+        phaseReady: "Mục tiêu: trả lời gọn trong 60\u201380 giây",
+        phaseActiveMic: "Đang chạy \u00B7 Tự cảnh báo nếu im lặng >3.5s",
+        phaseActiveTimer: "Đang chạy \u00B7 Chỉ bấm giờ",
+        phaseDone: "Đã xong",
+        pauseWarn: (sec) => "Bạn vừa im lặng " + sec.toFixed(1) + "s \u2014 AI có thể tưởng bạn nói xong và ngắt ngang. Hãy nói câu nối (\u201CĐể mình so sánh nhanh 2 hướng...\u201D).",
+        summaryGood: (sec, p) => "Hoàn thành trong " + sec + "s (" + p + " lần ngưng >3.5s). Nhịp nói khớp khung chấm điểm 60\u201380s.",
+        summaryShort: (sec, p) => "Dừng ở " + sec + "s (" + p + " lần ngưng >3.5s). Nên kéo lên 60\u201380s gồm 1 ví dụ dự án thật và 1 đánh đổi cụ thể.",
+        summaryPauses: (sec, p) => "Hoàn thành trong " + sec + "s với " + p + " lần im lặng >3.5s. Hãy tập nối câu thành tiếng khi đang nghĩ để không bị cắt lời.",
         pyr: [
-          ["0\u201315s", "1. Đi Thẳng Vào Đáp Án", "Nêu hướng xử lý hoặc kết luận ngay đầu câu, bỏ phần mở bài dài dòng."],
-          ["15\u201355s", "2. Kể 1 Dự Án Thật", "Đưa ra 1 lỗi thật, sản phẩm thật hoặc con số cụ thể chính bạn đã xử lý."],
-          ["55\u201375s", "3. Nêu Rõ Đánh Đổi", "Chỉ ra điểm yếu/đánh đổi của giải pháp (tuyệt đối không kể tên công cụ mà bạn không giải thích sâu 2 tầng được)."]
+          ["0\u201315s", "Đi thẳng đáp án", "Nêu kết luận hoặc hướng xử lý ngay đầu câu."],
+          ["15\u201355s", "Dự án thực tế", "Kể 1 lỗi thật, sản phẩm hoặc kết quả cụ thể bạn trực tiếp làm."],
+          ["55\u201375s", "Đánh đổi kỹ thuật", "Nêu rõ giới hạn của giải pháp. Không nhắc công cụ nếu không giải thích sâu được."]
         ],
-        matchHead: "Các job Global đang tuyển phù hợp mảng này",
-        browseGlobal: "Xem toàn bộ job Global đang mở \u2192",
-        copyPrepLink: "Copy link công cụ luyện",
-        copiedPrep: "Đã copy link công cụ luyện"
+        matchHead: "Job Global đang mở cùng mảng",
+        browseGlobal: "Xem toàn bộ job Global \u2192",
+        copyPrepLink: "Copy link",
+        copiedPrep: "Đã copy link"
       }
     };
 
@@ -3694,11 +3622,14 @@
     let prepStream = null;
     let prepAudioCtx = null;
     let prepAnalyser = null;
+    let prepProcessor = null;
+    let prepZeroGain = null;
     let prepRafId = null;
-    let prepRecorder = null;
-    let prepRecordChunks = [];
+    let prepPcmChunks = [];
+    let prepPcmRate = 44100;
     let prepRecordTimer = null;
     let prepAudioUrl = "";
+    let prepSelectedMicId = "";
     let prepSimInterval = null;
     let prepSimRunning = false;
     let prepSimRemaining = 75;
@@ -3707,29 +3638,55 @@
     let prepLongPauses = 0;
     let prepPauseCountedThisGap = false;
     let prepProbeVisible = false;
+    let prepUseMicInSim = true;
     let prepNoiseSamples = [];
-    let prepMicActive = false;
+    let prepPeakRms = 0;
+    let prepRecordingActive = false;
+    let prepSimMicActive = false;
 
-    function inferPrepTrackFromJob(job) {
-      if (!job) return "software";
-      const hay = ((job.title || "") + " " + (job.category || "")).toLowerCase();
-      if (hay.includes("vietnamese") || hay.includes("linguist") || hay.includes("language") || hay.includes("audio")) return "vietnamese";
-      if (hay.includes("design") || hay.includes("video") || hay.includes("premiere") || hay.includes("blender") || hay.includes("3d") || hay.includes("creative") || hay.includes("illustrator") || hay.includes("photoshop")) return "design";
-      if (hay.includes("software") || hay.includes("cyber") || hay.includes("engineer") || hay.includes("developer") || hay.includes("security") || hay.includes("data") || hay.includes("ai")) return "software";
-      return "generalist";
+    function encodeWavBlob(floatChunks, sampleRate) {
+      let totalLen = 0;
+      for (const c of floatChunks) totalLen += c.length;
+      const buf = new ArrayBuffer(44 + totalLen * 2);
+      const view = new DataView(buf);
+      function writeStr(off, s) {
+        for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i));
+      }
+      writeStr(0, "RIFF");
+      view.setUint32(4, 36 + totalLen * 2, true);
+      writeStr(8, "WAVE");
+      writeStr(12, "fmt ");
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true); // PCM
+      view.setUint16(22, 1, true); // Mono
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * 2, true);
+      view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, "data");
+      view.setUint32(40, totalLen * 2, true);
+      let offset = 44;
+      for (const chunk of floatChunks) {
+        for (let i = 0; i < chunk.length; i++) {
+          const s = Math.max(-1, Math.min(1, chunk[i]));
+          view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+          offset += 2;
+        }
+      }
+      return new Blob([buf], { type: "audio/wav" });
     }
 
-    function stopPrepSim() {
-      prepSimRunning = false;
-      if (prepSimInterval) {
-        clearInterval(prepSimInterval);
-        prepSimInterval = null;
+    function resetPrepMeterBars() {
+      const bars = document.querySelectorAll("#prepMicMeter .prep-meter-bar");
+      for (const b of bars) {
+        b.style.height = "14%";
+        b.style.background = "var(--border-strong)";
       }
     }
 
-    function stopPrepAudio() {
-      stopPrepSim();
-      prepMicActive = false;
+    function releaseMicHardware() {
+      prepRecordingActive = false;
+      prepSimMicActive = false;
       if (prepRecordTimer) {
         clearInterval(prepRecordTimer);
         prepRecordTimer = null;
@@ -3738,10 +3695,15 @@
         cancelAnimationFrame(prepRafId);
         prepRafId = null;
       }
-      if (prepRecorder && prepRecorder.state !== "inactive") {
-        try { prepRecorder.stop(); } catch (_) {}
+      if (prepProcessor) {
+        try { prepProcessor.disconnect(); } catch (_) {}
+        prepProcessor.onaudioprocess = null;
+        prepProcessor = null;
       }
-      prepRecorder = null;
+      if (prepZeroGain) {
+        try { prepZeroGain.disconnect(); } catch (_) {}
+        prepZeroGain = null;
+      }
       if (prepStream) {
         try { prepStream.getTracks().forEach(t => t.stop()); } catch (_) {}
         prepStream = null;
@@ -3751,6 +3713,203 @@
         prepAudioCtx = null;
       }
       prepAnalyser = null;
+      resetPrepMeterBars();
+    }
+
+    function stopPrepSim() {
+      prepSimRunning = false;
+      if (prepSimInterval) {
+        clearInterval(prepSimInterval);
+        prepSimInterval = null;
+      }
+      if (prepSimMicActive) {
+        releaseMicHardware();
+      }
+    }
+
+    function stopPrepAudio() {
+      stopPrepSim();
+      releaseMicHardware();
+    }
+
+    async function refreshMicDeviceList() {
+      const sel = document.getElementById("prepMicSelect");
+      if (!sel || !navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return;
+      try {
+        const devices = await navigator.mediaDevices.enumerateDevices();
+        const inputs = devices.filter(d => d.kind === "audioinput");
+        const prev = prepSelectedMicId || sel.value;
+        sel.innerHTML = "";
+        const defOpt = document.createElement("option");
+        defOpt.value = "";
+        defOpt.textContent = PREP_COPY[prepLang].micDefault;
+        sel.appendChild(defOpt);
+        inputs.forEach((dev, idx) => {
+          if (!dev.deviceId || dev.deviceId === "default") return;
+          const opt = document.createElement("option");
+          opt.value = dev.deviceId;
+          opt.textContent = dev.label || ("Microphone " + (idx + 1));
+          sel.appendChild(opt);
+        });
+        if (prev && Array.from(sel.options).some(o => o.value === prev)) {
+          sel.value = prev;
+        }
+      } catch (_) {}
+    }
+
+    async function openMicStream(capturePcm) {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        return false;
+      }
+      const audioConstraints = prepSelectedMicId
+        ? { deviceId: { exact: prepSelectedMicId }, echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+        : { echoCancellation: true, noiseSuppression: true, autoGainControl: true };
+      try {
+        prepStream = await navigator.mediaDevices.getUserMedia({ audio: audioConstraints });
+      } catch (_) {
+        // Fallback to default device if exact deviceId failed
+        try {
+          prepStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        } catch (__) {
+          return false;
+        }
+      }
+
+      const AC = window.AudioContext || window.webkitAudioContext;
+      prepAudioCtx = new AC();
+      if (prepAudioCtx.state === "suspended") {
+        try { await prepAudioCtx.resume(); } catch (_) {}
+      }
+      prepPcmRate = prepAudioCtx.sampleRate || 44100;
+      const source = prepAudioCtx.createMediaStreamSource(prepStream);
+      prepAnalyser = prepAudioCtx.createAnalyser();
+      prepAnalyser.fftSize = 512;
+      source.connect(prepAnalyser);
+
+      if (capturePcm) {
+        prepPcmChunks = [];
+        // ScriptProcessorNode works reliably across Chrome, Edge, Firefox, Safari macOS & iOS without AudioWorklet CORS/file issues
+        prepProcessor = prepAudioCtx.createScriptProcessor(4096, 1, 1);
+        prepZeroGain = prepAudioCtx.createGain();
+        prepZeroGain.gain.value = 0;
+        prepProcessor.onaudioprocess = (ev) => {
+          if (!prepRecordingActive) return;
+          const ch = ev.inputBuffer.getChannelData(0);
+          prepPcmChunks.push(new Float32Array(ch));
+        };
+        source.connect(prepProcessor);
+        prepProcessor.connect(prepZeroGain);
+        prepZeroGain.connect(prepAudioCtx.destination);
+      }
+
+      refreshMicDeviceList();
+      return true;
+    }
+
+    function runMeterLoop() {
+      if (!prepAnalyser) return;
+      const dataArr = new Float32Array(prepAnalyser.fftSize);
+      let lastFrameTs = performance.now();
+
+      function tick(now) {
+        if (!prepAnalyser || (!prepRecordingActive && !prepSimMicActive)) return;
+        prepAnalyser.getFloatTimeDomainData(dataArr);
+        let sumSq = 0;
+        for (let i = 0; i < dataArr.length; i++) {
+          sumSq += dataArr[i] * dataArr[i];
+        }
+        const rms = Math.sqrt(sumSq / dataArr.length);
+        if (rms > prepPeakRms) prepPeakRms = rms;
+        if (prepRecordingActive && prepNoiseSamples.length < 30) prepNoiseSamples.push(rms);
+
+        const level = Math.min(1, rms * 7.0);
+        const bars = document.querySelectorAll("#prepMicMeter .prep-meter-bar");
+        for (let i = 0; i < bars.length; i++) {
+          const wave = Math.max(0.14, Math.min(1, level * (0.65 + 0.55 * Math.sin(now * 0.013 + i * 0.55))));
+          bars[i].style.height = Math.round(wave * 100) + "%";
+          bars[i].style.background = level > 0.08 ? "#0d0e11" : "#c5c9d1";
+        }
+
+        // Live >3.5s silence detector during 75s practice drill
+        const dt = Math.min(0.25, (now - lastFrameTs) / 1000);
+        lastFrameTs = now;
+        if (prepSimRunning && prepSimMicActive) {
+          const alertEl = document.getElementById("prepPauseAlert");
+          if (rms < 0.014) {
+            prepSilenceSec += dt;
+            if (prepSilenceSec >= 3.5) {
+              if (!prepPauseCountedThisGap) {
+                prepLongPauses += 1;
+                prepPauseCountedThisGap = true;
+              }
+              if (alertEl) {
+                alertEl.textContent = PREP_COPY[prepLang].pauseWarn(prepSilenceSec);
+                alertEl.classList.add("visible");
+              }
+            }
+          } else {
+            prepSilenceSec = 0;
+            prepPauseCountedThisGap = false;
+            if (alertEl) alertEl.classList.remove("visible");
+          }
+        }
+
+        prepRafId = requestAnimationFrame(tick);
+      }
+      prepRafId = requestAnimationFrame(tick);
+    }
+
+    function finishMicCheckRecording() {
+      const t = PREP_COPY[prepLang];
+      const statusEl = document.getElementById("prepMicStatus");
+      const btnEl = document.getElementById("prepMicBtn");
+      const audioWrap = document.getElementById("prepAudioWrap");
+      const audioEl = document.getElementById("prepPlayback");
+
+      const chunksCopy = prepPcmChunks.slice();
+      const rateCopy = prepPcmRate;
+      const peak = prepPeakRms;
+      const samples = prepNoiseSamples.slice();
+
+      // Release mic IMMEDIATELY so Bluetooth/Windows/iOS speakers play WAV at full volume!
+      releaseMicHardware();
+      if (btnEl) btnEl.textContent = t.micBtnStart;
+
+      if (chunksCopy.length === 0 || peak < 0.004) {
+        if (statusEl) {
+          statusEl.textContent = t.micSilent;
+          statusEl.classList.add("warn");
+        }
+        return;
+      }
+
+      const wavBlob = encodeWavBlob(chunksCopy, rateCopy);
+      if (prepAudioUrl) URL.revokeObjectURL(prepAudioUrl);
+      prepAudioUrl = URL.createObjectURL(wavBlob);
+      if (audioEl && audioWrap) {
+        audioEl.src = prepAudioUrl;
+        audioEl.volume = 1.0;
+        audioEl.muted = false;
+        audioEl.load();
+        audioWrap.classList.add("visible");
+      }
+
+      samples.sort((a, b) => a - b);
+      const floor = samples.length ? samples[Math.floor(samples.length * 0.25)] : 0.005;
+      const noiseLbl = floor < 0.018 ? t.micNoiseQuiet : (floor < 0.05 ? t.micNoiseMed : t.micNoiseLoud);
+      if (statusEl) {
+        statusEl.textContent = t.micReady(noiseLbl);
+        statusEl.classList.toggle("warn", floor >= 0.05);
+      }
+    }
+
+    function inferPrepTrackFromJob(job) {
+      if (!job) return "software";
+      const hay = ((job.title || "") + " " + (job.category || "")).toLowerCase();
+      if (hay.includes("vietnamese") || hay.includes("linguist") || hay.includes("language") || hay.includes("audio")) return "vietnamese";
+      if (hay.includes("design") || hay.includes("video") || hay.includes("premiere") || hay.includes("blender") || hay.includes("3d") || hay.includes("creative") || hay.includes("illustrator") || hay.includes("photoshop")) return "design";
+      if (hay.includes("software") || hay.includes("cyber") || hay.includes("engineer") || hay.includes("developer") || hay.includes("security") || hay.includes("data") || hay.includes("ai")) return "software";
+      return "generalist";
     }
 
     function openPrepView(trackOverride) {
@@ -3789,7 +3948,9 @@
 
     function detectEnvironmentInfo(t) {
       const ua = navigator.userAgent || "";
-      const isMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(ua) || (window.innerWidth > 0 && window.innerWidth <= 768);
+      const vw = window.innerWidth || 0;
+      const vh = window.innerHeight || 0;
+      const isMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(ua) || (vw > 0 && vw <= 768);
       const isChromeLike = /Chrome|Edg|CriOS/i.test(ua) && !/Firefox/i.test(ua);
       let browserStatus = "ok";
       let browserVal = t.browserOk;
@@ -3811,7 +3972,8 @@
         browserStatus,
         browserVal,
         browserNote,
-        screenVal: t.screenVal(window.screen ? window.screen.width : window.innerWidth, window.screen ? window.screen.height : window.innerHeight),
+        screenVal: t.screenVal(vw, vh),
+        screenStatus: vw >= 900 ? "ok" : "warn",
         tz
       };
     }
@@ -3820,133 +3982,42 @@
       const t = PREP_COPY[prepLang];
       const statusEl = document.getElementById("prepMicStatus");
       const btnEl = document.getElementById("prepMicBtn");
-      const audioWrap = document.getElementById("prepAudioWrap");
-      const audioEl = document.getElementById("prepPlayback");
 
-      if (prepMicActive) {
-        stopPrepAudio();
-        if (btnEl) btnEl.textContent = t.micBtnStart;
-        if (statusEl) statusEl.textContent = t.micIdle;
+      if (prepRecordingActive) {
+        finishMicCheckRecording();
         return;
       }
 
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        if (statusEl) statusEl.textContent = t.micDenied;
-        return;
-      }
+      if (prepSimRunning) stopPrepSim();
+      releaseMicHardware();
+      if (statusEl) statusEl.classList.remove("warn");
 
-      try {
-        prepStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
-      } catch (_) {
-        if (statusEl) statusEl.textContent = t.micDenied;
-        return;
-      }
-
-      prepMicActive = true;
+      prepPeakRms = 0;
       prepNoiseSamples = [];
+      prepRecordingActive = true;
+      const ok = await openMicStream(true);
+      if (!ok) {
+        prepRecordingActive = false;
+        if (statusEl) {
+          statusEl.textContent = t.micDenied;
+          statusEl.classList.add("warn");
+        }
+        return;
+      }
+
       if (btnEl) btnEl.textContent = t.micBtnStop;
+      let rem = 5;
+      if (statusEl) statusEl.textContent = t.micRecording(rem);
+      runMeterLoop();
 
-      const AC = window.AudioContext || window.webkitAudioContext;
-      prepAudioCtx = new AC();
-      const source = prepAudioCtx.createMediaStreamSource(prepStream);
-      prepAnalyser = prepAudioCtx.createAnalyser();
-      prepAnalyser.fftSize = 256;
-      source.connect(prepAnalyser);
-
-      const dataArr = new Uint8Array(prepAnalyser.frequencyBinCount);
-      const bars = Array.from(document.querySelectorAll("#prepMicMeter .prep-meter-bar"));
-      let lastFrameTs = performance.now();
-
-      function tickMeter(now) {
-        if (!prepMicActive || !prepAnalyser) return;
-        prepAnalyser.getByteTimeDomainData(dataArr);
-        let sumSq = 0;
-        for (let i = 0; i < dataArr.length; i++) {
-          const v = (dataArr[i] - 128) / 128;
-          sumSq += v * v;
+      prepRecordTimer = setInterval(() => {
+        rem -= 1;
+        if (rem > 0) {
+          if (statusEl) statusEl.textContent = PREP_COPY[prepLang].micRecording(rem);
+        } else {
+          finishMicCheckRecording();
         }
-        const rms = Math.sqrt(sumSq / dataArr.length);
-        const level = Math.min(1, rms * 6.5);
-
-        if (prepNoiseSamples.length < 35) prepNoiseSamples.push(rms);
-
-        for (let i = 0; i < bars.length; i++) {
-          const wave = Math.max(0.14, Math.min(1, level * (0.65 + 0.55 * Math.sin(now * 0.012 + i * 0.55))));
-          bars[i].style.height = Math.round(wave * 100) + "%";
-          bars[i].style.background = level > 0.09 ? "#10b981" : "#94a3b8";
-        }
-
-        // Real-time >3.5s silence detector when 75s practice simulator is active!
-        const dt = Math.min(0.25, (now - lastFrameTs) / 1000);
-        lastFrameTs = now;
-        if (prepSimRunning) {
-          const alertEl = document.getElementById("prepPauseAlert");
-          if (rms < 0.016) {
-            prepSilenceSec += dt;
-            if (prepSilenceSec >= 3.5) {
-              if (!prepPauseCountedThisGap) {
-                prepLongPauses += 1;
-                prepPauseCountedThisGap = true;
-              }
-              if (alertEl) {
-                alertEl.textContent = PREP_COPY[prepLang].pauseWarn(prepSilenceSec);
-                alertEl.classList.add("visible");
-              }
-            }
-          } else {
-            prepSilenceSec = 0;
-            prepPauseCountedThisGap = false;
-            if (alertEl) alertEl.classList.remove("visible");
-          }
-        }
-
-        prepRafId = requestAnimationFrame(tickMeter);
-      }
-      prepRafId = requestAnimationFrame(tickMeter);
-
-      // Record a 5-second local playback clip so candidate hears their own mic clarity
-      if (typeof MediaRecorder !== "undefined") {
-        try {
-          prepRecordChunks = [];
-          prepRecorder = new MediaRecorder(prepStream);
-          prepRecorder.ondataavailable = (ev) => {
-            if (ev.data && ev.data.size > 0) prepRecordChunks.push(ev.data);
-          };
-          prepRecorder.onstop = () => {
-            if (prepRecordChunks.length > 0 && audioEl && audioWrap) {
-              if (prepAudioUrl) URL.revokeObjectURL(prepAudioUrl);
-              const blob = new Blob(prepRecordChunks, { type: prepRecorder ? (prepRecorder.mimeType || "audio/webm") : "audio/webm" });
-              prepAudioUrl = URL.createObjectURL(blob);
-              audioEl.src = prepAudioUrl;
-              audioWrap.classList.add("visible");
-            }
-          };
-          prepRecorder.start();
-          let rem = 5;
-          if (statusEl) statusEl.textContent = t.micListening(rem);
-          prepRecordTimer = setInterval(() => {
-            rem -= 1;
-            if (rem > 0) {
-              if (statusEl) statusEl.textContent = PREP_COPY[prepLang].micListening(rem);
-            } else {
-              clearInterval(prepRecordTimer);
-              prepRecordTimer = null;
-              if (prepRecorder && prepRecorder.state !== "inactive") {
-                try { prepRecorder.stop(); } catch (_) {}
-              }
-              const avgNoise = prepNoiseSamples.length
-                ? prepNoiseSamples.reduce((a, b) => a + b, 0) / prepNoiseSamples.length
-                : 0.01;
-              const noiseMsg = avgNoise < 0.025 ? PREP_COPY[prepLang].micNoiseQuiet : (avgNoise < 0.06 ? PREP_COPY[prepLang].micNoiseMed : PREP_COPY[prepLang].micNoiseLoud);
-              if (statusEl) statusEl.textContent = noiseMsg + " \u00B7 " + PREP_COPY[prepLang].micReady;
-            }
-          }, 1000);
-        } catch (_) {
-          if (statusEl) statusEl.textContent = t.micReady;
-        }
-      } else {
-        if (statusEl) statusEl.textContent = t.micReady;
-      }
+      }, 1000);
     }
 
     function formatClock(sec) {
@@ -3956,7 +4027,7 @@
       return m + ":" + (r < 10 ? "0" + r : String(r));
     }
 
-    function togglePrepSimulator() {
+    async function togglePrepSimulator() {
       const t = PREP_COPY[prepLang];
       const btn = document.getElementById("prepSimBtn");
       const clock = document.getElementById("prepTimerClock");
@@ -3966,47 +4037,58 @@
       const probeBox = document.getElementById("prepProbeBox");
 
       if (prepSimRunning) {
+        const spoken = Math.max(1, prepSimElapsed);
+        const pauses = prepLongPauses;
         stopPrepSim();
-        if (btn) {
-          btn.textContent = t.simStart;
-          btn.classList.remove("stop");
-        }
+        if (btn) btn.textContent = t.simStart;
+        if (clock) clock.textContent = "1:15";
         if (phase) phase.textContent = t.phaseDone;
         if (alertEl) alertEl.classList.remove("visible");
         if (summaryEl) {
-          const spoken = Math.max(1, prepSimElapsed);
-          if (prepLongPauses > 0) {
-            summaryEl.textContent = t.summaryPauses(spoken, prepLongPauses);
+          if (pauses > 0) {
+            summaryEl.textContent = t.summaryPauses(spoken, pauses);
+            summaryEl.classList.add("warn");
           } else if (spoken < 45) {
-            summaryEl.textContent = t.summaryShort(spoken, prepLongPauses);
+            summaryEl.textContent = t.summaryShort(spoken, pauses);
+            summaryEl.classList.remove("warn");
           } else {
-            summaryEl.textContent = t.summaryGood(spoken, prepLongPauses);
+            summaryEl.textContent = t.summaryGood(spoken, pauses);
+            summaryEl.classList.remove("warn");
           }
           summaryEl.classList.add("visible");
         }
         return;
       }
 
-      prepSimRunning = true;
+      if (prepRecordingActive) finishMicCheckRecording();
+
       prepSimRemaining = 75;
       prepSimElapsed = 0;
       prepSilenceSec = 0;
       prepLongPauses = 0;
       prepPauseCountedThisGap = false;
       if (alertEl) alertEl.classList.remove("visible");
-      if (summaryEl) summaryEl.classList.remove("visible");
-      if (btn) {
-        btn.textContent = t.simStop;
-        btn.classList.add("stop");
+      if (summaryEl) {
+        summaryEl.classList.remove("visible", "warn");
       }
+
+      let micReady = false;
+      if (prepUseMicInSim) {
+        prepSimMicActive = true;
+        micReady = await openMicStream(false);
+        if (!micReady) prepSimMicActive = false;
+      }
+
+      prepSimRunning = true;
+      if (btn) btn.textContent = t.simStop;
       if (clock) clock.textContent = formatClock(prepSimRemaining);
-      if (phase) phase.textContent = t.phaseActive(prepMicActive);
+      if (phase) phase.textContent = micReady ? t.phaseActiveMic : t.phaseActiveTimer;
+      if (micReady) runMeterLoop();
 
       prepSimInterval = setInterval(() => {
         prepSimRemaining -= 1;
         prepSimElapsed += 1;
         if (clock) clock.textContent = formatClock(prepSimRemaining);
-        // Automatically reveal the 2nd-layer follow-up probe at 40s elapsed so candidate sees what AI probes next
         if (prepSimElapsed === 40 && probeBox && !probeBox.classList.contains("visible")) {
           prepProbeVisible = true;
           probeBox.classList.add("visible");
@@ -4017,6 +4099,46 @@
           togglePrepSimulator();
         }
       }, 1000);
+    }
+
+    function updatePrepPromptDom() {
+      const t = PREP_COPY[prepLang];
+      const trackObj = PREP_TRACKS[prepTrack] || PREP_TRACKS.software;
+      const prompts = trackObj.prompts[prepLang];
+      const prompt = prompts[prepPromptIdx % prompts.length];
+
+      document.querySelectorAll("#prepTrackRow .m-chip").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.track === prepTrack);
+      });
+      const cnt = document.getElementById("prepPromptCount");
+      if (cnt) cnt.textContent = t.qCounter(prepPromptIdx % prompts.length, prompts.length);
+      const qEl = document.getElementById("prepPromptQ");
+      if (qEl) qEl.textContent = prompt.q;
+      const probeBox = document.getElementById("prepProbeBox");
+      const probeBody = document.getElementById("prepProbeBody");
+      const probeBtn = document.getElementById("prepProbeBtn");
+      if (probeBody) probeBody.textContent = prompt.probe;
+      if (probeBox) probeBox.classList.toggle("visible", prepProbeVisible);
+      if (probeBtn) probeBtn.textContent = prepProbeVisible ? t.hideProbe : t.revealProbe;
+
+      const clock = document.getElementById("prepTimerClock");
+      const phase = document.getElementById("prepTimerPhase");
+      const simBtn = document.getElementById("prepSimBtn");
+      const alertEl = document.getElementById("prepPauseAlert");
+      const sumEl = document.getElementById("prepSummaryBanner");
+      if (clock) clock.textContent = "1:15";
+      if (phase) phase.textContent = t.phaseReady;
+      if (simBtn) simBtn.textContent = t.simStart;
+      if (alertEl) alertEl.classList.remove("visible");
+      if (sumEl) sumEl.classList.remove("visible", "warn");
+
+      const matchRows = document.getElementById("prepMatchRows");
+      if (matchRows) {
+        matchRows.innerHTML = "";
+        for (const r of pickPrepMatchingRoles(prepTrack, 4)) {
+          matchRows.appendChild(buildRow(r));
+        }
+      }
     }
 
     function pickPrepMatchingRoles(trackKey, maxItems) {
@@ -4080,7 +4202,7 @@
 
       document.title = (prepLang === "vi" ? "Luyện Phỏng Vấn AI & Test Mic" : "AI Screen Prep & Mic Check") + " — Remote Role Hub";
 
-      // Top bar: Back + EN/VI toggle
+      // Top bar: Back + Copy link + EN/VI toggle
       const topBar = document.createElement("div");
       topBar.className = "prep-top-bar";
 
@@ -4092,16 +4214,12 @@
       topBar.appendChild(backBtn);
 
       const rightTools = document.createElement("div");
-      rightTools.style.display = "flex";
-      rightTools.style.alignItems = "center";
-      rightTools.style.gap = "8px";
+      rightTools.className = "prep-top-tools";
 
       const copyLinkBtn = document.createElement("button");
       copyLinkBtn.type = "button";
-      copyLinkBtn.className = "btn-ghost";
-      copyLinkBtn.style.height = "30px";
-      copyLinkBtn.style.padding = "0 10px";
-      copyLinkBtn.style.fontSize = "12px";
+      copyLinkBtn.className = "inline-link-btn";
+      copyLinkBtn.style.fontSize = "12.5px";
       copyLinkBtn.textContent = t.copyPrepLink;
       copyLinkBtn.addEventListener("click", () => {
         const shareU = new URL(window.location.href);
@@ -4139,21 +4257,21 @@
       topBar.appendChild(rightTools);
       view.appendChild(topBar);
 
-      // Header
+      // Editorial Header (matches .role-header)
       const hdr = document.createElement("header");
       hdr.className = "prep-header";
       const kick = document.createElement("div");
-      kick.className = "prep-kicker";
-      kick.innerHTML = '<span class="live-dot"></span>';
-      kick.appendChild(document.createTextNode(t.kicker));
+      kick.className = "role-kicker";
+      kick.textContent = t.kicker;
       const h1 = document.createElement("h1");
-      h1.className = "prep-title";
+      h1.className = "role-title";
+      h1.style.marginBottom = "10px";
       h1.textContent = t.title;
       const sub = document.createElement("p");
       sub.className = "prep-sub";
       sub.textContent = t.sub;
       const priv = document.createElement("div");
-      priv.className = "prep-privacy";
+      priv.className = "prep-privacy-note";
       priv.textContent = t.privacy;
       hdr.appendChild(kick);
       hdr.appendChild(h1);
@@ -4161,121 +4279,137 @@
       hdr.appendChild(priv);
       view.appendChild(hdr);
 
-      // STEP 1: Environment & Live Mic Check
-      const c1 = document.createElement("section");
-      c1.className = "prep-card";
-      const c1Head = document.createElement("div");
-      c1Head.className = "prep-card-head";
-      const c1Left = document.createElement("div");
-      const c1Tag = document.createElement("div");
-      c1Tag.className = "prep-step-tag";
-      c1Tag.textContent = t.step1Tag;
-      const c1H2 = document.createElement("h2");
-      c1H2.textContent = t.step1Title;
-      c1Left.appendChild(c1Tag);
-      c1Left.appendChild(c1H2);
-      c1Head.appendChild(c1Left);
-      c1.appendChild(c1Head);
+      // SECTION 1: Environment & PCM WAV Microphone Check
+      const s1 = document.createElement("section");
+      s1.className = "prep-section";
+      const s1Head = document.createElement("div");
+      s1Head.className = "prep-section-head";
+      const s1H2 = document.createElement("h2");
+      s1H2.textContent = t.step1Title;
+      const s1Meta = document.createElement("span");
+      s1Meta.className = "prep-step-meta";
+      s1Meta.textContent = t.step1Meta;
+      s1Head.appendChild(s1H2);
+      s1Head.appendChild(s1Meta);
+      s1.appendChild(s1Head);
 
-      const grid = document.createElement("div");
-      grid.className = "prep-check-grid";
+      const envGrid = document.createElement("div");
+      envGrid.className = "prep-env-grid";
+      const envItems = [
+        [t.lblBrowser, env.browserVal, env.browserNote, env.browserStatus],
+        [t.lblScreen, env.screenVal, t.screenNote, env.screenStatus],
+        [t.lblVpn, env.tz, t.vpnNote, "warn"]
+      ];
+      for (const [lbl, val, note, st] of envItems) {
+        const item = document.createElement("div");
+        item.className = "prep-env-item";
+        const lEl = document.createElement("div");
+        lEl.className = "fact-label";
+        lEl.textContent = lbl;
+        const vEl = document.createElement("div");
+        vEl.className = "prep-env-val";
+        const dot = document.createElement("span");
+        dot.className = "prep-status-dot" + (st === "warn" ? " warn" : "");
+        vEl.appendChild(dot);
+        vEl.appendChild(document.createTextNode(val));
+        const nEl = document.createElement("div");
+        nEl.className = "prep-env-note";
+        nEl.textContent = note;
+        item.appendChild(lEl);
+        item.appendChild(vEl);
+        item.appendChild(nEl);
+        envGrid.appendChild(item);
+      }
+      s1.appendChild(envGrid);
 
-      const b1 = document.createElement("div");
-      b1.className = "prep-check-box " + env.browserStatus;
-      b1.innerHTML = '<div class="prep-check-label"></div><div class="prep-check-val"></div><div class="prep-check-note"></div>';
-      b1.children[0].textContent = t.lblBrowser;
-      b1.children[1].textContent = env.browserVal;
-      b1.children[2].textContent = env.browserNote;
+      const micSurface = document.createElement("div");
+      micSurface.className = "prep-surface";
 
-      const b2 = document.createElement("div");
-      b2.className = "prep-check-box ok";
-      b2.innerHTML = '<div class="prep-check-label"></div><div class="prep-check-val"></div><div class="prep-check-note"></div>';
-      b2.children[0].textContent = t.lblScreen;
-      b2.children[1].textContent = env.screenVal;
-      b2.children[2].textContent = t.screenNote;
+      const micCtrls = document.createElement("div");
+      micCtrls.className = "prep-mic-controls";
+      const micSel = document.createElement("select");
+      micSel.id = "prepMicSelect";
+      micSel.className = "prep-mic-select";
+      micSel.setAttribute("aria-label", "Microphone input device");
+      const defOpt = document.createElement("option");
+      defOpt.value = "";
+      defOpt.textContent = t.micDefault;
+      micSel.appendChild(defOpt);
+      micSel.addEventListener("change", () => {
+        prepSelectedMicId = micSel.value;
+      });
 
-      const b3 = document.createElement("div");
-      b3.className = "prep-check-box warn";
-      b3.innerHTML = '<div class="prep-check-label"></div><div class="prep-check-val"></div><div class="prep-check-note"></div>';
-      b3.children[0].textContent = t.lblVpn;
-      b3.children[1].textContent = env.tz;
-      b3.children[2].textContent = t.vpnNote;
-
-      grid.appendChild(b1);
-      grid.appendChild(b2);
-      grid.appendChild(b3);
-      c1.appendChild(grid);
-
-      const micPanel = document.createElement("div");
-      micPanel.className = "prep-mic-panel";
-      const micRow = document.createElement("div");
-      micRow.className = "prep-mic-row";
-      const micStatus = document.createElement("div");
-      micStatus.id = "prepMicStatus";
-      micStatus.className = "prep-mic-status";
-      micStatus.textContent = t.micIdle;
       const micBtn = document.createElement("button");
       micBtn.id = "prepMicBtn";
       micBtn.type = "button";
       micBtn.className = "btn-apply";
-      micBtn.style.height = "36px";
+      micBtn.style.height = "34px";
       micBtn.style.padding = "0 14px";
       micBtn.textContent = t.micBtnStart;
       micBtn.addEventListener("click", startPrepMicCheck);
-      micRow.appendChild(micStatus);
-      micRow.appendChild(micBtn);
+      micCtrls.appendChild(micSel);
+      micCtrls.appendChild(micBtn);
 
       const meter = document.createElement("div");
       meter.id = "prepMicMeter";
-      meter.className = "prep-mic-meter";
+      meter.className = "prep-meter-track";
       meter.setAttribute("aria-hidden", "true");
-      for (let i = 0; i < 20; i++) {
+      for (let i = 0; i < 24; i++) {
         const bar = document.createElement("span");
         bar.className = "prep-meter-bar";
         meter.appendChild(bar);
       }
 
+      const micStatus = document.createElement("div");
+      micStatus.id = "prepMicStatus";
+      micStatus.className = "prep-mic-status";
+      micStatus.textContent = t.micIdle;
+
       const audioWrap = document.createElement("div");
       audioWrap.id = "prepAudioWrap";
-      audioWrap.className = "prep-audio-wrap";
+      audioWrap.className = "prep-audio-wrap" + (prepAudioUrl ? " visible" : "");
       const audioLbl = document.createElement("div");
-      audioLbl.className = "prep-mic-status";
+      audioLbl.className = "fact-label";
       audioLbl.textContent = t.playbackLabel;
       const audioEl = document.createElement("audio");
       audioEl.id = "prepPlayback";
       audioEl.controls = true;
+      audioEl.setAttribute("playsinline", "");
+      if (prepAudioUrl) audioEl.src = prepAudioUrl;
       audioWrap.appendChild(audioLbl);
       audioWrap.appendChild(audioEl);
 
-      micPanel.appendChild(micRow);
-      micPanel.appendChild(meter);
-      micPanel.appendChild(audioWrap);
-      c1.appendChild(micPanel);
-      view.appendChild(c1);
+      micSurface.appendChild(micCtrls);
+      micSurface.appendChild(meter);
+      micSurface.appendChild(micStatus);
+      micSurface.appendChild(audioWrap);
+      s1.appendChild(micSurface);
+      view.appendChild(s1);
+      refreshMicDeviceList();
 
-      // STEP 2: 75-Second Practice Simulator
-      const c2 = document.createElement("section");
-      c2.className = "prep-card";
-      const c2Head = document.createElement("div");
-      c2Head.className = "prep-card-head";
-      const c2Left = document.createElement("div");
-      const c2Tag = document.createElement("div");
-      c2Tag.className = "prep-step-tag";
-      c2Tag.textContent = t.step2Tag;
-      const c2H2 = document.createElement("h2");
-      c2H2.textContent = t.step2Title;
-      c2Left.appendChild(c2Tag);
-      c2Left.appendChild(c2H2);
-      c2Head.appendChild(c2Left);
-      c2.appendChild(c2Head);
+      // SECTION 2: 75-Second Practice Drill (monochrome, native Remote Role Hub style)
+      const s2 = document.createElement("section");
+      s2.className = "prep-section";
+      const s2Head = document.createElement("div");
+      s2Head.className = "prep-section-head";
+      const s2H2 = document.createElement("h2");
+      s2H2.textContent = t.step2Title;
+      const s2Meta = document.createElement("span");
+      s2Meta.className = "prep-step-meta";
+      s2Meta.textContent = t.step2Meta;
+      s2Head.appendChild(s2H2);
+      s2Head.appendChild(s2Meta);
+      s2.appendChild(s2Head);
 
-      // Track selector pills
+      // Track selector chips (reuses native .m-chip class!)
       const trackRow = document.createElement("div");
+      trackRow.id = "prepTrackRow";
       trackRow.className = "prep-tracks";
       for (const key of Object.keys(PREP_TRACKS)) {
         const tb = document.createElement("button");
         tb.type = "button";
-        tb.className = "prep-track-btn" + (prepTrack === key ? " active" : "");
+        tb.dataset.track = key;
+        tb.className = "m-chip" + (prepTrack === key ? " active" : "");
         tb.textContent = prepLang === "vi" ? PREP_TRACKS[key].viLabel : PREP_TRACKS[key].enLabel;
         tb.addEventListener("click", () => {
           stopPrepSim();
@@ -4285,19 +4419,38 @@
           const u = new URL(window.location.href);
           u.search = "?prep=1" + (prepLang === "vi" ? "&lang=vi" : "") + (prepTrack !== "software" ? "&track=" + encodeURIComponent(prepTrack) : "");
           window.history.replaceState({ roleId: "", prep: true, lang: prepLang, track: prepTrack }, "", u.toString());
-          renderPrepView();
+          updatePrepPromptDom();
         });
         trackRow.appendChild(tb);
       }
-      c2.appendChild(trackRow);
+      s2.appendChild(trackRow);
 
-      // Prompt card
-      const pBox = document.createElement("div");
-      pBox.className = "prep-prompt-box";
-      const pMeta = document.createElement("div");
-      pMeta.className = "prep-prompt-meta";
+      // Unified surface for prompt + timer controls
+      const simSurface = document.createElement("div");
+      simSurface.className = "prep-surface";
+
+      const pHead = document.createElement("div");
+      pHead.className = "prep-prompt-head";
       const pCount = document.createElement("span");
+      pCount.id = "prepPromptCount";
       pCount.textContent = t.qCounter(prepPromptIdx % prompts.length, prompts.length);
+
+      const pActs = document.createElement("div");
+      pActs.className = "prep-prompt-actions";
+
+      const probeBtn = document.createElement("button");
+      probeBtn.id = "prepProbeBtn";
+      probeBtn.type = "button";
+      probeBtn.className = "inline-link-btn";
+      probeBtn.style.fontSize = "12px";
+      probeBtn.textContent = prepProbeVisible ? t.hideProbe : t.revealProbe;
+      probeBtn.addEventListener("click", () => {
+        prepProbeVisible = !prepProbeVisible;
+        const pb = document.getElementById("prepProbeBox");
+        if (pb) pb.classList.toggle("visible", prepProbeVisible);
+        probeBtn.textContent = prepProbeVisible ? t.hideProbe : t.revealProbe;
+      });
+
       const nextBtn = document.createElement("button");
       nextBtn.type = "button";
       nextBtn.className = "inline-link-btn";
@@ -4307,103 +4460,121 @@
         stopPrepSim();
         prepPromptIdx = (prepPromptIdx + 1) % prompts.length;
         prepProbeVisible = false;
-        renderPrepView();
+        updatePrepPromptDom();
       });
-      pMeta.appendChild(pCount);
-      pMeta.appendChild(nextBtn);
+
+      pActs.appendChild(probeBtn);
+      pActs.appendChild(nextBtn);
+      pHead.appendChild(pCount);
+      pHead.appendChild(pActs);
 
       const pQ = document.createElement("div");
+      pQ.id = "prepPromptQ";
       pQ.className = "prep-prompt-q";
       pQ.textContent = prompt.q;
 
       const probeBox = document.createElement("div");
       probeBox.id = "prepProbeBox";
       probeBox.className = "prep-probe-box" + (prepProbeVisible ? " visible" : "");
-      const probeH = document.createElement("strong");
-      probeH.textContent = t.probeHead;
-      probeBox.appendChild(probeH);
-      probeBox.appendChild(document.createTextNode(prompt.probe));
+      const probeLbl = document.createElement("div");
+      probeLbl.className = "prep-probe-label";
+      probeLbl.textContent = t.probeHead;
+      const probeBody = document.createElement("div");
+      probeBody.id = "prepProbeBody";
+      probeBody.textContent = prompt.probe;
+      probeBox.appendChild(probeLbl);
+      probeBox.appendChild(probeBody);
 
-      pBox.appendChild(pMeta);
-      pBox.appendChild(pQ);
-      pBox.appendChild(probeBox);
-      c2.appendChild(pBox);
-
-      // Timer & Pause Detector control bar
       const simBar = document.createElement("div");
       simBar.className = "prep-sim-bar";
-      const readout = document.createElement("div");
-      readout.className = "prep-timer-readout";
+      const simLeft = document.createElement("div");
+      simLeft.className = "prep-sim-left";
       const clockEl = document.createElement("span");
       clockEl.id = "prepTimerClock";
       clockEl.className = "prep-timer-clock";
       clockEl.textContent = "1:15";
-      const phaseEl = document.createElement("span");
-      phaseEl.id = "prepTimerPhase";
-      phaseEl.className = "prep-timer-phase";
-      phaseEl.textContent = t.phaseReady;
-      readout.appendChild(clockEl);
-      readout.appendChild(phaseEl);
 
-      const simActs = document.createElement("div");
-      simActs.className = "prep-sim-actions";
+      const micOptLbl = document.createElement("label");
+      micOptLbl.className = "prep-sim-opt";
+      const micOptCb = document.createElement("input");
+      micOptCb.type = "checkbox";
+      micOptCb.checked = prepUseMicInSim;
+      micOptCb.addEventListener("change", () => {
+        prepUseMicInSim = micOptCb.checked;
+      });
+      micOptLbl.appendChild(micOptCb);
+      micOptLbl.appendChild(document.createTextNode(t.simMicOpt));
+      simLeft.appendChild(clockEl);
+      simLeft.appendChild(micOptLbl);
+
+      const simBtns = document.createElement("div");
+      simBtns.className = "prep-sim-btns";
       const simBtn = document.createElement("button");
       simBtn.id = "prepSimBtn";
       simBtn.type = "button";
-      simBtn.className = "prep-btn-primary";
+      simBtn.className = "btn-apply";
+      simBtn.style.height = "34px";
+      simBtn.style.padding = "0 16px";
       simBtn.textContent = t.simStart;
       simBtn.addEventListener("click", togglePrepSimulator);
+      simBtns.appendChild(simBtn);
 
-      const probeBtn = document.createElement("button");
-      probeBtn.id = "prepProbeBtn";
-      probeBtn.type = "button";
-      probeBtn.className = "prep-btn-dark";
-      probeBtn.textContent = prepProbeVisible ? t.hideProbe : t.revealProbe;
-      probeBtn.addEventListener("click", () => {
-        prepProbeVisible = !prepProbeVisible;
-        probeBox.classList.toggle("visible", prepProbeVisible);
-        probeBtn.textContent = prepProbeVisible ? t.hideProbe : t.revealProbe;
-      });
+      simBar.appendChild(simLeft);
+      simBar.appendChild(simBtns);
 
-      simActs.appendChild(simBtn);
-      simActs.appendChild(probeBtn);
-      simBar.appendChild(readout);
-      simBar.appendChild(simActs);
-      c2.appendChild(simBar);
+      const phaseEl = document.createElement("div");
+      phaseEl.id = "prepTimerPhase";
+      phaseEl.className = "prep-live-line";
+      phaseEl.textContent = t.phaseReady;
 
       const pauseAlert = document.createElement("div");
       pauseAlert.id = "prepPauseAlert";
-      pauseAlert.className = "prep-pause-alert";
+      pauseAlert.className = "prep-notice warn";
       pauseAlert.setAttribute("role", "alert");
-      c2.appendChild(pauseAlert);
 
       const sumBanner = document.createElement("div");
       sumBanner.id = "prepSummaryBanner";
-      sumBanner.className = "prep-summary-banner";
+      sumBanner.className = "prep-notice";
       sumBanner.setAttribute("role", "status");
-      c2.appendChild(sumBanner);
 
-      // Inverted Pyramid Cheat Sheet
+      simSurface.appendChild(pHead);
+      simSurface.appendChild(pQ);
+      simSurface.appendChild(probeBox);
+      simSurface.appendChild(simBar);
+      simSurface.appendChild(phaseEl);
+      simSurface.appendChild(pauseAlert);
+      simSurface.appendChild(sumBanner);
+      s2.appendChild(simSurface);
+
+      // Clean borderless 3-column timing structure
       const pyr = document.createElement("div");
       pyr.className = "prep-pyramid";
       for (const [tm, pt, pd] of t.pyr) {
         const st = document.createElement("div");
-        st.className = "prep-pyr-step";
-        st.innerHTML = '<div class="prep-pyr-time"></div><div class="prep-pyr-title"></div><div class="prep-pyr-desc"></div>';
-        st.children[0].textContent = tm;
-        st.children[1].textContent = pt;
-        st.children[2].textContent = pd;
+        const stT = document.createElement("div");
+        stT.className = "prep-pyr-time";
+        stT.textContent = tm;
+        const stH = document.createElement("div");
+        stH.className = "prep-pyr-title";
+        stH.textContent = pt;
+        const stD = document.createElement("div");
+        stD.className = "prep-pyr-desc";
+        stD.textContent = pd;
+        st.appendChild(stT);
+        st.appendChild(stH);
+        st.appendChild(stD);
         pyr.appendChild(st);
       }
-      c2.appendChild(pyr);
-      view.appendChild(c2);
+      s2.appendChild(pyr);
+      view.appendChild(s2);
 
-      // STEP 3: Matching live Global roles funnel
+      // SECTION 3: Matching live Global roles
       const matchedRoles = pickPrepMatchingRoles(prepTrack, 4);
       if (matchedRoles.length > 0) {
         const sim = document.createElement("div");
         sim.className = "similar-block";
-        sim.style.marginTop = "24px";
+        sim.style.marginTop = "0";
+        sim.style.borderTop = "none";
         const head = document.createElement("div");
         head.className = "similar-head";
         const sh2 = document.createElement("h2");
@@ -4423,6 +4594,7 @@
         sim.appendChild(head);
 
         const rows = document.createElement("div");
+        rows.id = "prepMatchRows";
         rows.className = "job-rows";
         for (const r of matchedRoles) {
           rows.appendChild(buildRow(r));
@@ -4482,11 +4654,13 @@
       }
 
       document.addEventListener("keydown", (e) => {
-        if (e.key === "/" && document.activeElement !== searchInput && !e.metaKey && !e.ctrlKey) {
+        if (e.key === "/" && !prepMode && !activeRoleId && document.activeElement !== searchInput && !e.metaKey && !e.ctrlKey) {
           e.preventDefault();
           searchInput.focus();
         }
       });
+
+      window.addEventListener("beforeunload", stopPrepAudio);
 
       searchInput.addEventListener("input", (e) => {
         searchQuery = e.target.value;
