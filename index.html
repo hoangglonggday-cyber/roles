@@ -2438,6 +2438,7 @@
 
     function getShareUrl(jobId) {
       const u = new URL(window.location.href);
+      u.hash = "";
       u.search = "?j=" + encodeURIComponent(jobId);
       return u.toString();
     }
@@ -2556,7 +2557,7 @@
         "Optional 2-min mic check before starting:",
         prepUrl.toString()
       ];
-      return "mailto:?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
+      return "mailto:?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\r\n"));
     }
 
     function makeInlineIconSvg(kind) {
