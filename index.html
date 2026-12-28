@@ -342,6 +342,110 @@
       border-top: none;
     }
 
+    .mobile-handoff-card {
+      display: none;
+      margin-top: 12px;
+      padding: 12px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .mobile-handoff-head {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+
+    .mobile-handoff-head svg {
+      flex-shrink: 0;
+      color: var(--ink-secondary);
+    }
+
+    .mobile-handoff-desc {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--ink-secondary);
+      margin-bottom: 10px;
+    }
+
+    .mobile-handoff-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .handoff-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 40px;
+      padding: 0 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .handoff-btn:hover,
+    .handoff-btn:active {
+      background: var(--bg-hover);
+      border-color: var(--ink);
+    }
+
+    .handoff-btn.is-copied {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+
+    .handoff-btn svg {
+      flex-shrink: 0;
+    }
+
+    .handoff-fallback-url {
+      display: none;
+      margin-top: 8px;
+    }
+
+    .handoff-fallback-url.visible {
+      display: block;
+    }
+
+    .handoff-fallback-url input {
+      width: 100%;
+      height: 36px;
+      padding: 0 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      outline: none;
+    }
+
+    @media (max-width: 768px) {
+      .mobile-handoff-card {
+        display: block;
+      }
+      .role-copy-desktop-only {
+        display: none !important;
+      }
+    }
+
     .region-fallback-note {
       margin-top: 14px;
       padding: 10px 13px;
@@ -1545,6 +1649,9 @@
         bottom: 14px;
         text-align: center;
       }
+      body.has-sticky-apply .toast {
+        bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+      }
     }
 
     .prep-lbl-short,
@@ -2403,21 +2510,106 @@
       return nice ? "Updated " + nice : "Updated daily";
     }
 
+    function copyTextReliable(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text).then(() => true).catch(() => legacyCopyText(text));
+      }
+      return Promise.resolve(legacyCopyText(text));
+    }
+
+    function legacyCopyText(text) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-9999px";
+        ta.style.left = "-9999px";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        return !!ok;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function buildLaptopMailto(job) {
+      const shareUrl = getShareUrl(job.id);
+      const prepUrl = new URL(window.location.href);
+      prepUrl.search = "";
+      prepUrl.hash = "";
+      prepUrl.searchParams.set("prep", "1");
+      const subject = "Finish applying: " + job.title;
+      const lines = [
+        "Open this role on desktop Chrome (VPN off) in a quiet room:",
+        shareUrl,
+        "",
+        "Role: " + job.title,
+        "Rate: " + formatRate(job),
+        "Location: " + formatLocationLabel(job),
+        "",
+        "Optional 2-min mic check before starting:",
+        prepUrl.toString()
+      ];
+      return "mailto:?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
+    }
+
+    function makeInlineIconSvg(kind) {
+      const ns = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(ns, "svg");
+      svg.setAttribute("width", "14");
+      svg.setAttribute("height", "14");
+      svg.setAttribute("viewBox", "0 0 24 24");
+      svg.setAttribute("fill", "none");
+      svg.setAttribute("stroke", "currentColor");
+      svg.setAttribute("stroke-width", "1.8");
+      svg.setAttribute("stroke-linecap", "round");
+      svg.setAttribute("stroke-linejoin", "round");
+      svg.setAttribute("aria-hidden", "true");
+      if (kind === "laptop") {
+        const r = document.createElementNS(ns, "rect");
+        r.setAttribute("x", "3"); r.setAttribute("y", "4"); r.setAttribute("width", "18"); r.setAttribute("height", "12"); r.setAttribute("rx", "2");
+        const l = document.createElementNS(ns, "line");
+        l.setAttribute("x1", "2"); l.setAttribute("y1", "20"); l.setAttribute("x2", "22"); l.setAttribute("y2", "20");
+        svg.appendChild(r); svg.appendChild(l);
+      } else if (kind === "mail") {
+        const r = document.createElementNS(ns, "rect");
+        r.setAttribute("x", "2"); r.setAttribute("y", "4"); r.setAttribute("width", "20"); r.setAttribute("height", "16"); r.setAttribute("rx", "2");
+        const p = document.createElementNS(ns, "path");
+        p.setAttribute("d", "m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7");
+        svg.appendChild(r); svg.appendChild(p);
+      } else if (kind === "copy") {
+        const r = document.createElementNS(ns, "rect");
+        r.setAttribute("x", "9"); r.setAttribute("y", "9"); r.setAttribute("width", "13"); r.setAttribute("height", "13"); r.setAttribute("rx", "2");
+        const p = document.createElementNS(ns, "path");
+        p.setAttribute("d", "M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1");
+        svg.appendChild(r); svg.appendChild(p);
+      } else if (kind === "check") {
+        const p = document.createElementNS(ns, "polyline");
+        p.setAttribute("points", "20 6 9 17 4 12");
+        svg.appendChild(p);
+      }
+      return svg;
+    }
+
     function shareRole(job) {
       const url = getShareUrl(job.id);
       if (navigator.share && /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)) {
         navigator.share({ title: job.title + " — Remote Role Hub", url }).catch(() => {});
         return;
       }
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(() => {
+      copyTextReliable(url).then((ok) => {
+        if (ok) {
           showToast("Link copied");
-        }).catch(() => {
+        } else {
           window.prompt("Copy role link:", url);
-        });
-      } else {
-        window.prompt("Copy role link:", url);
-      }
+        }
+      });
     }
 
     function makeShareSvg() {
@@ -2705,6 +2897,7 @@
       const board = document.getElementById("boardView");
       view.innerHTML = "";
       view.classList.remove("no-sticky");
+      document.body.classList.remove("has-sticky-apply");
 
       if (prepMode) {
         view.classList.remove("active");
@@ -2840,7 +3033,7 @@
 
       const copyBtn = document.createElement("button");
       copyBtn.type = "button";
-      copyBtn.className = "btn-ghost";
+      copyBtn.className = "btn-ghost role-copy-desktop-only";
       copyBtn.style.height = "40px";
       copyBtn.textContent = "Copy role link";
       copyBtn.addEventListener("click", () => shareRole(job));
@@ -2851,6 +3044,88 @@
       header.appendChild(h1);
       header.appendChild(ctaBar);
 
+      // Mobile / tablet-portrait handoff card (hidden on desktop >= 769px)
+      const handoff = document.createElement("div");
+      handoff.className = "mobile-handoff-card";
+      const hHead = document.createElement("div");
+      hHead.className = "mobile-handoff-head";
+      hHead.appendChild(makeInlineIconSvg("laptop"));
+      const hTitle = document.createElement("span");
+      hTitle.textContent = "Best on desktop Chrome";
+      hHead.appendChild(hTitle);
+
+      const hDesc = document.createElement("p");
+      hDesc.className = "mobile-handoff-desc";
+      hDesc.textContent = "Most roles include a short voice/camera screen. Send this role to your laptop to finish smoothly:";
+
+      const hActions = document.createElement("div");
+      hActions.className = "mobile-handoff-actions";
+
+      const mailBtn = document.createElement("a");
+      mailBtn.className = "handoff-btn";
+      mailBtn.href = buildLaptopMailto(job);
+      mailBtn.appendChild(makeInlineIconSvg("mail"));
+      const mailLbl = document.createElement("span");
+      mailLbl.textContent = "Email myself";
+      mailBtn.appendChild(mailLbl);
+
+      const mCopyBtn = document.createElement("button");
+      mCopyBtn.type = "button";
+      mCopyBtn.className = "handoff-btn";
+      mCopyBtn.appendChild(makeInlineIconSvg("copy"));
+      const mCopyLbl = document.createElement("span");
+      mCopyLbl.textContent = "Copy link";
+      mCopyBtn.appendChild(mCopyLbl);
+      const fallbackWrap = document.createElement("div");
+      fallbackWrap.className = "handoff-fallback-url";
+      const fallbackInput = document.createElement("input");
+      fallbackInput.type = "text";
+      fallbackInput.readOnly = true;
+      fallbackInput.setAttribute("aria-label", "Role link for desktop");
+      fallbackInput.value = getShareUrl(job.id);
+      fallbackInput.addEventListener("focus", () => fallbackInput.select());
+      fallbackWrap.appendChild(fallbackInput);
+
+      let copyResetTimer = null;
+      mCopyBtn.addEventListener("click", () => {
+        const shareUrl = getShareUrl(job.id);
+        copyTextReliable(shareUrl).then((ok) => {
+          if (!ok) {
+            fallbackInput.value = shareUrl;
+            fallbackWrap.classList.add("visible");
+            fallbackInput.focus();
+            fallbackInput.select();
+            showToast("Link ready below — tap Copy");
+            return;
+          }
+          fallbackWrap.classList.remove("visible");
+          mCopyBtn.classList.add("is-copied");
+          mCopyBtn.innerHTML = "";
+          mCopyBtn.appendChild(makeInlineIconSvg("check"));
+          const doneLbl = document.createElement("span");
+          doneLbl.textContent = "Copied";
+          mCopyBtn.appendChild(doneLbl);
+          showToast("Role link copied — open on desktop Chrome");
+          if (copyResetTimer) clearTimeout(copyResetTimer);
+          copyResetTimer = setTimeout(() => {
+            mCopyBtn.classList.remove("is-copied");
+            mCopyBtn.innerHTML = "";
+            mCopyBtn.appendChild(makeInlineIconSvg("copy"));
+            const resetLbl = document.createElement("span");
+            resetLbl.textContent = "Copy link";
+            mCopyBtn.appendChild(resetLbl);
+          }, 2200);
+        });
+      });
+
+      hActions.appendChild(mailBtn);
+      hActions.appendChild(mCopyBtn);
+      handoff.appendChild(hHead);
+      handoff.appendChild(hDesc);
+      handoff.appendChild(hActions);
+      handoff.appendChild(fallbackWrap);
+      header.appendChild(handoff);
+
       if (isMercorJob(job)) {
         const fbNote = document.createElement("div");
         fbNote.className = "region-fallback-note";
@@ -2858,7 +3133,7 @@
         const fbBtn = document.createElement("button");
         fbBtn.type = "button";
         fbBtn.className = "inline-link-btn";
-        fbBtn.textContent = "Browse Worldwide backup roles (Deel/Wise payouts) \u2192";
+        fbBtn.textContent = "Browse Worldwide backup roles (Deel/Wise payouts)\u00A0\u2192";
         fbBtn.addEventListener("click", () => openWorldwideBackup(job.category));
         fbNote.appendChild(fbBtn);
         header.appendChild(fbNote);
@@ -3080,6 +3355,7 @@
       sticky.appendChild(stickyMeta);
       sticky.appendChild(stickyBtn);
       view.appendChild(sticky);
+      document.body.classList.add("has-sticky-apply");
     }
 
     function getCombinedPool() {
