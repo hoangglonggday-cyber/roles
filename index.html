@@ -1861,6 +1861,10 @@
       background: #d97706;
     }
 
+    .prep-status-dot.neutral {
+      background: var(--ink-muted);
+    }
+
     .prep-env-note {
       font-size: 12.5px;
       line-height: 1.45;
@@ -2409,8 +2413,11 @@
     let activeRoleId = (params.get("j") || "").replace(/[^a-zA-Z0-9_-]/g, "");
     let prepMode = params.get("prep") === "1" || window.location.hash === "#prep";
     let prepLang = (params.get("lang") || "").toLowerCase() === "vi" ? "vi" : "en";
-    let prepTrack = ["software", "design", "vietnamese", "generalist"].includes((params.get("track") || "").toLowerCase())
-      ? params.get("track").toLowerCase()
+    let prepShowLangToggle = prepLang === "vi";
+    const rawInitTrack = (params.get("track") || "").toLowerCase();
+    const mappedInitTrack = rawInitTrack === "languages" ? "vietnamese" : rawInitTrack;
+    let prepTrack = ["software", "design", "vietnamese", "generalist"].includes(mappedInitTrack)
+      ? mappedInitTrack
       : "software";
     let prepPromptIdx = 0;
     let prepReturnRoleId = "";
@@ -3640,7 +3647,8 @@
         step1Meta: "01 / 02",
         lblBrowser: "Browser",
         lblScreen: "Window",
-        lblVpn: "Timezone / VPN",
+        lblVpn: "Network / VPN",
+        vpnVal: "Direct connection",
         browserOk: "Desktop Chrome/Edge",
         browserOkNote: "Recommended (Firefox & mobile often fail portal checks).",
         browserWarnMobile: "Mobile / narrow screen",
@@ -3701,7 +3709,8 @@
         step1Meta: "01 / 02",
         lblBrowser: "Trình duyệt",
         lblScreen: "Cửa sổ",
-        lblVpn: "Múi giờ / VPN",
+        lblVpn: "Mạng / VPN",
+        vpnVal: "Kết nối trực tiếp",
         browserOk: "Chrome/Edge máy tính",
         browserOkNote: "Khuyên dùng (Firefox và điện thoại dễ lỗi hoặc không hỗ trợ).",
         browserWarnMobile: "Điện thoại / màn nhỏ",
@@ -3825,22 +3834,22 @@
         }
       },
       vietnamese: {
-        enLabel: "Vietnamese & Languages",
+        enLabel: "Languages & Localization",
         viLabel: "Ngôn ngữ Việt & Biên dịch",
         matchCategories: ["Languages & Audio", "Generalist"],
         prompts: {
           en: [
             {
-              q: "Compare two Vietnamese translations of a technical or conversational English paragraph where both are grammatically correct. What makes one sound genuinely native and the other robotic?",
-              probe: "How do you handle English technical terms that Vietnamese speakers keep in English versus terms that must be localized for clarity?"
+              q: "Compare two translations of a technical or conversational passage into your target language where both are grammatically correct. What makes one sound genuinely native and the other robotic?",
+              probe: "How do you decide when to keep an industry term in English versus localizing it for clarity?"
             },
             {
-              q: "You are evaluating two AI responses to a nuanced Vietnamese user prompt. Response A is longer and polite but misses a local cultural nuance; Response B is concise and accurate. How do you score and justify your ranking?",
-              probe: "What checks do you run to spot subtle hallucinations, unnatural honorifics (xưng hô), or translationese in Vietnamese outputs?"
+              q: "You are evaluating two AI responses to a nuanced prompt in your target language. Response A is longer and polite but misses local cultural nuance; Response B is concise and accurate. How do you score and justify your ranking?",
+              probe: "What checks do you run to spot subtle hallucinations, unnatural formality/register, or word-for-word translationese?"
             },
             {
-              q: "Describe how you write an unambiguous grading rubric so two independent linguists reviewing the same Vietnamese writing sample arrive at the exact same score.",
-              probe: "Give an example of a subjective edge case (tone, dialect, or formatting) and how you would make the rubric rule objective."
+              q: "Describe how you write an unambiguous grading rubric so two independent linguists reviewing the same writing sample arrive at the exact same score.",
+              probe: "Give an example of a subjective edge case (tone, regional dialect, or formatting) and how you would make the rubric rule objective."
             }
           ],
           vi: [
@@ -4241,17 +4250,12 @@
         browserVal = t.browserWarnNonChrome;
         browserNote = t.browserWarnNonChromeNote;
       }
-      let tz = "Local timezone";
-      try {
-        tz = Intl.DateTimeFormat().resolvedOptions().timeZone || tz;
-      } catch (_) {}
       return {
         browserStatus,
         browserVal,
         browserNote,
         screenVal: t.screenVal(vw, vh),
-        screenStatus: vw >= 900 ? "ok" : "warn",
-        tz
+        screenStatus: vw >= 900 ? "ok" : "warn"
       };
     }
 
@@ -4425,9 +4429,12 @@
       let matched = pool.filter(j => {
         const hay = ((j.title || "") + " " + (j.category || "")).toLowerCase();
         if (trackKey === "vietnamese") {
-          if (hay.includes("vietnamese")) return true;
-          if (j.category === "Generalist") return true;
-          return hay.includes("bilingual") || hay.includes("english") || hay.includes("writing");
+          if (prepLang === "vi") {
+            if (hay.includes("vietnamese")) return true;
+            if (j.category === "Generalist") return true;
+            return hay.includes("bilingual") || hay.includes("english") || hay.includes("writing");
+          }
+          return j.category === "Languages & Audio" || hay.includes("linguist") || hay.includes("foreign language") || hay.includes("bilingual");
         }
         if (trackKey === "design") {
           return hay.includes("design") || hay.includes("video") || hay.includes("premiere") || hay.includes("blender") || hay.includes("3d") || hay.includes("creative") || cats.includes(j.category);
@@ -4435,8 +4442,8 @@
         return cats.includes(j.category);
       });
       matched = matched.slice().sort((a, b) => {
-        const aBoost = (trackKey === "vietnamese" && (a.title || "").toLowerCase().includes("vietnamese")) ? 1000 : 0;
-        const bBoost = (trackKey === "vietnamese" && (b.title || "").toLowerCase().includes("vietnamese")) ? 1000 : 0;
+        const aBoost = (prepLang === "vi" && trackKey === "vietnamese" && (a.title || "").toLowerCase().includes("vietnamese")) ? 1000 : 0;
+        const bBoost = (prepLang === "vi" && trackKey === "vietnamese" && (b.title || "").toLowerCase().includes("vietnamese")) ? 1000 : 0;
         if (bBoost !== aBoost) return bBoost - aBoost;
         return (b.max || b.min || 0) - (a.max || a.min || 0);
       });
@@ -4502,35 +4509,36 @@
         const shareU = new URL(window.location.href);
         shareU.hash = "";
         shareU.search = "?prep=1" + (prepLang === "vi" ? "&lang=vi" : "") + (prepTrack !== "software" ? "&track=" + encodeURIComponent(prepTrack) : "");
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(shareU.toString()).then(() => showToast(t.copiedPrep)).catch(() => window.prompt("Copy link:", shareU.toString()));
-        } else {
-          window.prompt("Copy link:", shareU.toString());
-        }
+        copyTextReliable(shareU.toString()).then((ok) => {
+          if (ok) showToast(t.copiedPrep);
+          else window.prompt("Copy link:", shareU.toString());
+        });
       });
       rightTools.appendChild(copyLinkBtn);
 
-      const langWrap = document.createElement("div");
-      langWrap.className = "prep-lang-toggle";
-      langWrap.setAttribute("role", "group");
-      langWrap.setAttribute("aria-label", "Language");
-      for (const code of ["en", "vi"]) {
-        const lb = document.createElement("button");
-        lb.type = "button";
-        lb.className = "prep-lang-btn" + (prepLang === code ? " active" : "");
-        lb.textContent = code.toUpperCase();
-        lb.addEventListener("click", () => {
-          if (prepLang === code) return;
-          stopPrepAudio();
-          prepLang = code;
-          const u = new URL(window.location.href);
-          u.search = "?prep=1" + (prepLang === "vi" ? "&lang=vi" : "") + (prepTrack !== "software" ? "&track=" + encodeURIComponent(prepTrack) : "");
-          window.history.replaceState({ roleId: "", prep: true, lang: prepLang, track: prepTrack }, "", u.toString());
-          renderPrepView();
-        });
-        langWrap.appendChild(lb);
+      if (prepShowLangToggle || prepLang === "vi") {
+        const langWrap = document.createElement("div");
+        langWrap.className = "prep-lang-toggle";
+        langWrap.setAttribute("role", "group");
+        langWrap.setAttribute("aria-label", "Language");
+        for (const code of ["en", "vi"]) {
+          const lb = document.createElement("button");
+          lb.type = "button";
+          lb.className = "prep-lang-btn" + (prepLang === code ? " active" : "");
+          lb.textContent = code.toUpperCase();
+          lb.addEventListener("click", () => {
+            if (prepLang === code) return;
+            stopPrepAudio();
+            prepLang = code;
+            const u = new URL(window.location.href);
+            u.search = "?prep=1" + (prepLang === "vi" ? "&lang=vi" : "") + (prepTrack !== "software" ? "&track=" + encodeURIComponent(prepTrack) : "");
+            window.history.replaceState({ roleId: "", prep: true, lang: prepLang, track: prepTrack }, "", u.toString());
+            renderPrepView();
+          });
+          langWrap.appendChild(lb);
+        }
+        rightTools.appendChild(langWrap);
       }
-      rightTools.appendChild(langWrap);
       topBar.appendChild(rightTools);
       view.appendChild(topBar);
 
@@ -4575,7 +4583,7 @@
       const envItems = [
         [t.lblBrowser, env.browserVal, env.browserNote, env.browserStatus],
         [t.lblScreen, env.screenVal, t.screenNote, env.screenStatus],
-        [t.lblVpn, env.tz, t.vpnNote, "warn"]
+        [t.lblVpn, t.vpnVal, t.vpnNote, "neutral"]
       ];
       for (const [lbl, val, note, st] of envItems) {
         const item = document.createElement("div");
@@ -4586,7 +4594,7 @@
         const vEl = document.createElement("div");
         vEl.className = "prep-env-val";
         const dot = document.createElement("span");
-        dot.className = "prep-status-dot" + (st === "warn" ? " warn" : "");
+        dot.className = "prep-status-dot" + (st === "warn" ? " warn" : (st === "neutral" ? " neutral" : ""));
         vEl.appendChild(dot);
         vEl.appendChild(document.createTextNode(val));
         const nEl = document.createElement("div");
@@ -5005,8 +5013,16 @@
         stopPrepAudio();
         const p = new URLSearchParams(window.location.search);
         prepMode = p.get("prep") === "1" || window.location.hash === "#prep";
-        if (p.get("lang")) prepLang = p.get("lang").toLowerCase() === "vi" ? "vi" : "en";
-        if (p.get("track") && PREP_TRACKS[p.get("track").toLowerCase()]) prepTrack = p.get("track").toLowerCase();
+        if (p.get("lang")) {
+          prepLang = p.get("lang").toLowerCase() === "vi" ? "vi" : "en";
+          if (prepLang === "vi") prepShowLangToggle = true;
+        } else {
+          prepLang = "en";
+          prepShowLangToggle = false;
+        }
+        const rawTrack = (p.get("track") || "").toLowerCase();
+        const mappedTrack = rawTrack === "languages" ? "vietnamese" : rawTrack;
+        if (mappedTrack && PREP_TRACKS[mappedTrack]) prepTrack = mappedTrack;
         activeRoleId = prepMode ? "" : (p.get("j") || "").replace(/[^a-zA-Z0-9_-]/g, "");
         intlFallbackOnly = p.get("intl") === "1";
         if (intlFallbackOnly) globalOnly = true;
