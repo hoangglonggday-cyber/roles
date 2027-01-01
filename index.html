@@ -4,10 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="p:domain_verify" content="4452850eeb0400b663a7de82522cd8b3" />
-  <title>Remote Role Hub — Global Remote &amp; Specialist Contracts</title>
+  <title>Remote Role Board — Global Remote &amp; Specialist Contracts</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230D0E11'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-weight='700' font-size='13'%3ERR%3C/text%3E%3Ccircle cx='25' cy='7' r='2.5' fill='%2310B981'/%3E%3C/svg%3E" />
   <meta name="description" content="Curated directory of live global remote specialist and contract openings across engineering, medicine, law, finance, science, and languages." />
-  <meta property="og:title" content="Remote Role Hub — Global Remote &amp; Specialist Contracts" />
+  <link rel="canonical" href="https://remoteroleboard.com/" />
+  <meta property="og:site_name" content="Remote Role Board" />
+  <meta property="og:url" content="https://remoteroleboard.com/" />
+  <meta property="og:title" content="Remote Role Board — Global Remote &amp; Specialist Contracts" />
   <meta property="og:description" content="Live searchable index of flexible remote hourly and contract roles across engineering, healthcare, legal, finance, research, and languages." />
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -2184,7 +2187,7 @@
     <div class="topnav-inner">
       <a class="brand" href="./">
         <span class="brand-mark" aria-hidden="true">RR</span>
-        <span>Remote Role Hub</span>
+        <span>Remote Role Board</span>
       </a>
       <div class="nav-links">
         <button id="openPrepBtn" class="prep-nav-btn" type="button"><span class="prep-lbl-full">Screen prep</span><span class="prep-lbl-short">Prep</span></button>
@@ -2306,7 +2309,7 @@
 
     <footer>
       <div class="footer-links">
-        <span>Remote Role Hub</span>
+        <span>Remote Role Board</span>
         <a href="https://remoterolehub.substack.com/embed" target="_blank" rel="noopener">Weekly Digest</a>
         <a id="footerTelegramLink" href="#" target="_blank" rel="noopener" style="display:none;">Telegram Alerts</a>
         <a href="https://www.facebook.com/groups/remoterolehub" target="_blank" rel="noopener noreferrer">Facebook Group</a>
@@ -2608,7 +2611,7 @@
     function shareRole(job) {
       const url = getShareUrl(job.id);
       if (navigator.share && /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)) {
-        navigator.share({ title: job.title + " — Remote Role Hub", url }).catch(() => {});
+        navigator.share({ title: job.title + " — Remote Role Board", url }).catch(() => {});
         return;
       }
       copyTextReliable(url).then((ok) => {
@@ -2802,7 +2805,7 @@
       u.hash = "";
       u.search = intlFallbackOnly ? "?intl=1" : "";
       window.history.pushState({ roleId: "", prep: false }, "", u.toString());
-      document.title = "Remote Role Hub — Global Remote & Specialist Contracts";
+      document.title = "Remote Role Board — Global Remote & Specialist Contracts";
       renderRoleView();
       renderPrepView();
       window.scrollTo({ top: 0, behavior: "instant" });
@@ -2835,7 +2838,7 @@
       const u = new URL(window.location.href);
       u.search = "?intl=1";
       window.history.pushState({ roleId: "" }, "", u.toString());
-      document.title = "Worldwide Backup Roles — Remote Role Hub";
+      document.title = "Worldwide Backup Roles — Remote Role Board";
       renderFilters();
       renderRows();
       renderRoleView();
@@ -2869,7 +2872,7 @@
       const u = new URL(window.location.href);
       u.search = "?g=1";
       window.history.pushState({ roleId: "" }, "", u.toString());
-      document.title = "Worldwide Remote Roles — Remote Role Hub";
+      document.title = "Worldwide Remote Roles — Remote Role Board";
       renderFilters();
       renderRows();
       renderRoleView();
@@ -2925,7 +2928,7 @@
 
       if (isUnlisted) {
         const customTitle = (params.get("t") || "").trim();
-        document.title = (customTitle ? customTitle + " (Filled)" : "Opening Filled") + " — Remote Role Hub";
+        document.title = (customTitle ? customTitle + " (Filled)" : "Opening Filled") + " — Remote Role Board";
         board.classList.add("hidden");
         view.classList.add("active", "no-sticky");
 
@@ -3007,7 +3010,7 @@
 
       const job = matchedJob;
 
-      document.title = job.title + " — Remote Role Hub";
+      document.title = job.title + " — Remote Role Board";
       board.classList.add("hidden");
       view.classList.add("active");
 
@@ -4226,7 +4229,7 @@
       u.hash = "";
       u.search = intlFallbackOnly ? "?intl=1" : "";
       window.history.pushState({ roleId: "", prep: false }, "", u.toString());
-      document.title = "Remote Role Hub — Global Remote & Specialist Contracts";
+      document.title = "Remote Role Board — Global Remote & Specialist Contracts";
       renderPrepView();
       renderRoleView();
       window.scrollTo({ top: 0, behavior: "instant" });
@@ -4484,7 +4487,7 @@
       const prompt = prompts[prepPromptIdx % prompts.length];
       const env = detectEnvironmentInfo(t);
 
-      document.title = (prepLang === "vi" ? "Luyện Phỏng Vấn AI & Test Mic" : "AI Screen Prep & Mic Check") + " — Remote Role Hub";
+      document.title = (prepLang === "vi" ? "Luyện Phỏng Vấn AI & Test Mic" : "AI Screen Prep & Mic Check") + " — Remote Role Board";
 
       // Top bar: Back + Copy link + EN/VI toggle
       const topBar = document.createElement("div");
@@ -4672,7 +4675,7 @@
       view.appendChild(s1);
       refreshMicDeviceList();
 
-      // SECTION 2: 75-Second Practice Drill (monochrome, native Remote Role Hub style)
+      // SECTION 2: 75-Second Practice Drill (monochrome, native Remote Role Board style)
       const s2 = document.createElement("section");
       s2.className = "prep-section";
       const s2Head = document.createElement("div");
@@ -4985,7 +4988,7 @@
       if (clearBackupBtn) {
         clearBackupBtn.addEventListener("click", () => {
           resetAllFilters();
-          document.title = "Remote Role Hub — Global Remote & Specialist Contracts";
+          document.title = "Remote Role Board — Global Remote & Specialist Contracts";
         });
       }
 
