@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Remote Specialist Roles by Field — Directory | Remote Role Board</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230D0E11'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-weight='700' font-size='13'%3ERR%3C/text%3E%3Ccircle cx='25' cy='7' r='2.5' fill='%2310B981'/%3E%3C/svg%3E" />
+  <meta name="description" content="Browse 555+ live flexible remote hourly contracts organized by specialty: healthcare, medical coding, software engineering, law, finance, science, CAD, and languages." />
+  <link rel="canonical" href="https://remoteroleboard.com/roles/" />
+  <meta property="og:site_name" content="Remote Role Board" />
+  <meta property="og:url" content="https://remoteroleboard.com/roles/" />
+  <meta property="og:title" content="Remote Specialist Roles by Field — Directory | Remote Role Board" />
+  <meta property="og:description" content="Browse 555+ live flexible remote hourly contracts organized by specialty: healthcare, medical coding, software engineering, law, finance, science, CAD, and languages." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-subtle: #f7f7f8;
+      --bg-hover: #f4f4f6;
+      --border: #eaecef;
+      --border-strong: #d4d7dd;
+      --ink: #0d0e11;
+      --ink-secondary: #4e525d;
+      --ink-muted: #848894;
+      --dot-live: #10b981;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --radius-sm: 6px;
+      --radius-md: 8px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--ink);
+      overflow-x: clip;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1.5;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    a { color: inherit; }
+
+    .topnav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topnav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      height: 56px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--dot-live);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-shrink: 0;
+    }
+
+    .nav-link {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 0.15s;
+    }
+
+    .nav-link:hover, .nav-link.active { color: var(--ink); }
+    .nav-link.active { text-decoration: underline; text-underline-offset: 4px; }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 6px 12px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .nav-cta:hover {
+      background: var(--bg-subtle);
+      border-color: var(--ink);
+    }
+
+    .nav-short { display: none; }
+
+    .shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 24px 80px;
+    }
+
+    .breadcrumbs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin-bottom: 18px;
+    }
+
+    .breadcrumbs a {
+      text-decoration: none;
+      color: var(--ink-secondary);
+    }
+
+    .breadcrumbs a:hover {
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .hero {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .hero-copy { max-width: 680px; min-width: 0; }
+
+    .hero h1 {
+      font-size: clamp(1.65rem, 3vw, 2.15rem);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.18;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+      line-height: 1.58;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .live-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--dot-live);
+    }
+
+    .stat-meta {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Filter Bar on Niche Pages */
+    .niche-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 240px;
+      min-width: 0;
+    }
+
+    .search-wrap input {
+      width: 100%;
+      height: 38px;
+      padding: 0 32px 0 12px;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      color: var(--ink);
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .search-wrap input::placeholder { color: var(--ink-muted); }
+    .search-wrap input:focus { border-color: var(--ink); }
+
+    .clear-search {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: none;
+      color: var(--ink-muted);
+      cursor: pointer;
+      font-size: 18px;
+      line-height: 1;
+      padding: 2px 6px;
+      display: none;
+    }
+
+    .clear-search.visible { display: block; }
+
+    .pill-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 38px;
+      padding: 0 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+
+    .pill-toggle:hover { border-color: var(--ink); color: var(--ink); }
+    .pill-toggle.active { background: var(--ink); border-color: var(--ink); color: #ffffff; }
+    .pill-toggle .pill-cnt { font-family: var(--font-mono); font-size: 11px; opacity: 0.78; }
+
+    .board-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .result-summary {
+      font-size: 13px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .result-summary strong { color: var(--ink); font-weight: 600; }
+
+    .sort-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .sort-select {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink);
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 5px 8px;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .sort-select:hover, .sort-select:focus { border-color: var(--border-strong); }
+
+    .table-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 128px 118px;
+      gap: 16px;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+
+    .table-head .col-rate, .table-head .col-act { text-align: right; }
+
+    .job-rows { display: flex; flex-direction: column; }
+
+    .job-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 128px 118px;
+      gap: 16px;
+      align-items: center;
+      padding: 15px 12px;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.12s;
+    }
+
+    .job-row.is-hidden { display: none !important; }
+    .job-row:hover { background: var(--bg-subtle); }
+
+    .job-info { min-width: 0; }
+
+    .job-title {
+      display: inline-block;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+      line-height: 1.35;
+      text-decoration: none;
+      margin-bottom: 4px;
+    }
+
+    .job-title:hover { text-decoration: underline; text-underline-offset: 2px; }
+
+    .job-sub {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .job-sub .cat-name { color: var(--ink-secondary); font-weight: 500; }
+
+    .job-rate {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .job-rate.muted { color: var(--ink-secondary); font-weight: 400; }
+
+    .job-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+
+    .icon-copy {
+      width: 30px;
+      height: 30px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+
+    .job-row:hover .icon-copy, .icon-copy:focus-visible {
+      border-color: var(--border);
+      background: var(--bg);
+      color: var(--ink-secondary);
+    }
+
+    .icon-copy:hover { border-color: var(--ink) !important; color: var(--ink) !important; }
+
+    .btn-apply {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 30px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 500;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: opacity 0.15s;
+    }
+
+    .btn-apply:hover { opacity: 0.84; }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 36px;
+      padding: 0 16px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .btn-ghost:hover { background: var(--bg-subtle); border-color: var(--ink); }
+
+    .empty-state {
+      display: none;
+      padding: 48px 20px;
+      text-align: center;
+      color: var(--ink-muted);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .empty-state.visible { display: block; }
+    .empty-state p { margin-bottom: 14px; font-size: 13.5px; }
+
+    .more-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding-top: 22px;
+    }
+
+    /* Callout Strips & Editorial Blocks */
+    .prep-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 32px;
+      padding: 18px 20px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .prep-banner-copy { max-width: 640px; }
+    .prep-banner-title { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 3px; }
+    .prep-banner-sub { font-size: 13px; color: var(--ink-secondary); line-height: 1.5; }
+
+    /* Hub Grid (/roles/) */
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 4px;
+    }
+
+    .hub-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      text-decoration: none;
+      transition: border-color 0.15s, background 0.15s, transform 0.12s;
+    }
+
+    .hub-card:hover {
+      border-color: var(--ink);
+      background: var(--bg-subtle);
+    }
+
+    .hub-card-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .hub-card-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+      line-height: 1.3;
+    }
+
+    .hub-card-cnt {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .hub-card-desc {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+
+    .hub-card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    .hub-card-rate { color: #059669; font-weight: 500; }
+
+    /* FAQ Section */
+    .faq-section {
+      margin-top: 44px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-heading {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--border);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+    }
+
+    .faq-item summary {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .faq-item summary::-webkit-details-marker { display: none; }
+
+    .faq-item summary::after {
+      content: "+";
+      font-family: var(--font-mono);
+      font-size: 16px;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+
+    .faq-item[open] summary::after { content: "−"; color: var(--ink); }
+
+    .faq-item p {
+      margin-top: 9px;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      line-height: 1.62;
+      max-width: 74ch;
+    }
+
+    /* Related Fields */
+    .related-section {
+      margin-top: 36px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .related-card {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 13px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      text-decoration: none;
+      background: var(--bg);
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .related-card:hover { border-color: var(--ink); background: var(--bg-subtle); }
+    .related-name { font-size: 13px; font-weight: 600; color: var(--ink); line-height: 1.3; }
+    .related-meta { font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted); }
+
+    footer {
+      margin-top: 56px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .footer-links a { color: var(--ink-secondary); text-decoration: none; }
+    .footer-links a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 120;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.18s, transform 0.18s;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .related-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero { flex-direction: column; align-items: flex-start; gap: 12px; }
+      .hero-stats { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+    }
+
+    @media (max-width: 640px) {
+      .topnav-inner { height: 52px; padding: 0 14px; gap: 10px; }
+      .brand { font-size: 13px; gap: 7px; }
+      .nav-links { gap: 10px; }
+      .nav-links .hide-sm { display: none; }
+      .nav-cta { padding: 5px 10px; font-size: 12px; }
+      .shell { padding: 18px 14px 56px; }
+      .hero { padding-bottom: 18px; margin-bottom: 18px; }
+      .hero h1 { font-size: 1.42rem; line-height: 1.2; }
+      .hero p { font-size: 13.5px; }
+      .niche-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .search-wrap { grid-column: 1 / -1; }
+      .search-wrap input { height: 42px; font-size: 16px; border-radius: 10px; }
+      .pill-toggle { height: 38px; justify-content: center; font-size: 12.5px; padding: 0 8px; border-radius: 8px; }
+      .table-head { display: none; }
+      .job-rows { gap: 10px; padding-top: 12px; }
+      .job-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+          "info info"
+          "rate act";
+        row-gap: 10px;
+        column-gap: 0;
+        padding: 15px 14px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: var(--bg);
+        box-shadow: 0 1px 2px rgba(13, 14, 17, 0.03);
+      }
+      .job-row:hover { background: var(--bg); }
+      .job-info { grid-area: info; }
+      .job-title { font-size: 15px; display: block; margin-bottom: 5px; }
+      .job-sub {
+        font-size: 12.5px;
+        white-space: normal;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .job-rate {
+        grid-area: rate;
+        text-align: left;
+        font-size: 14px;
+        font-weight: 600;
+        color: #059669;
+        padding-top: 10px;
+        padding-right: 12px;
+        border-top: 1px solid var(--border);
+        align-self: stretch;
+        display: flex;
+        align-items: center;
+      }
+      .job-rate.muted { color: var(--ink-secondary); font-weight: 500; }
+      .job-actions {
+        grid-area: act;
+        gap: 8px;
+        padding-top: 10px;
+        border-top: 1px solid var(--border);
+        align-self: stretch;
+      }
+      .icon-copy {
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
+        border-color: var(--border);
+        background: var(--bg-subtle);
+        color: var(--ink-secondary);
+      }
+      .btn-apply { height: 36px; padding: 0 15px; font-size: 13.5px; font-weight: 600; border-radius: 8px; }
+      .hub-grid { grid-template-columns: 1fr; gap: 10px; }
+      .related-grid { grid-template-columns: 1fr; }
+      .prep-banner { padding: 15px 14px; }
+      footer { flex-direction: column; align-items: flex-start; margin-top: 40px; }
+      .toast { left: 14px; right: 14px; bottom: 14px; text-align: center; }
+    }
+
+    @media (max-width: 480px) {
+      .nav-full { display: none; }
+      .nav-short { display: inline; }
+      .topnav-inner { padding: 0 12px; gap: 8px; }
+      .nav-links { gap: 8px; }
+      .nav-link { font-size: 12px; }
+    }
+  </style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Remote Role Board", "item": "https://remoteroleboard.com/"}, {"@type": "ListItem", "position": 2, "name": "Browse by Field", "item": "https://remoteroleboard.com/roles/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Remote Specialist Roles by Field", "description": "Browse 555+ live flexible remote hourly contracts organized by specialty: healthcare, medical coding, software engineering, law, finance, science, CAD, and languages.", "url": "https://remoteroleboard.com/roles/", "mainEntity": {"@type": "ItemList", "numberOfItems": 16, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Remote Healthcare & Medicine Contracts", "url": "https://remoteroleboard.com/roles/healthcare/"}, {"@type": "ListItem", "position": 2, "name": "Remote Nursing, Medical Coding (CPC/CCS) & Allied Health Contracts", "url": "https://remoteroleboard.com/roles/medical-coding-and-nursing/"}, {"@type": "ListItem", "position": 3, "name": "Remote Software Engineering, AI & Cybersecurity Contracts", "url": "https://remoteroleboard.com/roles/software-engineering/"}, {"@type": "ListItem", "position": 4, "name": "Remote Law & Legal Specialist Contracts", "url": "https://remoteroleboard.com/roles/law-and-legal/"}, {"@type": "ListItem", "position": 5, "name": "Remote Finance, Accounting & CPA Contracts", "url": "https://remoteroleboard.com/roles/finance-and-accounting/"}, {"@type": "ListItem", "position": 6, "name": "Remote Business, Strategy & Operations Contracts", "url": "https://remoteroleboard.com/roles/business-and-operations/"}, {"@type": "ListItem", "position": 7, "name": "Remote Sciences, PhD & Research Contracts", "url": "https://remoteroleboard.com/roles/sciences-and-research/"}, {"@type": "ListItem", "position": 8, "name": "Remote Mechanical, CAD, Applied Engineering & Robotics Contracts", "url": "https://remoteroleboard.com/roles/engineering-and-cad/"}, {"@type": "ListItem", "position": 9, "name": "Remote Languages, Linguistics & Audio Contracts", "url": "https://remoteroleboard.com/roles/languages-and-translation/"}, {"@type": "ListItem", "position": 10, "name": "Remote Design, Video, 3D & Creative Contracts", "url": "https://remoteroleboard.com/roles/design-and-creative/"}, {"@type": "ListItem", "position": 11, "name": "Remote Data Science & Analytics Contracts", "url": "https://remoteroleboard.com/roles/data-and-analytics/"}, {"@type": "ListItem", "position": 12, "name": "Remote Sales, GTM & Marketing Contracts", "url": "https://remoteroleboard.com/roles/sales-and-marketing/"}, {"@type": "ListItem", "position": 13, "name": "Remote Education & Curriculum Specialist Contracts", "url": "https://remoteroleboard.com/roles/education/"}, {"@type": "ListItem", "position": 14, "name": "Remote Generalist, Research & Writing Contracts", "url": "https://remoteroleboard.com/roles/generalist-and-writing/"}, {"@type": "ListItem", "position": 15, "name": "Worldwide Remote Specialist Contracts (Open Globally)", "url": "https://remoteroleboard.com/roles/worldwide/"}, {"@type": "ListItem", "position": 16, "name": "$100+/hr Remote Specialist Contracts", "url": "https://remoteroleboard.com/roles/100-plus-hourly/"}]}}</script>
+</head>
+<body>
+  <svg style="display:none" aria-hidden="true"><symbol id="ic-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></symbol></svg>
+  <nav class="topnav" aria-label="Primary navigation">
+    <div class="topnav-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">RR</span>
+        <span>Remote Role Board</span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-link" href="/"><span class="nav-full">All roles</span><span class="nav-short">Board</span></a>
+        <a class="nav-link active" href="/roles/">Fields</a>
+        <a class="nav-link" href="/?prep=1"><span class="nav-full">Screen prep</span><span class="nav-short">Prep</span></a>
+        <a class="nav-link hide-sm" href="https://www.facebook.com/groups/remoteroleboard" target="_blank" rel="noopener noreferrer">FB Group</a>
+        <a class="nav-link hide-sm" href="https://t.me/remoteroleboard" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a class="nav-cta" href="https://remoteroleboard.substack.com/embed" target="_blank" rel="noopener noreferrer"><span class="nav-full">Weekly digest</span><span class="nav-short">Digest</span></a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="shell">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <span>Fields</span>
+    </nav>
+
+    <header class="hero">
+      <div class="hero-copy">
+        <h1>Remote specialist contracts by field.</h1>
+        <p>Pick your domain below to browse curated flexible hourly remote roles with transparent USD rates, worldwide filters, and domain-specific screen prep.</p>
+      </div>
+      <div class="hero-stats">
+        <span class="live-indicator"><span class="live-dot"></span><span>555 live roles</span></span>
+        <span class="stat-meta">329 worldwide &#183; 16 field boards</span>
+        <span class="stat-meta">Updated today</span>
+      </div>
+    </header>
+
+    <main>
+      <div class="hub-grid">
+        <a class="hub-card" href="/roles/healthcare/"><div><div class="hub-card-top"><span class="hub-card-title">Healthcare &amp; Medicine</span><span class="hub-card-cnt">67 roles</span></div><p class="hub-card-desc" style="margin-top:8px;">Flexible asynchronous remote hourly contracts for licensed clinicians, physicians, nurses, pharmacists, medical coders, and healthcare domain specialists.</p></div><div class="hub-card-meta"><span class="hub-card-rate">$20–$470/hr</span><span>31 worldwide &#8594;</span></div></a>
+        <a class="hub-card" href="/roles/medical-coding-and-nursing/"><div><div class="hub-card-top"><span class="hub-card-title">Nursing &amp; Medical Coding</span><span class="hub-card-cnt">23 roles</span></div><p class="hub-card-desc" style="margin-top:8px;">Curated non-bedside remote hourly projects for RNs, NPs, PAs, certified medical coders (CPC, CCS, CIC, ICD-10), OASIS/CDI reviewers, pharmacists, and allied health clinicians.</p></div><div class="hub-card-meta"><span class="hub-card-rate">$20–$130/hr</span><span>11 worldwide &#8594;</span></div></a>
+        <a class="hub-card" href="/roles/software-engineering/"><div><div class="hub-card-top"><span class="hub-card-title">Software, AI &amp; Security</span><span class="hub-card-cnt">57 roles</span></div><p class="hub-card-desc" style="margin-top:8px;">High-rate asynchronous remote contracts for senior backend, frontend, full-stack, SRE, machine learning, and offensive security engineers working on real codebases and AI evaluation.</p></div><div class="hub-card-meta"><span class="hub-card-rate">$18–$300/hr</span><span>39 worldwide &#8594;</span></div></a>
+        <a class="hub-card" href="/roles/law-and-legal/"><div><div class="hub-card-top"><span class="hub-card-title">Law &amp; Legal</span><span class="hub-card-cnt">46 roles</span></div><p class="hub-card-desc" style="margin-top:8px;">Flexible remote hourly contracts for licensed attorneys, federal litigators, corporate and transactional counsel, regulatory specialists, and legal researchers.</p></div><div class="hub-card-meta"><span class="hub-card-rate">$30–$250/hr</span><span>23 worldwide &#8594;</span></div></a>
+        <a class="hub-card" href="/roles/finance-and-accounting/"><div><div class="hub-card-top"><span class="hub-card-title">Finance &amp; Accounting</span><span class="hub-card-cnt">26 roles</span></div><p class="hub-card-desc" style="margin-top:8px;">Flexible remote hourly specialist contracts for CPAs, financial modelers, investment analysts, corporate finance leads, audit specialists, and tax professionals.</p></div><div class="hub-card-meta"><span class="hub-card-rate">$30–$200/hr</span><span>10 worldwide &#8594;</span></div></a>
+        <a class="hub-card" href="/roles/business-and-operations/"><div><div class="hub-card-top"><span class="hub-card-title">Business &amp; Operations</span><span class="hub-card-cnt">69 roles</span></div><p class="hub-card-desc" style="margin-top:8px;">Flexible remote hourly contracts for strategy consultants, business operations leads, supply chain experts, HR specialists, project managers, and industry SMEs.</p></div><div class="hub-card-meta"><span class="hub-card-rate">$20–$250/hr</span><span>38 worldwide &#8594;</span></div></a>
+        <a class="hub-card" href="/roles/sciences-and-research/"><div><div class="hub-card-top"><span class="hub-card-title">Sciences &amp; Research</span><span class="hub-card-cnt">40 roles</span></div><p class="hub-card-desc" style="margin-top:8px;">High-rate remote hourly contracts for PhD and MSc researchers across biology, chemistry, physics, mathematics, biotech, and quantitative research methodology.</p></div><div class="hub-card-meta"><span class="hub-card-rate">$30–$400/hr</span><span>28 worldwide &#8594;</span></div></a>
+        <a class="hub-card" href="/roles/engineering-and-cad/"><div><div class="hub-card-top"><span class="hub-card-title">Engineering, CAD &amp; Robotics</span><span class="hub-card-cnt">54 roles</span></div><p class="hub-card-desc" style="margin-top:8px;">Flexible remote hourly contracts for mechanical, structural, electrical, aerospace, automotive, robotics, and CAD engineers (AutoCAD, SolidWorks, Revit, GD&amp;T, CNC).</p></div><div class="hub-card-meta"><span class="hub-card-rate">$6–$250/hr</span><span>38 worldwide &#8594;</span></div></a>
+        <a class="hub-card" href="/roles/languages-and-translation/"><div><div class="hub-card-top"><span class="hub-card-title">Languages &amp; Audio</span><span class="hub-card-cnt">92 roles</span></div><p class="hub-card-desc" style="margin-top:8px;">Global remote hourly contracts for native-level bilingual linguists, translation reviewers, localization specialists, and spoken audio contributors across dozens of languages.</p></div><div class="hub-card-meta"><span class="hub-card-rate">$11–$200/hr</span><span>68 worldwide &#8594;</span></div></a>
+        <a class="hub-card" href="/roles/design-and-creative/"><div><div class="hub-card-top"><span class="hub-card-title">Design, Video &amp; 3D</span><span class="hub-card-cnt">34 roles</span></div><p class="hub-card-desc" style="margin-top:8px;">Flexible remote hourly contracts for product/UI designers, motion and video editors, 3D artists, illustrators, photographers, and creative directors.</p></div><div class="hub-card-meta"><span class="hub-card-rate">$11–$150/hr</span><span>20 worldwide &#8594;</span></div></a>
+        <a class="hub-card" href="/roles/data-and-analytics/"><div><div class="hub-card-top"><span class="hub-card-title">Data &amp; Analytics</span><span class="hub-card-cnt">14 roles</span></div><p class="hub-card-desc" style="margin-top:8px;">Flexible remote hourly contracts for data scientists, analytics engineers, statisticians, SQL/Python analysts, and executive data storytelling specialists.</p></div><div class="hub-card-meta"><span class="hub-card-rate">$40–$150/hr</span><span>10 worldwide &#8594;</span></div></a>
+        <a class="hub-card" href="/roles/sales-and-marketing/"><div><div class="hub-card-top"><span class="hub-card-title">Sales &amp; Marketing</span><span class="hub-card-cnt">9 roles</span></div><p class="hub-card-desc" style="margin-top:8px;">High-rate remote specialist contracts for Go-to-Market (GTM) strategists, B2B sales leaders, growth marketers, and executive deck strategists.</p></div><div class="hub-card-meta"><span class="hub-card-rate">$65–$300/hr</span><span>0 worldwide &#8594;</span></div></a>
+        <a class="hub-card" href="/roles/education/"><div><div class="hub-card-top"><span class="hub-card-title">Education &amp; Teaching</span><span class="hub-card-cnt">6 roles</span></div><p class="hub-card-desc" style="margin-top:8px;">Flexible async remote hourly contracts for educators, K–12 and university instructors, curriculum designers, and subject-matter pedagogy reviewers.</p></div><div class="hub-card-meta"><span class="hub-card-rate">$20–$130/hr</span><span>3 worldwide &#8594;</span></div></a>
+        <a class="hub-card" href="/roles/generalist-and-writing/"><div><div class="hub-card-top"><span class="hub-card-title">Generalist &amp; Writing</span><span class="hub-card-cnt">18 roles</span></div><p class="hub-card-desc" style="margin-top:8px;">Flexible remote hourly contracts for strong analytical writers, editors, fact-checkers, prompt evaluators, and multi-disciplinary researchers.</p></div><div class="hub-card-meta"><span class="hub-card-rate">$6–$100/hr</span><span>5 worldwide &#8594;</span></div></a>
+        <a class="hub-card" href="/roles/worldwide/"><div><div class="hub-card-top"><span class="hub-card-title">Worldwide / Global</span><span class="hub-card-cnt">329 roles</span></div><p class="hub-card-desc" style="margin-top:8px;">Every contract below accepts qualified specialists worldwide with asynchronous schedules and international USD payouts (Wise, Deel, bank wire, or Payoneer).</p></div><div class="hub-card-meta"><span class="hub-card-rate">$6–$400/hr</span><span>329 worldwide &#8594;</span></div></a>
+        <a class="hub-card" href="/roles/100-plus-hourly/"><div><div class="hub-card-top"><span class="hub-card-title">$100+/hr High-Rate</span><span class="hub-card-cnt">287 roles</span></div><p class="hub-card-desc" style="margin-top:8px;">Curated directory of live remote hourly contracts offering $100+/hr for experienced domain specialists across medicine, software, law, research, finance, and engineering.</p></div><div class="hub-card-meta"><span class="hub-card-rate">$24–$470/hr</span><span>159 worldwide &#8594;</span></div></a>
+      </div>
+
+      <aside class="prep-banner" aria-label="AI Screen Prep">
+        <div class="prep-banner-copy">
+          <div class="prep-banner-title">Free AI Screen Prep &amp; Mic Check</div>
+          <div class="prep-banner-sub">Verify your browser, microphone clarity, and structured 75-second pacing locally before your automated interview.</div>
+        </div>
+        <a class="btn-ghost" href="/?prep=1">Open free prep tool &#8594;</a>
+      </aside>
+    </main>
+
+    <footer>
+      <div class="footer-links">
+        <span>Remote Role Board</span>
+        <a href="/">All Roles</a>
+        <a href="/roles/">Browse by Field</a>
+        <a href="/?prep=1">AI Screen Prep</a>
+        <a href="https://remoteroleboard.substack.com/embed" target="_blank" rel="noopener noreferrer">Weekly Digest</a>
+        <a href="https://t.me/remoteroleboard" target="_blank" rel="noopener noreferrer">Telegram Alerts</a>
+        <a href="https://www.facebook.com/groups/remoteroleboard" target="_blank" rel="noopener noreferrer">Facebook Group</a>
+        <a href="https://wise.com/invite/dic/quockhanht29" target="_blank" rel="noopener noreferrer">Receive USD via Wise &#8599;</a>
+      </div>
+      <span>Disclosure: Outbound apply links may carry referral tags at zero cost to applicants.</span>
+    </footer>
+  </div>
+</body>
+</html>

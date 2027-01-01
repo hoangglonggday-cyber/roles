@@ -1201,9 +1201,57 @@
     }
 
     /* Clean Editorial Footer */
+    .footer-fields {
+      margin-top: 52px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-fields-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+
+    .footer-fields-head a {
+      color: var(--ink-secondary);
+      text-decoration: none;
+    }
+
+    .footer-fields-head a:hover {
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .footer-fields-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      font-size: 12.5px;
+    }
+
+    .footer-fields-links a {
+      color: var(--ink-secondary);
+      text-decoration: none;
+    }
+
+    .footer-fields-links a:hover {
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
     footer {
-      margin-top: 64px;
-      padding-top: 22px;
+      margin-top: 24px;
+      padding-top: 20px;
       border-top: 1px solid var(--border);
       display: flex;
       flex-wrap: wrap;
@@ -1673,7 +1721,7 @@
         white-space: nowrap;
       }
       .nav-links {
-        gap: 6px;
+        gap: 10px;
         flex-shrink: 0;
       }
       .prep-lbl-full {
@@ -1682,10 +1730,13 @@
       .prep-lbl-short {
         display: inline;
       }
+      .nav-links .nav-link {
+        font-size: 12px;
+      }
       .prep-nav-btn {
         font-size: 12px;
-        padding: 5px 8px;
-        gap: 5px;
+        padding: 4px 0;
+        gap: 4px;
       }
       #navDigestLink {
         font-size: 12px;
@@ -2190,6 +2241,7 @@
         <span>Remote Role Board</span>
       </a>
       <div class="nav-links">
+        <a class="nav-link" href="/roles/">Fields</a>
         <button id="openPrepBtn" class="prep-nav-btn" type="button"><span class="prep-lbl-full">Screen prep</span><span class="prep-lbl-short">Prep</span></button>
         <button id="openGuideBtn" class="nav-link" type="button">Guide</button>
         <a id="navFbLink" class="nav-link hide-sm" href="https://www.facebook.com/groups/remoteroleboard" target="_blank" rel="noopener noreferrer">FB Group</a>
@@ -2307,9 +2359,31 @@
     </div>
     </div>
 
+    <nav class="footer-fields" aria-label="Browse remote roles by field">
+      <div class="footer-fields-head">
+        <span>Browse by field</span>
+        <a href="/roles/">View all 16 field directories &rarr;</a>
+      </div>
+      <div class="footer-fields-links">
+        <a href="/roles/healthcare/">Healthcare &amp; Medicine</a>
+        <a href="/roles/medical-coding-and-nursing/">Nursing &amp; Medical Coding</a>
+        <a href="/roles/software-engineering/">Software, AI &amp; Security</a>
+        <a href="/roles/law-and-legal/">Law &amp; Legal</a>
+        <a href="/roles/finance-and-accounting/">Finance &amp; Accounting</a>
+        <a href="/roles/business-and-operations/">Business &amp; Operations</a>
+        <a href="/roles/sciences-and-research/">Sciences &amp; Research</a>
+        <a href="/roles/engineering-and-cad/">Engineering, CAD &amp; Robotics</a>
+        <a href="/roles/languages-and-translation/">Languages &amp; Audio</a>
+        <a href="/roles/design-and-creative/">Design, Video &amp; 3D</a>
+        <a href="/roles/worldwide/">Worldwide Remote</a>
+        <a href="/roles/100-plus-hourly/">$100+/hr Contracts</a>
+      </div>
+    </nav>
+
     <footer>
       <div class="footer-links">
         <span>Remote Role Board</span>
+        <a href="/roles/">Field Directories</a>
         <a href="https://remoteroleboard.substack.com/embed" target="_blank" rel="noopener">Weekly Digest</a>
         <a id="footerTelegramLink" href="#" target="_blank" rel="noopener" style="display:none;">Telegram Alerts</a>
         <a href="https://www.facebook.com/groups/remoteroleboard" target="_blank" rel="noopener noreferrer">Facebook Group</a>
